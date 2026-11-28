@@ -443,14 +443,109 @@ function ServiceStackCard({
   );
 }
 
-const getServiceTextClasses = (isActive: boolean, isPast: boolean) => {
-  if (isActive) {
-    return "opacity-100 blur-none translate-y-0 pointer-events-auto duration-850";
+function ServiceTextSlide({
+  service,
+  index,
+  totalCards,
+  progress,
+  isActive,
+  reduced,
+  variant = "desktop",
+}: {
+  service: (typeof services)[number];
+  index: number;
+  totalCards: number;
+  progress: MotionValue<number>;
+  isActive: boolean;
+  reduced: boolean;
+  variant?: "desktop" | "mobile";
+}) {
+  const step = totalCards > 1 ? 1 / (totalCards - 1) : 1;
+  const center = index * step;
+
+  // Ultra-tight non-overlapping exit -> micro gap (0.49..0.51) -> enter
+  let inputRange: number[];
+  let opacityRange: number[];
+  let yRange: number[];
+  let blurRange: string[];
+
+  if (index === 0) {
+    inputRange = [0, step * 0.42, step * 0.49];
+    opacityRange = [1, 1, 0];
+    yRange = [0, 0, -12];
+    blurRange = ["blur(0px)", "blur(0px)", "blur(5px)"];
+  } else if (index === totalCards - 1) {
+    inputRange = [1 - step * 0.49, 1 - step * 0.42, 1];
+    opacityRange = [0, 1, 1];
+    yRange = [12, 0, 0];
+    blurRange = ["blur(5px)", "blur(0px)", "blur(0px)"];
+  } else {
+    inputRange = [
+      center - step * 0.49,
+      center - step * 0.42,
+      center + step * 0.42,
+      center + step * 0.49,
+    ];
+    opacityRange = [0, 1, 1, 0];
+    yRange = [12, 0, 0, -12];
+    blurRange = ["blur(5px)", "blur(0px)", "blur(0px)", "blur(5px)"];
   }
-  return `opacity-0 blur-[4px] pointer-events-none duration-700 ${
-    isPast ? "-translate-y-4" : "translate-y-4"
-  }`;
-};
+
+  const opacity = useTransform(progress, inputRange, opacityRange);
+  const y = useTransform(progress, inputRange, yRange);
+  const filter = useTransform(progress, inputRange, blurRange);
+  const isMobile = variant === "mobile";
+
+  return (
+    <motion.div
+      style={
+        reduced
+          ? { opacity: isActive ? 1 : 0, y: 0, filter: "blur(0px)" }
+          : { opacity, y, filter }
+      }
+      className={`col-start-1 row-start-1 will-change-[transform,opacity,filter] ${
+        isMobile ? "space-y-3" : "space-y-4"
+      } ${isActive ? "pointer-events-auto" : "pointer-events-none"}`}
+    >
+      <div className={isMobile ? "space-y-1" : "space-y-2"}>
+        <h2
+          className={`font-bricolage font-semibold uppercase tracking-tight text-background ${
+            isMobile ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"
+          }`}
+        >
+          {service.title}
+        </h2>
+        <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-accent">
+          {service.tagline}
+        </p>
+      </div>
+
+      <p
+        className={`font-medium leading-relaxed text-background/75 ${
+          isMobile
+            ? "text-xs sm:text-sm line-clamp-3 sm:line-clamp-none"
+            : "text-sm sm:text-base max-w-md"
+        }`}
+      >
+        {service.description}
+      </p>
+
+      {/* Scope / Sub-service pills */}
+      <div className={`flex flex-wrap ${isMobile ? "gap-1.5 pt-0.5" : "gap-2 pt-1"}`}>
+        {service.pills.map((pill) => (
+          <span
+            key={pill}
+            className={`rounded-full border border-white/10 bg-white/5 font-semibold text-background/90 ${
+              isMobile ? "px-2.5 py-0.5 text-[0.65rem]" : "px-3.5 py-1 text-xs"
+            }`}
+          >
+            {pill}
+          </span>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
 
 export function Services() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -471,12 +566,12 @@ export function Services() {
     offset: ["start start", "end end"],
   });
 
-  // Synchronize active tab in left column with scroll progress
+  // Synchronize active tab in left column precisely at each card's viewport midpoint
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (isJumpingRef.current) return;
     const index = Math.min(
       services.length - 1,
-      Math.max(0, Math.floor(latest * services.length * 1.02)),
+      Math.max(0, Math.round(latest * (services.length - 1))),
     );
     if (index !== activeIndexRef.current) {
       activeIndexRef.current = index;
@@ -488,7 +583,7 @@ export function Services() {
     }
   });
 
-  const scrollToService = (index: number) => {
+  const scrollToService = (index: number, duration = 0.85) => {
     activeIndexRef.current = index;
     setActiveIndex(index);
     isJumpingRef.current = true;
@@ -514,7 +609,7 @@ export function Services() {
       ).__lenis;
 
       if (lenis) {
-        lenis.scrollTo(targetY, { duration: 0.9 });
+        lenis.scrollTo(targetY, { duration });
       } else {
         window.scrollTo({ top: targetY, behavior: "smooth" });
       }
@@ -522,7 +617,7 @@ export function Services() {
 
     jumpTimeoutRef.current = window.setTimeout(() => {
       isJumpingRef.current = false;
-    }, 950);
+    }, Math.round(duration * 1000) + 60);
   };
 
   // Mobile continuous snap carousel state & smooth controllers
@@ -532,6 +627,11 @@ export function Services() {
   const mobileTabsRef = useRef<HTMLDivElement>(null);
   const isMobileScrollingRef = useRef(false);
   const mobileScrollTimerRef = useRef<number | null>(null);
+
+  const { scrollXProgress: mobileScrollXProgress } = useScroll({
+    container: mobileCarouselRef,
+    axis: "x",
+  });
 
   const scrollMobileTo = (index: number) => {
     const container = mobileCarouselRef.current;
@@ -690,47 +790,20 @@ export function Services() {
               </p>
             </div>
 
-            {/* Blurred Crossfade Overlapping Grid for Heading & Description */}
+            {/* Scroll-Velocity Synchronized Text Stage (Mobile) */}
             <div className="grid grid-cols-1 grid-rows-1 min-h-[10.5rem]">
-              {services.map((item, idx) => {
-                const isActive = idx === mobileIndex;
-                const isPast = idx < mobileIndex;
-
-                return (
-                  <div
-                    key={item.number}
-                    className={`col-start-1 row-start-1 space-y-3 transition-[opacity,filter,transform] ease-[var(--ease-signature)] ${getServiceTextClasses(
-                      isActive,
-                      isPast,
-                    )}`}
-                  >
-                    <div className="space-y-1">
-                      <h2 className="font-bricolage text-3xl sm:text-4xl font-semibold uppercase tracking-tight text-background">
-                        {item.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-accent">
-                        {item.tagline}
-                      </p>
-                    </div>
-
-                    <p className="text-xs sm:text-sm font-medium leading-relaxed text-background/75 line-clamp-3 sm:line-clamp-none">
-                      {item.description}
-                    </p>
-
-                    {/* Scope Pills */}
-                    <div className="flex flex-wrap gap-1.5 pt-0.5">
-                      {item.pills.map((pill) => (
-                        <span
-                          key={pill}
-                          className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[0.65rem] font-semibold text-background/90"
-                        >
-                          {pill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
+              {services.map((item, idx) => (
+                <ServiceTextSlide
+                  key={item.number}
+                  service={item}
+                  index={idx}
+                  totalCards={services.length}
+                  progress={mobileScrollXProgress}
+                  isActive={idx === mobileIndex}
+                  reduced={isReduced}
+                  variant="mobile"
+                />
+              ))}
             </div>
           </div>
 
@@ -797,7 +870,7 @@ export function Services() {
               return (
                 <div
                   key={item.number}
-                  className="group relative overflow-hidden rounded-3xl border border-white/10 bg-primary shadow-md flex flex-col justify-between p-5 pb-5 sm:p-7 sm:pb-7 w-[86vw] sm:w-[82vw] max-w-[27rem] shrink-0 snap-start min-h-[25.5rem]"
+                  className="group relative overflow-hidden rounded-3xl border border-white/10 bg-primary shadow-md flex flex-col justify-between p-5 pb-5 sm:p-7 sm:pb-7 w-[calc(100%-3.25rem)] sm:w-[78%] max-w-[26rem] shrink-0 snap-start min-h-[25.5rem]"
                 >
                   {/* Full-bleed Background Picture (Vivid & Bright) */}
                   <Image
@@ -921,47 +994,19 @@ export function Services() {
               </p>
             </div>
 
-            {/* Smooth Blurred Crossfade Stage */}
+            {/* Scroll-Velocity Synchronized Text Stage */}
             <div className="grid grid-cols-1 grid-rows-1">
-              {services.map((item, idx) => {
-                const isActive = idx === activeIndex;
-                const isPast = idx < activeIndex;
-
-                return (
-                  <div
-                    key={item.number}
-                    className={`col-start-1 row-start-1 space-y-4 transition-[opacity,filter,transform] ease-[var(--ease-signature)] ${getServiceTextClasses(
-                      isActive,
-                      isPast,
-                    )}`}
-                  >
-                    <div className="space-y-2">
-                      <h2 className="font-bricolage text-4xl sm:text-5xl font-semibold uppercase tracking-tight text-background">
-                        {item.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-accent">
-                        {item.tagline}
-                      </p>
-                    </div>
-
-                    <p className="text-sm sm:text-base font-medium leading-relaxed text-background/75 max-w-md">
-                      {item.description}
-                    </p>
-
-                    {/* Scope / Sub-service pills */}
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {item.pills.map((pill) => (
-                        <span
-                          key={pill}
-                          className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1 text-xs font-semibold text-background/90"
-                        >
-                          {pill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
+              {services.map((item, idx) => (
+                <ServiceTextSlide
+                  key={item.number}
+                  service={item}
+                  index={idx}
+                  totalCards={services.length}
+                  progress={scrollYProgress}
+                  isActive={idx === activeIndex}
+                  reduced={Boolean(reducedMotion)}
+                />
+              ))}
             </div>
 
             {/* Interactive 8-Service Navigator */}

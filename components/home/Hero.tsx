@@ -162,7 +162,7 @@ export function Hero() {
           <div className="absolute inset-0 flex flex-col px-5 py-5 text-background sm:px-8 sm:py-7 lg:px-12 lg:py-9">
             <div
               ref={contentRef}
-              className="mt-auto grid items-end gap-7 pb-3 lg:grid-cols-3 lg:gap-16 lg:pb-5"
+              className="mx-auto mt-auto grid w-full max-w-site items-end gap-7 pb-3 lg:grid-cols-3 lg:gap-16 lg:pb-5"
             >
               <h1 className="lg:col-span-2 font-bricolage text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold uppercase leading-none tracking-tighter">
                 <span data-hero-line className="block overflow-hidden py-1">
