@@ -820,7 +820,7 @@ export function Services() {
                     key={service.number}
                     type="button"
                     onClick={() => scrollMobileTo(idx)}
-                    className={`group relative flex shrink-0 items-center rounded-full px-3.5 py-2 text-xs font-bold transition-[background-color,color,border-color] duration-500 ease-[var(--ease-signature)] cursor-pointer ${
+                    className={`group relative flex shrink-0 items-center rounded-full px-3.5 py-2 text-xs font-bold transition-[background-color,color,border-color] duration-500 ease-(--ease-signature) cursor-pointer ${
                       isSelected
                         ? "bg-accent text-primary border border-accent"
                         : "border border-white/15 bg-white/5 text-background/70 hover:border-white/30 hover:bg-white/10 hover:text-background"
@@ -828,7 +828,7 @@ export function Services() {
                   >
                     <span className="shrink-0">{service.number}</span>
                     <span
-                      className={`inline-block overflow-hidden whitespace-nowrap transition-all duration-500 ease-[var(--ease-signature)] ${
+                      className={`inline-block overflow-hidden whitespace-nowrap transition-all duration-500 ease-(--ease-signature) ${
                         isSelected
                           ? "max-w-44 opacity-100 pl-2"
                           : "max-w-0 opacity-0 pl-0"
