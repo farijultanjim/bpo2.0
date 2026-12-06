@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { MOTION } from "@/app/lib/motion";
+import DarkVeil from "@/components/ui/DarkVeil";
 import ContactTestimonialsCarousel from "./ContactTestimonialsCarousel";
 import ContactFormCard from "./ContactFormCard";
 import ContactTrustBar from "./ContactTrustBar";
@@ -13,16 +14,23 @@ export default function ContactClientView() {
 
   return (
     <section className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-primary px-6 pt-28 pb-6 text-background sm:px-10 sm:pt-32 sm:pb-7 lg:h-screen lg:max-h-screen lg:px-12 lg:pt-24 xl:px-16">
-      {/* Subtle Ambient Brand Glows (matching our forest + lime palette) */}
+      {/* DarkVeil WebGL Shader Background — Smooth Fade In */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.0, ease: "easeOut" }}
+        transition={{ duration: 1.2, ease: "easeOut" }}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        <div className="absolute -top-32 -left-24 h-[460px] w-[460px] rounded-full bg-accent/10 blur-[140px]" />
-        <div className="absolute -bottom-32 right-0 h-[520px] w-[520px] rounded-full bg-accent/[0.07] blur-[160px]" />
+        <DarkVeil
+          hueShift={0}
+          noiseIntensity={0}
+          scanlineIntensity={0}
+          speed={0.5}
+          scanlineFrequency={0}
+          warpAmount={0}
+          accentTint
+        />
       </motion.div>
 
       {/* Top Left Direct Email Fallback */}
