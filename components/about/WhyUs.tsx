@@ -14,7 +14,7 @@ const COMPARISON_ROWS = [
       note: "Salaries, bonuses, healthcare benefits & 401K per hire.",
     },
     offshore: {
-      value: "Up to 72% savings",
+      value: "Up to 71% savings",
       note: "No office or benefits costs per added FTE.",
     },
   },
@@ -27,7 +27,7 @@ const COMPARISON_ROWS = [
     },
     offshore: {
       value: "Industry experts only",
-      note: "500+ vetted freight specialists ready from day one.",
+      note: "200+ vetted freight specialists ready from day one.",
     },
   },
   {

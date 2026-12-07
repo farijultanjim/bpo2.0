@@ -278,7 +278,7 @@ export function Footer() {
             >
               A dedicated logistics &amp; BPO operations partner bringing domain
               expertise, global time-zone execution (US, UK, CA, AU &amp; UAE),
-              and up to 72% cost savings together.
+              and up to 71% cost savings together.
             </p>
 
             <div

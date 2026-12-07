@@ -23,21 +23,21 @@ type Result = {
 
 const results: Result[] = [
   {
-    value: 72,
+    value: 71,
     decimals: 0,
     suffix: "%",
     label: "Lower salary cost per offshore FTE",
     icon: ShieldCheck,
   },
   {
-    value: 47,
+    value: 45,
     decimals: 0,
     suffix: "k",
     label: "Average annual savings per hire",
     icon: Clock3,
   },
   {
-    value: 500,
+    value: 200,
     decimals: 0,
     suffix: "+",
     label: "Domain experts in global logistics",
@@ -173,7 +173,7 @@ export function Metrics() {
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-primary">
-                  Save 72%
+                  Save 71%
                 </span>
               </div>
               <div className="mt-4 pt-3.5 border-t border-foreground/10">

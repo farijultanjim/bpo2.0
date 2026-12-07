@@ -10,7 +10,7 @@ export default function ContactTrustBar({ onOpenFAQ }: ContactTrustBarProps) {
   const trustPoints = [
     "We will respond to you within 24 hours",
     "We'll sign an NDA from day one",
-    "Access to 500+ logistics specialists",
+    "Access to 200+ logistics specialists",
   ];
 
   return (

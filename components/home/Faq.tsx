@@ -15,7 +15,7 @@ const questions = [
   {
     question: "What are the typical cost savings compared to local hires?",
     answer:
-      "Clients save between 60% and 72% per role. An offshore FTE typically costs around $18k annually versus $65k+ in the US, UK, Canada, Australia, or UAE—skipping local payroll taxes, healthcare, and benefits overhead.",
+      "Clients save between 60% and 71% per role. An offshore FTE typically costs around $18k annually versus $65k+ in the US, UK, Canada, Australia, or UAE—skipping local payroll taxes, healthcare, and benefits overhead.",
   },
   {
     question: "Will the offshore team operate in our own software and tools?",

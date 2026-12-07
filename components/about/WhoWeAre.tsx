@@ -3,7 +3,7 @@
 import GlowingFadedTextReveal from "@/components/ui/GlowingFadedTextReveal";
 
 const STATEMENT =
-  "We are a dedicated Logistics and Freight Forwarding BPO—not a generic call center. Backed by hubs in New York, Dubai, and Dhaka, our 500+ domain specialists operate inside your own systems 24/7.";
+  "We are a dedicated Logistics and Freight Forwarding BPO—not a generic call center. Backed by hubs in New York, Dubai, and Dhaka, our 200+ domain specialists operate inside your own systems 24/7.";
 
 const HUB_BADGES = [
   "New York • Americas HQ",

@@ -2,13 +2,18 @@
 
 import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 
 const HERO_PILLS = [
   { value: "24/7", label: "Operations support" },
-  { value: "500+", label: "Domain experts in BD & SL" },
+  { value: "200+", label: "Domain experts in BD & SL" },
   { value: "ISO 27001", label: "Certified" },
   { value: "NYC · FL", label: "US offices" },
 ];
@@ -38,12 +43,19 @@ export function AboutHero() {
           autoAlpha: 1,
           rotate: (i: number) => (i === 0 ? -15 : 15),
         });
-        gsap.set(["[data-hop-line] > span", "[data-mask-up] > span", "[data-hero-meta]"], {
-          yPercent: 0,
-          y: 0,
-          autoAlpha: 1,
-          visibility: "visible",
-        });
+        gsap.set(
+          [
+            "[data-hop-line] > span",
+            "[data-mask-up] > span",
+            "[data-hero-meta]",
+          ],
+          {
+            yPercent: 0,
+            y: 0,
+            autoAlpha: 1,
+            visibility: "visible",
+          },
+        );
         return;
       }
 
@@ -170,7 +182,9 @@ export function AboutHero() {
         <div className="relative z-[2] mx-auto px-10 text-center sm:px-4 md:max-w-2xl lg:max-w-3xl">
           <h1 className="font-bricolage text-[clamp(1.9rem,8vw,2.75rem)] sm:text-6xl md:text-7xl lg:text-[104px] xl:text-[116px] font-black uppercase leading-[0.9] tracking-tight text-background">
             <span data-hop-line className="block overflow-hidden py-0.5">
-              <span className="invisible block whitespace-nowrap">THE TEAM</span>
+              <span className="invisible block whitespace-nowrap">
+                THE TEAM
+              </span>
             </span>
             <span data-hop-line className="block overflow-hidden py-0.5">
               <span className="invisible block whitespace-nowrap text-accent">

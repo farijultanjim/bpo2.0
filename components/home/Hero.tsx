@@ -3,7 +3,11 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MOTION, prefersReducedMotion, registerMotionEasings } from "@/app/lib/motion";
+import {
+  MOTION,
+  prefersReducedMotion,
+  registerMotionEasings,
+} from "@/app/lib/motion";
 import { CtaButton } from "@/components/ui/CtaButton";
 
 const storyMoments = [
@@ -11,7 +15,7 @@ const storyMoments = [
     number: "01",
     kicker: "Seamless & Cost-Effective",
     title: "An extension of your core team.",
-    copy: "Skip bonuses, healthcare, and hiring lag—saving up to 72% per FTE while our specialists work in your local time zone across the US, UK, Canada, Australia & UAE.",
+    copy: "Skip bonuses, healthcare, and hiring lag—saving up to 71% per FTE while our specialists work in your local time zone across the US, UK, Canada, Australia & UAE.",
     position: "items-center text-center",
   },
 ];
@@ -62,6 +66,7 @@ export function Hero() {
 
       introTimeline = gsap
         .timeline({ paused: true, defaults: { ease: MOTION.signature.gsap } })
+        .addLabel("contentReveal", 0.18)
         .fromTo(
           video,
           { autoAlpha: 0 },
@@ -72,13 +77,19 @@ export function Hero() {
           "[data-hero-line] > span",
           { yPercent: 110, autoAlpha: 0 },
           { yPercent: 0, autoAlpha: 1, duration: 1.85, stagger: 0.16 },
-          0.18,
+          "contentReveal",
         )
         .fromTo(
-          "[data-hero-detail]",
+          "[data-hero-detail]:not([data-hero-scroll-cue])",
           { y: 28, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 1.5, stagger: 0.14 },
-          0.82,
+          { y: 0, autoAlpha: 1, duration: 1.5 },
+          "contentReveal",
+        )
+        .fromTo(
+          "[data-hero-scroll-cue]",
+          { y: 28, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 1.5 },
+          1.1,
         );
 
       gsap.to(content, {
@@ -169,7 +180,7 @@ export function Hero() {
                   <span className="invisible block">Outsourcing with</span>
                 </span>
                 <span data-hero-line className="block overflow-hidden py-1">
-                  <span className="invisible block text-accent">savings.</span>
+                  <span className="invisible block text-accent">savings</span>
                 </span>
               </h1>
 
@@ -179,9 +190,9 @@ export function Hero() {
                   className="invisible max-w-md text-sm font-medium leading-relaxed text-background/90 sm:text-base"
                 >
                   Your offshore partner for freight forwarding and logistics
-                  operations. 500+ domain experts aligned to US, UK, Canada,
-                  Australia &amp; UAE hours with 24/7 support and up to 72% lower
-                  cost per FTE.
+                  operations. 200+ domain experts aligned to US, UK, Canada,
+                  Australia &amp; UAE hours with 24/7 support and up to 71%
+                  lower cost per FTE.
                 </p>
                 <CtaButton
                   data-hero-detail
@@ -218,6 +229,7 @@ export function Hero() {
 
           <div
             data-hero-detail
+            data-hero-scroll-cue
             className="invisible absolute right-8 top-1/2 hidden origin-right -translate-y-1/2 rotate-90 items-center gap-3 text-background xl:flex"
           >
             <span className="h-px w-12 bg-background/50" />

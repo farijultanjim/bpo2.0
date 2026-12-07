@@ -19,7 +19,7 @@ const bricolage = Bricolage_Grotesque({
 export const metadata: Metadata = {
   title: "Spectra — Outsourcing with Savings",
   description:
-    "Your offshore partner for freight forwarding and logistics operations. 500+ domain experts working US hours with 24/7 support and up to 72% lower cost per FTE.",
+    "Your offshore partner for freight forwarding and logistics operations. 200+ domain experts working US hours with 24/7 support and up to 71% lower cost per FTE.",
 };
 
 export default function RootLayout({
@@ -40,7 +40,6 @@ export default function RootLayout({
         </noscript>
         {/* <CustomCursor /> */}
         <SmoothScroll>
-          
           <Header />
           {children}
           <Footer />

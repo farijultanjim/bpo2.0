@@ -10,11 +10,17 @@ export default function GlowingFadedTextReveal({
   colorInitial = "#c7d0c8",
   colorAccent = "#72b82a",
   colorFinal = "#183c31",
+  variant = "default",
+  start,
+  end,
 }: {
   children: ReactElement;
   colorInitial?: string;
   colorAccent?: string;
   colorFinal?: string;
+  variant?: "default" | "service-card";
+  start?: string | (() => string);
+  end?: string | (() => string);
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -26,6 +32,7 @@ export default function GlowingFadedTextReveal({
       "(prefers-reduced-motion: no-preference)",
       () => {
         if (!ref.current) return;
+        const isServiceCard = variant === "service-card";
         const split = new SplitText(ref.current.children, {
           type: "words,chars",
         });
@@ -34,20 +41,25 @@ export default function GlowingFadedTextReveal({
           .timeline({
             scrollTrigger: {
               trigger: ref.current,
-              start: "top 90%",
-              end: "top 20%",
-              scrub: 0.5,
+              start: start ?? "top 90%",
+              end: end ?? "top 20%",
+              scrub: isServiceCard ? 0.2 : 0.5,
             },
           })
           .fromTo(
             split.chars,
-            { color: colorInitial },
-            { color: colorAccent, duration: 0.15, stagger: 0.025 },
+            { color: colorInitial, ...(isServiceCard && { opacity: 0.35 }) },
+            {
+              color: colorAccent,
+              ...(isServiceCard && { opacity: 1 }),
+              duration: 0.15,
+              stagger: isServiceCard ? { amount: 0.42 } : 0.025,
+            },
           )
           .to(
             split.chars,
-            { color: colorFinal, duration: 0.15, stagger: 0.025 },
-            0.15,
+            { color: colorFinal, duration: 0.15, stagger: isServiceCard ? { amount: 0.42 } : 0.025 },
+            isServiceCard ? 0.4 : 0.15,
           );
 
         return () => split.revert();
@@ -56,7 +68,7 @@ export default function GlowingFadedTextReveal({
     );
 
     return () => media.revert();
-  }, [colorInitial, colorAccent, colorFinal]);
+  }, [colorInitial, colorAccent, colorFinal, variant, start, end]);
 
   return <div ref={ref}>{children}</div>;
 }

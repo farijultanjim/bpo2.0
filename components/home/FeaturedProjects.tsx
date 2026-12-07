@@ -60,7 +60,7 @@ export const FEATURED_PROJECTS: Project[] = [
     client: "OmniCorp Freight",
     category: "Dedicated Staffing",
     year: "2025",
-    metric: "72% Savings • 60+ FTEs",
+    metric: "71% Savings • 60+ FTEs",
     summary:
       "Deployed a SOC 2-aligned offshore operations unit managing carrier onboarding, rate audits, and 24/7 support.",
     color: "var(--project-security-bg)",

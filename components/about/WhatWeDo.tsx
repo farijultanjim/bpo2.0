@@ -225,10 +225,10 @@ export function WhatWeDo() {
         {/* Centered Header */}
         <div className="mx-auto max-w-2xl text-center space-y-3">
           <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-muted">
-            What We Do • Dedicated Remote Teams
+            What We Do
           </p>
           <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold uppercase tracking-tight text-foreground">
-            Real freight expertise. Delivered 24/7.
+            Operation Expertise Delivered 24/7
           </h2>
         </div>
 
