@@ -27,7 +27,7 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services", hasDropdown: true },
   { label: "About us", href: "/about" },
-  { label: "FAQ", href: "/faq" },
+  { label: "Referrals", href: "/referrals" },
   { label: "Contact", href: "/contact" },
 ];
 const SERVICES_MENU = [
@@ -141,6 +141,27 @@ export function Header() {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const servicesTimeoutRef = useRef<number | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  const navLinksRef = useRef<HTMLDivElement>(null);
+  const [navWidth, setNavWidth] = useState<number>();
+
+  useEffect(() => {
+    const nav = navRef.current;
+    const row = navLinksRef.current;
+    if (!nav || !row) return;
+
+    const measure = () => {
+      if (row.offsetWidth === 0) return;
+      const surface = getComputedStyle(nav);
+      const inset = [surface.paddingLeft, surface.paddingRight, surface.borderLeftWidth, surface.borderRightWidth]
+        .reduce((total, value) => total + parseFloat(value), 0);
+      setNavWidth(Math.ceil(row.getBoundingClientRect().width + inset));
+    };
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    measure();
+    return () => observer.disconnect();
+  }, []);
 
   const handleServicesEnter = () => {
     if (servicesTimeoutRef.current) {
@@ -337,7 +358,7 @@ export function Header() {
         >
           <div
             id="header-container"
-            className="relative flex items-center justify-between gap-6 min-h-[44px]"
+            className="relative flex items-center justify-between gap-6 min-h-11"
           >
             {/* Logo — far left */}
             <Link
@@ -364,7 +385,7 @@ export function Header() {
                 aria-label="Primary"
                 initial={false}
                 animate={{
-                  width: isServicesOpen ? 630 : 436,
+                  width: isServicesOpen ? Math.max(630, navWidth ?? 0) : navWidth ?? "auto",
                   boxShadow: isServicesOpen
                     ? "0 24px 60px -12px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.06)"
                     : "0 4px 14px -2px rgba(0, 0, 0, 0.12)",
@@ -377,10 +398,10 @@ export function Header() {
                   setHoveredIndex(null);
                   handleServicesLeave();
                 }}
-                className="relative rounded-[26px] overflow-hidden border border-line/40 bg-surface/95 backdrop-blur-2xl p-1.5 transition-colors duration-300"
+                className="relative overflow-hidden rounded-[calc(var(--nav-item-radius)+var(--nav-inset)+1px)] border border-line/40 bg-surface/95 p-(--nav-inset) backdrop-blur-2xl transition-colors duration-300 [--nav-inset:0.355rem] [--nav-item-radius:1.125rem]"
               >
                 {/* Top Row: 5 nav links stably centered with matching horizontal and vertical padding */}
-                <div className="flex items-center justify-center gap-1 h-9 w-full">
+                <div ref={navLinksRef} className="mx-auto flex h-9 w-max items-center gap-(--nav-inset)">
                   {NAV_LINKS.map((link, idx) => {
                     const isHovered = hoveredIndex === idx;
                     const isActive =
@@ -412,14 +433,14 @@ export function Header() {
                             smoothScrollTo(link.href, e);
                           }
                         }}
-                        className="group relative flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium uppercase tracking-wider transition-colors duration-200 z-1 cursor-pointer shrink-0"
+                        className="group relative z-1 flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-(--nav-item-radius) px-3 text-[13px] font-medium uppercase tracking-wider transition-colors duration-200"
                         style={{ transitionTimingFunction: MOTION.micro.css }}
                       >
                         {/* Smooth Sliding Hover / Active Pill via Framer Motion layoutId */}
                         {(isHovered || (isActive && hoveredIndex === null)) && (
                           <motion.span
                             layoutId="nav-indicator-pill"
-                            className="absolute inset-0 rounded-full bg-accent/25 -z-1"
+                            className="absolute inset-0 -z-1 rounded-[inherit] bg-accent/50"
                             transition={MOTION.micro.spring}
                           />
                         )}
@@ -468,7 +489,7 @@ export function Header() {
                         height: { duration: 0.38, ease: CURVE_EASE },
                         opacity: { duration: 0.25, ease: CURVE_EASE },
                       }}
-                      className="overflow-hidden w-154.5"
+                      className="w-full overflow-hidden contain-[inline-size]"
                       onMouseEnter={handleServicesEnter}
                       onMouseLeave={handleServicesLeave}
                     >
@@ -476,7 +497,7 @@ export function Header() {
                       <div className="mx-2 my-2 h-px bg-line/25" />
 
                       {/* Header Sub-bar */}
-                      <div className="flex items-center justify-between px-3 pt-1 pb-2">
+                      <div className="flex items-center justify-between px-3 pt-3 pb-2">
                         <div className="flex items-center gap-2">
                           <span className="size-1.5 rounded-full bg-accent animate-pulse" />
                           <span className="text-[11px] font-extrabold uppercase tracking-widest text-foreground/80">
@@ -501,9 +522,9 @@ export function Header() {
                                 setIsServicesOpen(false);
                                 smoothScrollTo(service.href, e);
                               }}
-                              className="group/item flex items-start gap-3 rounded-2xl p-2.5 transition-all duration-400 ease-[var(--ease-micro)] hover:bg-accent/15 cursor-pointer"
+                              className="group/item flex items-start gap-3 rounded-2xl p-2.5 transition-all duration-400 ease-(--ease-micro) hover:bg-accent/15 cursor-pointer"
                             >
-                              <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-line/40 bg-canvas/80 text-foreground transition-all duration-400 ease-[var(--ease-micro)] group-hover/item:border-accent group-hover/item:bg-accent group-hover/item:text-primary shadow-xs">
+                              <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-line/40 bg-canvas/80 text-foreground transition-all duration-400 ease-(--ease-micro) group-hover/item:border-accent group-hover/item:bg-accent group-hover/item:text-primary shadow-xs">
                                 <Icon size={17} strokeWidth={1.8} />
                               </span>
                               <div className="min-w-0 flex-1">
@@ -511,7 +532,7 @@ export function Header() {
                                   <span className="text-[10px] font-mono font-bold text-accent-hover tracking-wider">
                                     {service.number}
                                   </span>
-                                  <h4 className="font-bricolage text-[13px] font-bold uppercase tracking-tight text-foreground transition-colors duration-400 ease-[var(--ease-micro)] group-hover/item:text-primary truncate">
+                                  <h4 className="font-bricolage text-[13px] font-bold uppercase tracking-tight text-foreground transition-colors duration-400 ease-(--ease-micro) group-hover/item:text-primary truncate">
                                     {service.title}
                                   </h4>
                                 </div>
@@ -525,7 +546,7 @@ export function Header() {
                       </div>
 
                       {/* Bottom Footer Action Strip */}
-                      <div className="mt-2 border-t border-line/25 px-4 py-2.5 flex items-center justify-between bg-canvas/40 rounded-b-3xl">
+                      <div className="mt-2 flex items-center justify-between rounded-b-(--nav-item-radius) border-t border-line/25 bg-canvas/40 px-4 py-2.5">
                         <p className="text-[11px] font-medium text-muted">
                           Direct integration into CargoWise, McLeod & freight TMS.
                         </p>
@@ -535,10 +556,10 @@ export function Header() {
                             setIsServicesOpen(false);
                             smoothScrollTo("#services", e);
                           }}
-                          className="group/link inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:text-accent-hover transition-colors duration-400 ease-[var(--ease-micro)] cursor-pointer"
+                          className="group/link inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:text-accent-hover transition-colors duration-400 ease-(--ease-micro) cursor-pointer"
                         >
                           <span>Explore all services</span>
-                          <span className="transition-transform duration-400 ease-[var(--ease-micro)] group-hover/link:translate-x-1">→</span>
+                          <span className="transition-transform duration-400 ease-(--ease-micro) group-hover/link:translate-x-1">→</span>
                         </a>
                       </div>
                     </motion.div>
@@ -614,7 +635,7 @@ export function Header() {
                   setOpen(false);
                   smoothScrollTo("#contact", e);
                 }}
-                className={`group relative hidden lg:flex h-11 items-center overflow-hidden rounded-full px-6 pr-4 text-sm font-medium uppercase tracking-wider transition-colors duration-500 ease-[var(--ease-micro)] border-none shadow-none cursor-pointer ${
+                className={`group relative hidden lg:flex h-11 items-center overflow-hidden rounded-full px-6 pr-4 text-sm font-medium uppercase tracking-wider transition-colors duration-500 ease-(--ease-micro) border-none shadow-none cursor-pointer ${
                   isDarkTheme
                     ? "bg-accent text-primary hover:bg-primary hover:text-accent"
                     : "bg-primary text-background hover:bg-accent hover:text-primary"
