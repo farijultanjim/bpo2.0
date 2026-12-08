@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { services } from "@/app/lib/services";
+import { services, web3CommunityManagement } from "@/app/lib/services";
 import { CtaButton } from "@/components/ui/CtaButton";
 
 export const metadata: Metadata = {
@@ -25,6 +25,17 @@ export default function ServicesPage() {
             <p className="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
           </article>
         ))}
+        <article className="rounded-2xl border border-line bg-surface p-6 sm:col-span-2 sm:p-8">
+          <p className="mb-2 text-sm font-bold text-muted">Digital Product &amp; Engineering</p>
+          <h2 className="font-bricolage text-2xl font-semibold tracking-tight sm:text-3xl">
+            {web3CommunityManagement.title}
+          </h2>
+          <ul className="mt-5 grid list-disc gap-x-8 gap-y-2 pl-5 text-sm leading-relaxed sm:grid-cols-2">
+            {web3CommunityManagement.offerings.map((offering) => (
+              <li key={offering}>{offering}</li>
+            ))}
+          </ul>
+        </article>
         <div className="mt-4 sm:col-span-2">
           <CtaButton href="/contact">Talk to Spectra</CtaButton>
         </div>

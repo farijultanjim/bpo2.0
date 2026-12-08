@@ -1,3 +1,19 @@
+export const web3CommunityManagement = {
+  title: "Crypto, Blockchain & Web3 Community Management",
+  offerings: [
+    "Community Management (Telegram & Discord)",
+    "Community Moderation & Engagement",
+    "Social Media Management (X/Twitter, Reddit)",
+    "Web3 Marketing & Community Growth",
+    "KOL & Influencer Outreach",
+    "Partnership & Business Development Support",
+    "AMA Hosting & Coordination",
+    "Airdrop, Giveaway & Campaign Management",
+    "Ambassador & Shilling Group Management",
+    "Community Support & Customer Engagement",
+  ],
+};
+
 export const services = [
   {
     number: "01",

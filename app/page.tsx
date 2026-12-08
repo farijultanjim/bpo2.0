@@ -6,14 +6,15 @@ import { Metrics } from "@/components/home/Metrics";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { Testimonials } from "@/components/home/Testimonials";
 import { Faq } from "@/components/home/Faq";
-import { Contact } from "@/components/home/Contact";
+import { ServiceStackPreview } from "@/components/home/ServiceStackPreview";
 
 export default function Home() {
   return (
     <main id="top">
       <Hero />
       <Craft />
-      <Services />
+      {/* <Services /> */}
+      <ServiceStackPreview />
       <Process />
       <Metrics />
       <FeaturedProjects />
