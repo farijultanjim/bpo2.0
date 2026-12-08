@@ -175,10 +175,10 @@ export function ServiceStackPreview() {
                     {Array.from({ length: index === 0 ? 5 : 4 }, (_, tile) => {
                       const TileIcon = [Compass, Route, Receipt][tile - 1] ?? Icon;
                       const image = index === 1
-                        ? tile === 0 ? service.image : null
+                        ? tile === 0 ? services[2].image : null
                         : index === 0
-                          ? [service.image, services[1].image, services[3].image, services[4].image, services[5].image][tile]
-                          : [services[1].image, services[3].image, services[6].image, service.image][tile];
+                          ? ["/images/about/port-aerial.jpg", services[1].image, services[3].image, services[4].image, service.image][tile]
+                          : [services[1].image, services[5].image, "/images/about/hero-corridor.jpg", "/images/services-preview/property-preservation.webp"][tile];
 
                       return (
                         <div key={tile} className="relative grid min-w-0 place-items-center overflow-hidden rounded-md bg-white/15 md:rounded-[clamp(1rem,1.65vw,2rem)]">
@@ -194,8 +194,8 @@ export function ServiceStackPreview() {
                 ) : (
                   <div className={`mx-auto grid w-[92%] items-center gap-1.5 max-md:order-3 md:w-[86%] md:gap-2 xl:my-auto xl:w-[76%] xl:py-4 ${index === 3 ? "grid-cols-[0.7fr_1fr_1.55fr_1fr_0.7fr]" : "grid-cols-2 md:grid-cols-[1fr_1fr_0.9fr_1.25fr]"}`}>
                     {(index === 3
-                      ? [null, services[4].image, service.image, services[0].image, null]
-                      : [null, service.image, null, services[3].image]
+                      ? [null, services[1].image, "/images/services-preview/digital-product.webp", "/images/bpo/security-operations.webp", null]
+                      : [null, "/images/services-preview/brand-creative.webp", null, services[7].image]
                     ).map((image, tile) => {
                       const featured = index === 3 && tile === 2;
                       const TileIcon = tile === 0 ? (index === 3 ? Route : Megaphone) : Receipt;
@@ -204,17 +204,9 @@ export function ServiceStackPreview() {
                         <div key={tile} className={`relative flex flex-col justify-between overflow-hidden rounded-md bg-white/10 md:rounded-[clamp(1rem,1.65vw,2rem)] ${featured ? "h-[clamp(4rem,19vw,9rem)] xl:h-[26svh]" : index === 3 ? "h-[clamp(3rem,15vw,7.5rem)] xl:h-[21svh]" : "h-[clamp(5rem,22vw,9rem)] xl:h-[26svh]"}`}>
                           {image ? (
                             <Image src={image} alt="" fill sizes="(min-width: 768px) 26vw, 40vw" className="object-cover" />
-                          ) : index === 3 ? (
+                          ) : (
                             <div className="grid h-full place-items-center">
                               <TileIcon aria-hidden="true" className="size-4 sm:size-7" strokeWidth={1.5} />
-                            </div>
-                          ) : (
-                            <div className="flex h-full flex-col justify-between p-2 sm:p-[clamp(0.75rem,1.5vw,2.5rem)]">
-                              <TileIcon aria-hidden="true" className="size-5 sm:size-8" strokeWidth={1.5} />
-                              <div>
-                                <p className="font-bricolage text-sm font-semibold leading-none md:max-xl:text-[clamp(1rem,2.4vw,1.5rem)] xl:text-[clamp(1.5rem,3vw,3.75rem)]">{tile === 0 ? "Brand" : "Campaigns"}</p>
-                                <p className="mt-1 text-[10px] leading-tight sm:text-sm">{tile === 0 ? "Strategy & identity" : "Marketing operations"}</p>
-                              </div>
                             </div>
                           )}
                         </div>
