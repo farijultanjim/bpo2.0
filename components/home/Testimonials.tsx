@@ -27,7 +27,7 @@ const testimonials: Testimonial[] = [
   {
     id: "payglobal",
     quote:
-      "Spectra transitioned our entire night-shift tracking team in less than three weeks. Accuracy is up 18% and FTE cost dropped by over 60%.",
+      "NexG transitioned our entire night-shift tracking team in less than three weeks. Accuracy is up 18% and FTE cost dropped by over 60%.",
     name: "Elena Rostova",
     project: "VP of Operations, PayGlobal",
     initials: "ER",
@@ -289,7 +289,7 @@ export function Testimonials() {
             >
               Confidence,
               <br />
-              in their words.
+              in their words
             </h2>
           </div>
 

@@ -14,7 +14,7 @@ const storyMoments = [
   {
     number: "01",
     kicker: "Seamless & Cost-Effective",
-    title: "An extension of your core team.",
+    title: "An extension of your core team",
     copy: "Skip bonuses, healthcare, and hiring lag—saving up to 71% per FTE while our specialists work in your local time zone across the US, UK, Canada, Australia & UAE.",
     position: "items-center text-center",
   },

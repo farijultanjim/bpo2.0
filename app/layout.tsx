@@ -17,7 +17,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Spectra — Outsourcing with Savings",
+  title: "NexG — Outsourcing with Savings",
   description:
     "Your offshore partner for freight forwarding and logistics operations. 200+ domain experts working US hours with 24/7 support and up to 71% lower cost per FTE.",
 };

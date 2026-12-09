@@ -151,7 +151,7 @@ export function Metrics() {
                 <span className="block">Numbers that</span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="block text-stroke">hold weight.</span>
+                <span className="block text-stroke">hold weight</span>
               </span>
             </h2>
 

@@ -1,6 +1,5 @@
 import { Hero } from "@/components/home/Hero";
 import { Craft } from "@/components/home/Craft";
-import { Services } from "@/components/home/Services";
 import { Process } from "@/components/home/Process";
 import { Metrics } from "@/components/home/Metrics";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
@@ -13,7 +12,6 @@ export default function Home() {
     <main id="top">
       <Hero />
       <Craft />
-      {/* <Services /> */}
       <ServiceStackPreview />
       <Process />
       <Metrics />

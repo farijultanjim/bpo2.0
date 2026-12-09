@@ -142,8 +142,8 @@ export function Craft() {
           {/* Right Column: Heading + Infrastructure Statement + Trust Pillars + CTA */}
           <div className="lg:col-span-8 space-y-7">
             <h2 className="section-heading">
-              <span data-reveal className="block">Always on.</span>
-              <span data-reveal className="block text-stroke">Every shift.</span>
+              <span data-reveal className="block">Always on</span>
+              <span data-reveal className="block text-stroke">Every shift</span>
             </h2>
 
             <p
@@ -212,7 +212,7 @@ export function Craft() {
         <div data-parallax-image className="absolute -top-[12%] -bottom-[12%] inset-x-0">
           <Image
             src="/images/bpo/global-operations.webp"
-            alt="Spectra collaborative operations center"
+            alt="NexG collaborative operations center"
             fill
             priority
             sizes="100vw"

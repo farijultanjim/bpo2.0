@@ -1,4 +1,4 @@
-[LI] Spectra — Outsourcing with Savings SPECTRA Services Services Process Process Why us Why us Security Security FAQ FAQ Menu Close Let’s talk Services Services Process Process Why us Why us Security Security FAQ FAQ Let’s talk Outsourcing with savings Your offshore partner for freight forwarding and logistics operations. 200+ domain experts working US hours, with 24/7 support and up to 72% lower cost per FTE. Explore services What we do Eight service lines, one offshore partner. BPO operations expertise, combined with real freight forwarding and logistics domain expertise — freight operations, control tower, customer service, dispatch, trucking, finance, HR and marketing, all under one roof. Freight operations Air & ocean, import & export 01 Air and ocean, import and export: every milestone from booking and pre-alert to POD. One desk runs the whole file so nothing waits for the next shift. Air import
+[LI] NexG — Outsourcing with Savings NexG Services Services Process Process Why us Why us Security Security FAQ FAQ Menu Close Let’s talk Services Services Process Process Why us Why us Security Security FAQ FAQ Let’s talk Outsourcing with savings Your offshore partner for freight forwarding and logistics operations. 200+ domain experts working US hours, with 24/7 support and up to 72% lower cost per FTE. Explore services What we do Eight service lines, one offshore partner. BPO operations expertise, combined with real freight forwarding and logistics domain expertise — freight operations, control tower, customer service, dispatch, trucking, finance, HR and marketing, all under one roof. Freight operations Air & ocean, import & export 01 Air and ocean, import and export: every milestone from booking and pre-alert to POD. One desk runs the whole file so nothing waits for the next shift. Air import
 [LI] Air export
 [LI] Ocean import
 [LI] Ocean export
@@ -62,7 +62,7 @@
 [P] Freight operations, control tower, customer service, dispatch, trucking, finance, HR and marketing, all under one roof.
 [DIV] An extension of your team SEAMLESS TRANSITION
 [P] We work US hours, meet the KPIs and milestones you set, and integrate directly into your processes and tools.
-[DIV] Why Spectra A business process outsourcing provider specialising in logistics and freight forwarding. Offices in Dubai, New York, Dhaka and Singapore, with 200+ domain experts, give you 24/7 operations support, customised solutions and both in-person and remote onboarding.
+[DIV] Why NexG A business process outsourcing provider specialising in logistics and freight forwarding. Offices in Dubai, New York, Dhaka and Singapore, with 200+ domain experts, give you 24/7 operations support, customised solutions and both in-person and remote onboarding.
 [DIV] 0 1 Lower Salary Cost
 [DIV] 0 %
 [P] Per FTE, before savings on benefits, overhead and equipment
@@ -96,7 +96,7 @@
 [SPAN] Payment Security
 [H3] GDPR & CCPA
 [SPAN] Consumer Privacy
-[DIV] Client Trust Feedback from operations and finance leaders who run their freight, dispatch and back-office desks with Spectra.
+[DIV] Client Trust Feedback from operations and finance leaders who run their freight, dispatch and back-office desks with NexG.
 [DIV] “ Moving our air and ocean import desk offshore felt like the biggest operational risk of the year. The shadow sessions and SOPs meant the team was running our files on US hours from the first pilot, with no gap in milestones or POD follow-up. ”
 [DIV] payglobal
 [DIV] Elena Rostova
@@ -117,7 +117,7 @@
 [DIV] OMNICORP
 [DIV] David Chen
 [DIV] Chief Operating Officer
-[DIV] Client Trust Feedback from operations and finance leaders who run their freight, dispatch and back-office desks with Spectra.
+[DIV] Client Trust Feedback from operations and finance leaders who run their freight, dispatch and back-office desks with NexG.
 [DIV] “ Moving our air and ocean import desk offshore felt like the biggest operational risk of the year. The shadow sessions and SOPs meant the team was running our files on US hours from the first pilot, with no gap in milestones or POD follow-up. ”
 [DIV] payglobal
 [DIV] Elena Rostova
@@ -154,8 +154,8 @@
 [DIV] You set the KPIs and milestones, and we report against them. Go-live comes with KPI tracking, strong governance and regular client connects, and the master SOP stays yours, so the know-how never leaves your business.
 [DIV] Have a process that is not listed here? Show us what you do. We shadow it, write the SOP and pilot it before go-live.
 [A] Talk to us
-[SPAN] SPECTRA
-[DIV] contact@spectra.com
+[SPAN] NexG
+[DIV] contact@nexg.com
 [DIV] +1 (800) 592-7489
 [DIV] Offices & Delivery Centres Dubai
 [DIV] United Arab Emirates
@@ -168,6 +168,6 @@
 [DIV] Navigation Home Services How we work Why us Contact
 [DIV] Services Freight Operations Control Tower / KAM Customer Service Dispatch Operations Trucking Operations Finance HR Services Social Media & Marketing
 [DIV] Legal & Trust Privacy Policy Terms of Service ISO 27001 Certificate
-[DIV] Follow Spectra Operations
-[DIV] © 2026 Spectra Operations Inc. All rights reserved.
+[DIV] Follow NexG Operations
+[DIV] © 2026 NexG Operations Inc. All rights reserved.
 [SPAN] Back to top

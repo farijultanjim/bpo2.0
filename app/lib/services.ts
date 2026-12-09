@@ -14,6 +14,56 @@ export const web3CommunityManagement = {
   ],
 };
 
+export const serviceCategories = [
+  {
+    id: "freight-logistics",
+    title: "Freight & Logistics Outsourcing",
+    summary: "Dedicated teams for freight execution, shipment visibility, and key account support.",
+    services: [
+      "Air & Ocean Freight Operations",
+      "Import & Export Support",
+      "Dispatch Operations",
+      "Trucking Operations",
+      "Control Tower & Key Account Management (KAM)",
+    ],
+  },
+  {
+    id: "business-process-outsourcing",
+    title: "Business Process Outsourcing",
+    summary: "Offshore teams for customer-facing and back-office work inside your existing systems.",
+    services: [
+      "Customer Service & Call Center",
+      "CRM Operations",
+      "Finance & Accounting",
+      "HR & Talent Acquisition",
+    ],
+  },
+  {
+    id: "specialized-back-office",
+    title: "Specialized Back-Office Services",
+    summary: "Dedicated support for property preservation and procurement workflows.",
+    services: ["Property Preservation Support", "Procurement Support"],
+  },
+  {
+    id: "digital-product-engineering",
+    title: "Digital Product & Engineering",
+    summary: "Design and development for websites, mobile apps, and games, plus community operations for Web3 projects.",
+    services: [
+      "UI/UX Design",
+      "Web Development",
+      "Mobile App Development",
+      "Game Development",
+      web3CommunityManagement.title,
+    ],
+  },
+  {
+    id: "brand-creative-marketing",
+    title: "Brand, Creative & Marketing",
+    summary: "Build your brand, produce creative assets, and support ongoing marketing campaigns.",
+    services: ["Brand Strategy & Identity", "Creative Design", "Marketing Operations"],
+  },
+];
+
 export const services = [
   {
     number: "01",

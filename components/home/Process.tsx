@@ -120,12 +120,12 @@ export function Process() {
           <h2 className="section-heading lg:col-span-2">
             <span className="block overflow-hidden py-1">
               <span data-process-word className="block">
-                No mystery.
+                No mystery
               </span>
             </span>
             <span className="block overflow-hidden py-1">
               <span data-process-word className="block">
-                Just method.
+                Just method
               </span>
             </span>
           </h2>

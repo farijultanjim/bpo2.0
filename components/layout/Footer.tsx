@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUp, Download, ShieldCheck } from "lucide-react";
 import { MOTION, prefersReducedMotion, registerMotionEasings } from "@/app/lib/motion";
+import { serviceCategories } from "@/app/lib/services";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -15,16 +16,6 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
-const SERVICES_LINKS = [
-  { label: "Freight Forwarding", href: "/services" },
-  { label: "Global Control Tower", href: "/services" },
-  { label: "24/7 Customer Service", href: "/services" },
-  { label: "Carrier Sourcing & Dispatch", href: "/services" },
-  { label: "Fleet & Truckload Tracking", href: "/services" },
-  { label: "Freight Billing & Audit", href: "/services" },
-  { label: "Marketing & Growth", href: "/services" },
-  { label: "Dedicated Logistics Staffing", href: "/services" },
-];
 
 const LEGAL_LINKS = [
   { label: "Privacy Policy", href: "/#infrastructure" },
@@ -369,13 +360,13 @@ export function Footer() {
                 Services
               </h3>
               <ul className="space-y-2.5 text-sm">
-                {SERVICES_LINKS.map((link) => (
-                  <li key={link.label}>
+                {serviceCategories.map((category) => (
+                  <li key={category.id}>
                     <Link
-                      href={link.href}
+                      href={`/services#${category.id}`}
                       className="text-background/75 transition-colors duration-400 ease-[var(--ease-micro)] hover:text-background"
                     >
-                      {link.label}
+                      {category.title}
                     </Link>
                   </li>
                 ))}

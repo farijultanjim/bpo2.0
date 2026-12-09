@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Compass, Headset, Megaphone, Plane, Receipt, Route } from "lucide-react";
-import { services, web3CommunityManagement } from "@/app/lib/services";
+import { services, serviceCategories } from "@/app/lib/services";
 import { CtaButton } from "@/components/ui/CtaButton";
 import GlowingFadedTextReveal from "@/components/ui/GlowingFadedTextReveal";
 import { useLayoutEffect, useRef } from "react";
@@ -23,50 +23,6 @@ const titleRevealColors = [
   { initial: "#ffdfd1", accent: "#fff49b" },
 ];
 
-const categories = [
-  {
-    title: "Freight & Logistics Outsourcing",
-    summary: "Dedicated teams for freight execution, shipment visibility, and key account support.",
-    services: [
-      "Air & Ocean Freight Operations",
-      "Import & Export Support",
-      "Dispatch Operations",
-      "Trucking Operations",
-      "Control Tower & Key Account Management (KAM)",
-    ],
-  },
-  {
-    title: "Business Process Outsourcing",
-    summary: "Offshore teams for customer-facing and back-office work inside your existing systems.",
-    services: [
-      "Customer Service & Call Center",
-      "CRM Operations",
-      "Finance & Accounting",
-      "HR & Talent Acquisition",
-    ],
-  },
-  {
-    title: "Specialized Back-Office Services",
-    summary: "Dedicated support for property preservation and procurement workflows.",
-    services: ["Property Preservation Support", "Procurement Support"],
-  },
-  {
-    title: "Digital Product & Engineering",
-    summary: "Design and development for websites, mobile apps, and games, plus community operations for Web3 projects.",
-    services: [
-      "UI/UX Design",
-      "Web Development",
-      "Mobile App Development",
-      "Game Development",
-      web3CommunityManagement.title,
-    ],
-  },
-  {
-    title: "Brand, Creative & Marketing",
-    summary: "Build your brand, produce creative assets, and support ongoing marketing campaigns.",
-    services: ["Brand Strategy & Identity", "Creative Design", "Marketing Operations"],
-  },
-];
 
 export function ServiceStackPreview() {
   const stackRef = useRef<HTMLElement>(null);
@@ -106,8 +62,8 @@ export function ServiceStackPreview() {
   }, []);
 
   return (
-    <section ref={stackRef} aria-label="Spectra services" className="isolate bg-background">
-      {categories.map((category, index) => {
+    <section id="services" ref={stackRef} aria-label="NexG services" className="isolate bg-background">
+      {serviceCategories.map((category, index) => {
         const service = services[index];
         const Icon = serviceIcons[index];
 

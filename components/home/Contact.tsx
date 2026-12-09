@@ -103,7 +103,7 @@ export function Contact() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <CtaButton
-                href="mailto:contact@spectra.com"
+                href="mailto:contact@nexg.com"
               >
                 Get in touch
               </CtaButton>

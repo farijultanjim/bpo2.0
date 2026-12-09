@@ -2,26 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
+  ArrowUpRight,
   ChevronDown,
-  Compass,
+  ClipboardList,
+  Code2,
   Headset,
   Megaphone,
   Plane,
-  Receipt,
-  Route,
-  Truck,
-  Users,
 } from "lucide-react";
 import { useMagnetic } from "@/app/lib/use-magnetic";
 import { MOTION } from "@/app/lib/motion";
+import { serviceCategories } from "@/app/lib/services";
 
 const EASE = MOTION.signature.css;
 const CURVE_EASE = MOTION.signature.framer;
+const SERVICES_NAV_WIDTH = 630;
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -30,63 +31,11 @@ const NAV_LINKS = [
   { label: "Referrals", href: "/referrals" },
   { label: "Contact", href: "/contact" },
 ];
-const SERVICES_MENU = [
-  {
-    number: "01",
-    title: "Freight Forwarding",
-    tagline: "Air & ocean, import & export files",
-    href: "#services",
-    icon: Plane,
-  },
-  {
-    number: "02",
-    title: "Global Control Tower",
-    tagline: "Live supply chain visibility & tracking",
-    href: "#services",
-    icon: Compass,
-  },
-  {
-    number: "03",
-    title: "24/7 Customer Service",
-    tagline: "Round-the-clock desks for shippers",
-    href: "#services",
-    icon: Headset,
-  },
-  {
-    number: "04",
-    title: "Carrier Sourcing & Dispatch",
-    tagline: "Capacity booking & driver check-calls",
-    href: "#services",
-    icon: Route,
-  },
-  {
-    number: "05",
-    title: "Fleet & Truckload Tracking",
-    tagline: "FTL & LTL track & trace across global lanes",
-    href: "#services",
-    icon: Truck,
-  },
-  {
-    number: "06",
-    title: "Freight Billing & Audit",
-    tagline: "Invoice matching, rate audits & claims",
-    href: "#services",
-    icon: Receipt,
-  },
-  {
-    number: "07",
-    title: "Marketing & Growth",
-    tagline: "Lead generation & outreach for 3PLs",
-    href: "#services",
-    icon: Megaphone,
-  },
-  {
-    number: "08",
-    title: "Dedicated Logistics Staffing",
-    tagline: "Vetted offshore talent placed in 14 days",
-    href: "#services",
-    icon: Users,
-  },
+const SERVICE_TILES = [
+  { icon: Headset, tone: "bg-[#e7efdc]" },
+  { icon: ClipboardList, tone: "bg-[#f0eadb]" },
+  { icon: Code2, tone: "bg-[#e3edf0]" },
+  { icon: Megaphone, tone: "bg-[#eee7ed]" },
 ];
 
 
@@ -385,7 +334,7 @@ export function Header() {
                 aria-label="Primary"
                 initial={false}
                 animate={{
-                  width: isServicesOpen ? Math.max(630, navWidth ?? 0) : navWidth ?? "auto",
+                  width: isServicesOpen ? Math.max(SERVICES_NAV_WIDTH, navWidth ?? 0) : navWidth ?? "auto",
                   boxShadow: isServicesOpen
                     ? "0 24px 60px -12px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.06)"
                     : "0 4px 14px -2px rgba(0, 0, 0, 0.12)",
@@ -397,6 +346,11 @@ export function Header() {
                 onMouseLeave={() => {
                   setHoveredIndex(null);
                   handleServicesLeave();
+                }}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setIsServicesOpen(false);
+                  }
                 }}
                 className="relative overflow-hidden rounded-[calc(var(--nav-item-radius)+var(--nav-inset)+1px)] border border-line/40 bg-surface/95 p-(--nav-inset) backdrop-blur-2xl transition-colors duration-300 [--nav-inset:0.355rem] [--nav-item-radius:1.125rem]"
               >
@@ -415,6 +369,9 @@ export function Header() {
                       <Link
                         key={link.label}
                         href={link.href}
+                        onFocus={() => {
+                          if (isServicesLink) handleServicesEnter();
+                        }}
                         onMouseEnter={() => {
                           setHoveredIndex(idx);
                           if (isServicesLink) {
@@ -489,78 +446,68 @@ export function Header() {
                         height: { duration: 0.38, ease: CURVE_EASE },
                         opacity: { duration: 0.25, ease: CURVE_EASE },
                       }}
-                      className="w-full overflow-hidden contain-[inline-size]"
+                      className="relative left-1/2 -translate-x-1/2 overflow-hidden"
+                      style={{
+                        width: `calc(${Math.max(SERVICES_NAV_WIDTH, navWidth ?? 0)}px - 2 * var(--nav-inset) - 2px)`,
+                      }}
                       onMouseEnter={handleServicesEnter}
                       onMouseLeave={handleServicesLeave}
                     >
-                      {/* Subtle separator inside the pill */}
-                      <div className="mx-2 my-2 h-px bg-line/25" />
-
-                      {/* Header Sub-bar */}
-                      <div className="flex items-center justify-between px-3 pt-3 pb-2">
-                        <div className="flex items-center gap-2">
-                          <span className="size-1.5 rounded-full bg-accent animate-pulse" />
-                          <span className="text-[11px] font-extrabold uppercase tracking-widest text-foreground/80">
-                            Specialized Operations • 8 Core Divisions
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-bold text-primary uppercase tracking-wider bg-accent/25 px-2.5 py-0.5 rounded-full">
-                          24/7 Global Desk
-                        </span>
-                      </div>
-
-                      {/* 2-Column Grid of 8 Services */}
-                      <div className="grid grid-cols-2 gap-2 p-1.5">
-                        {SERVICES_MENU.map((service) => {
-                          const Icon = service.icon;
-
-                          return (
-                            <a
-                              key={service.number}
-                              href={service.href}
-                              onClick={(e) => {
-                                setIsServicesOpen(false);
-                                smoothScrollTo(service.href, e);
-                              }}
-                              className="group/item flex items-start gap-3 rounded-2xl p-2.5 transition-all duration-400 ease-(--ease-micro) hover:bg-accent/15 cursor-pointer"
-                            >
-                              <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-line/40 bg-canvas/80 text-foreground transition-all duration-400 ease-(--ease-micro) group-hover/item:border-accent group-hover/item:bg-accent group-hover/item:text-primary shadow-xs">
-                                <Icon size={17} strokeWidth={1.8} />
-                              </span>
-                              <div className="min-w-0 flex-1">
-                                <div className="flex items-center gap-2">
-                                  <span className="text-[10px] font-mono font-bold text-accent-hover tracking-wider">
-                                    {service.number}
-                                  </span>
-                                  <h4 className="font-bricolage text-[13px] font-bold uppercase tracking-tight text-foreground transition-colors duration-400 ease-(--ease-micro) group-hover/item:text-primary truncate">
-                                    {service.title}
-                                  </h4>
-                                </div>
-                                <p className="mt-0.5 text-[11px] leading-snug text-muted line-clamp-1">
-                                  {service.tagline}
-                                </p>
-                              </div>
-                            </a>
-                          );
-                        })}
-                      </div>
-
-                      {/* Bottom Footer Action Strip */}
-                      <div className="mt-2 flex items-center justify-between rounded-b-(--nav-item-radius) border-t border-line/25 bg-canvas/40 px-4 py-2.5">
-                        <p className="text-[11px] font-medium text-muted">
-                          Direct integration into CargoWise, McLeod & freight TMS.
-                        </p>
-                        <a
-                          href="#services"
-                          onClick={(e) => {
-                            setIsServicesOpen(false);
-                            smoothScrollTo("#services", e);
-                          }}
-                          className="group/link inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:text-accent-hover transition-colors duration-400 ease-(--ease-micro) cursor-pointer"
+                      <div className="mt-1.5 grid grid-cols-[0.9fr_2fr] gap-2 border-t border-line/40 px-1.5 pt-2.5">
+                        <Link
+                          href={`/services#${serviceCategories[0].id}`}
+                          onClick={() => setIsServicesOpen(false)}
+                          className="group/feature relative isolate flex min-h-52 flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-primary p-4 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         >
-                          <span>Explore all services</span>
-                          <span className="transition-transform duration-400 ease-(--ease-micro) group-hover/link:translate-x-1">→</span>
-                        </a>
+                          <Image
+                            src="/images/about/port-aerial.jpg"
+                            alt=""
+                            fill
+                            sizes="200px"
+                            className="-z-20 object-cover transition-transform duration-500 ease-(--ease-signature) motion-safe:group-hover/feature:scale-105"
+                          />
+                          <span aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-primary/75 via-primary/60 to-[#0a211a]" />
+                          <span className="grid size-9 place-items-center rounded-full bg-accent text-primary">
+                            <Plane aria-hidden="true" size={17} strokeWidth={1.8} />
+                          </span>
+                          <span className="flex items-end gap-2">
+                            <span className="font-bricolage text-[1.2rem] font-semibold leading-[1.05] tracking-tight">
+                              {serviceCategories[0].title}
+                            </span>
+                            <ArrowUpRight aria-hidden="true" size={16} className="shrink-0 transition-transform motion-safe:group-hover/feature:-translate-y-0.5 motion-safe:group-hover/feature:translate-x-0.5" />
+                          </span>
+                        </Link>
+                        <div className="grid grid-cols-2 gap-2">
+                          {serviceCategories.slice(1).map((category, index) => {
+                            const { icon: Icon, tone } = SERVICE_TILES[index];
+                            return (
+                              <Link
+                                key={category.id}
+                                href={`/services#${category.id}`}
+                                onClick={() => setIsServicesOpen(false)}
+                                className={`group/item relative flex min-w-0 flex-col items-start justify-between gap-3 rounded-2xl p-3 text-primary transition-colors duration-300 hover:bg-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${tone}`}
+                              >
+                                <span className="grid size-8 place-items-center rounded-full bg-white/75">
+                                  <Icon aria-hidden="true" size={16} strokeWidth={1.8} />
+                                </span>
+                                <ArrowUpRight aria-hidden="true" size={15} className="absolute right-3 top-3 opacity-50 transition-opacity duration-300 group-hover/item:opacity-100 group-focus-visible/item:opacity-100" />
+                                <span className="font-bricolage text-sm font-semibold leading-[1.15] tracking-tight">
+                                  {category.title}
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      <div className="flex justify-end px-3 pb-2 pt-2">
+                        <Link
+                          href="/services"
+                          onClick={() => setIsServicesOpen(false)}
+                          className="group/all inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-accent/25 focus-visible:outline-2 focus-visible:outline-primary"
+                        >
+                          Explore all services
+                          <ArrowUpRight aria-hidden="true" size={14} className="transition-transform motion-safe:group-hover/all:-translate-y-0.5 motion-safe:group-hover/all:translate-x-0.5" />
+                        </Link>
                       </div>
                     </motion.div>
                   )}

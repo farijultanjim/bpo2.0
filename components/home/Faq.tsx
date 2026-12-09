@@ -87,7 +87,7 @@ export function Faq() {
             >
               Before we
               <br />
-              scale up.
+              scale up
             </h2>
             <p
               data-faq-heading
