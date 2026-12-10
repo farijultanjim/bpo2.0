@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Minus, Plus } from "lucide-react";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { MOTION, prefersReducedMotion, registerMotionEasings } from "@/app/lib/motion";
 
 const questions = [
@@ -31,7 +31,6 @@ const questions = [
 
 export function Faq() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [openItem, setOpenItem] = useState(0);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -134,57 +133,7 @@ export function Faq() {
             </div>
           </div>
 
-          <div data-faq-list data-skip-text-reveal className="lg:col-span-2 border-t border-foreground">
-            {questions.map((item, index) => {
-              const isOpen = openItem === index;
-              const panelId = `faq-panel-${index}`;
-
-              return (
-                <article
-                  data-faq-item
-                  key={item.question}
-                  className="border-b border-foreground/20"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenItem(isOpen ? -1 : index)}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    className="group flex w-full items-start justify-between gap-8 py-7 text-left sm:py-9 cursor-pointer"
-                  >
-                    <span className="flex gap-5 sm:gap-8">
-                      <span className="pt-1 text-xs font-extrabold tracking-widest text-foreground/40">
-                        0{index + 1}
-                      </span>
-                      <span className="max-w-2xl font-bricolage text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
-                        {item.question}
-                      </span>
-                    </span>
-                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-foreground/25 transition-all duration-500 ease-[var(--ease-micro)] group-hover:bg-primary group-hover:text-background">
-                      {isOpen ? (
-                        <Minus size={18} strokeWidth={1.8} />
-                      ) : (
-                        <Plus size={18} strokeWidth={1.8} />
-                      )}
-                    </span>
-                  </button>
-
-                  <div
-                    id={panelId}
-                    className={`grid transition-[grid-template-rows] duration-700 ease-[var(--ease-micro)] ${
-                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <p className="max-w-2xl pb-8 pl-10 pr-16 text-sm font-medium leading-relaxed text-foreground/70 sm:pb-10 sm:pl-16 sm:text-base">
-                        {item.answer}
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <FaqAccordion questions={questions} className="lg:col-span-2" />
         </div>
       </div>
     </section>

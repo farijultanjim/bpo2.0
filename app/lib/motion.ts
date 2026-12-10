@@ -36,6 +36,7 @@ export const MOTION = {
     micro: 0.25,
     ui: 0.38,
     reveal: 0.75,
+    accordion: 0.7,
     exit: 0.3,
   },
 } as const;
@@ -49,6 +50,7 @@ export const HERO_INTRO = {
   heading: { offset: 115, duration: 1.35, stagger: 0.14 },
   mediaAt: 0.18,
   subtitle: { at: 0.45, offset: 105, duration: 1.25, stagger: 0.14 },
+  meta: { at: 0.68, offset: 16, duration: 0.95 },
 } as const;
 
 export function registerHeroIntroEase() {
@@ -56,6 +58,24 @@ export function registerHeroIntroEase() {
   gsap.registerPlugin(CustomEase);
   CustomEase.create(HERO_INTRO.ease, ".8, 0, .3, 1");
   heroRegistered = true;
+}
+
+export function createHeroIntroTimeline(
+  targets: { heading: gsap.TweenTarget; subtitle: gsap.TweenTarget; meta: gsap.TweenTarget },
+  onComplete?: () => void,
+) {
+  registerHeroIntroEase();
+  const { heading, subtitle, meta } = HERO_INTRO;
+  return gsap.timeline({ delay: HERO_INTRO.delay, defaults: { ease: HERO_INTRO.ease }, onComplete })
+    .fromTo(targets.heading, { yPercent: heading.offset, autoAlpha: 0 }, {
+      yPercent: 0, autoAlpha: 1, duration: heading.duration, stagger: heading.stagger,
+    }, 0)
+    .fromTo(targets.subtitle, { yPercent: subtitle.offset, autoAlpha: 0 }, {
+      yPercent: 0, autoAlpha: 1, duration: subtitle.duration, stagger: subtitle.stagger,
+    }, subtitle.at)
+    .fromTo(targets.meta, { y: meta.offset, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: meta.duration,
+    }, meta.at);
 }
 
 /**

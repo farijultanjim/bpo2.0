@@ -7,12 +7,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUp, Download, ShieldCheck } from "lucide-react";
 import { MOTION, prefersReducedMotion, registerMotionEasings } from "@/app/lib/motion";
 import { serviceCategories } from "@/app/lib/services";
+import { CONTACT_EMAIL, GLOBAL_OFFICES } from "@/app/lib/company-contact";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "About us", href: "/about" },
-  { label: "FAQ", href: "/faq" },
+  { label: "Referrals", href: "/referrals" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -23,26 +25,6 @@ const LEGAL_LINKS = [
   { label: "ISO 27001 & SOC 2", href: "/#infrastructure" },
 ];
 
-const GLOBAL_OFFICES = [
-  {
-    city: "New York",
-    address: "47 Macdonough St, Apt 01, Brooklyn, NY 11216",
-    phone: "+1 (800) 592-7489",
-    iconPath: "/images/cities/new-york.svg",
-  },
-  {
-    city: "Dubai",
-    address: "B1906 East Wing, Latifa Towers, Sheikh Zayed Rd",
-    phone: "+971 50 196 6827",
-    iconPath: "/images/cities/dubai.svg",
-  },
-  {
-    city: "Dhaka",
-    address: "Gulshan Avenue, Level-06, Dhaka - 1212, Bangladesh",
-    phone: "+880 1880 858701",
-    iconPath: "/images/cities/dhaka.svg",
-  },
-];
 
 const SOCIAL_LINKS = [
   {
@@ -277,10 +259,10 @@ export function Footer() {
               className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"
             >
               <a
-                href="mailto:contact@nexg.com"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="font-semibold text-background transition-colors duration-400 ease-[var(--ease-micro)] hover:text-accent"
               >
-                contact@nexg.com
+                {CONTACT_EMAIL}
               </a>
               <span className="text-white/20">•</span>
               <a

@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   HERO_INTRO,
   MOTION,
+  createHeroIntroTimeline,
   prefersReducedMotion,
   registerHeroIntroEase,
   registerMotionEasings,
@@ -69,40 +70,19 @@ export function Hero() {
         ease: HERO_INTRO.ease,
       });
 
-      gsap.timeline({
-        delay: HERO_INTRO.delay,
-        defaults: { ease: HERO_INTRO.ease },
-        onComplete: () => {
+      createHeroIntroTimeline(
+        {
+          heading: "[data-hero-line] > span",
+          subtitle: "[data-hero-card]",
+          meta: "[data-hero-scroll-cue]",
+        },
+        () => {
           introComplete = true;
           if (videoReady) videoReveal?.play();
         },
-      })
-        .fromTo(
-          "[data-hero-line] > span",
-          { yPercent: HERO_INTRO.heading.offset, autoAlpha: 0 },
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            duration: HERO_INTRO.heading.duration,
-            stagger: HERO_INTRO.heading.stagger,
-          },
-          0,
-        )
-        .call(() => {
-          if (videoReady) videoReveal?.play();
-        }, undefined, HERO_INTRO.mediaAt)
-        .fromTo(
-          "[data-hero-card]",
-          { yPercent: HERO_INTRO.subtitle.offset, autoAlpha: 0 },
-          { yPercent: 0, autoAlpha: 1, duration: HERO_INTRO.subtitle.duration },
-          HERO_INTRO.subtitle.at,
-        )
-        .fromTo(
-          "[data-hero-scroll-cue]",
-          { y: 16, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.95 },
-          0.68,
-        );
+      ).call(() => {
+        if (videoReady) videoReveal?.play();
+      }, undefined, HERO_INTRO.mediaAt);
 
       gsap.to(content, {
         yPercent: -18,
