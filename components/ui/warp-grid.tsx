@@ -621,7 +621,7 @@ export function WarpGrid({
                   alt={it.alt}
                   loading="lazy"
                   decoding="async"
-                  className="absolute inset-0 size-full rounded-[16px] object-cover transition-opacity duration-300"
+                  className="absolute inset-0 size-full rounded-2xl object-cover transition-opacity duration-300"
                 />
               </div>
               <div className="mt-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -630,7 +630,7 @@ export function WarpGrid({
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 20 20"
-                  className="absolute top-1/2 left-0 h-[0.8em] w-[0.8em] -translate-x-2 -translate-y-1/2 opacity-0 transition-[opacity,translate] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                  className="absolute top-1/2 left-0 h-[0.8em] w-[0.8em] -translate-x-2 -translate-y-1/2 opacity-0 transition-[opacity,translate] duration-1100 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
                 >
                   <path
                     d="M2 10h15M11 4l6 6-6 6"
@@ -639,7 +639,7 @@ export function WarpGrid({
                     strokeWidth="1.8"
                   />
                 </svg>
-                <span className="inline-block transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[1.15em] group-focus-visible:translate-x-[1.15em]">
+                <span className="inline-block transition-transform duration-1100 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[1.15em] group-focus-visible:translate-x-[1.15em]">
                   <Roll text={it.title} shown={settled} />
                 </span>
               </p>
@@ -666,7 +666,7 @@ export function WarpGrid({
                 <a
                   data-card
                   href={it.href}
-                  className="group block rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+                  className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
                 >
                   {body}
                 </a>

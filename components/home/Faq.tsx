@@ -41,15 +41,6 @@ export function Faq() {
     if (prefersReducedMotion()) return;
 
     const context = gsap.context(() => {
-      gsap.from("[data-faq-heading]", {
-        y: 70,
-        opacity: 0,
-        duration: 1.15,
-        stagger: 0.08,
-        ease: MOTION.signature.gsap,
-        scrollTrigger: { trigger: section, start: "top 70%" },
-      });
-
       gsap.from("[data-faq-item]", {
         y: 45,
         opacity: 0,
@@ -75,14 +66,13 @@ export function Faq() {
       <div className="mx-auto max-w-site">
         <div className="grid gap-16 lg:grid-cols-3 lg:gap-24">
           <div className="lg:col-span-1 lg:sticky lg:top-32 lg:h-fit">
-            <div data-faq-heading className="mb-7 flex items-center gap-3">
+            <div className="mb-7 flex items-center gap-3">
               <span className="size-2 rounded-full bg-accent" />
               <p className="text-xs font-bold uppercase tracking-widest">
                 Straight answers
               </p>
             </div>
             <h2
-              data-faq-heading
               className="section-heading"
             >
               Before we
@@ -90,7 +80,6 @@ export function Faq() {
               scale up
             </h2>
             <p
-              data-faq-heading
               className="mt-8 max-w-sm text-base font-medium leading-relaxed text-foreground/70"
             >
               Clear expectations build reliable partnerships. Here are the
@@ -98,7 +87,7 @@ export function Faq() {
             </p>
 
             {/* Playful Architectural Doodle & Curved Arrow pointing toward FAQ list */}
-            <div data-faq-heading className="mt-10 hidden lg:block select-none" aria-hidden="true">
+            <div className="mt-10 hidden lg:block select-none" aria-hidden="true">
               <svg
                 viewBox="0 0 240 150"
                 fill="none"
@@ -145,7 +134,7 @@ export function Faq() {
             </div>
           </div>
 
-          <div data-faq-list className="lg:col-span-2 border-t border-foreground">
+          <div data-faq-list data-skip-text-reveal className="lg:col-span-2 border-t border-foreground">
             {questions.map((item, index) => {
               const isOpen = openItem === index;
               const panelId = `faq-panel-${index}`;

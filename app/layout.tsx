@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { TextReveals } from "@/components/layout/TextReveals";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import "./globals.css";
 
@@ -40,6 +41,7 @@ export default function RootLayout({
         </noscript>
         {/* <CustomCursor /> */}
         <SmoothScroll>
+          <TextReveals />
           <Header />
           {children}
           <Footer />
