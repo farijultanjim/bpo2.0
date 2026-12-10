@@ -4,8 +4,10 @@ import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
+  HERO_INTRO,
   MOTION,
   prefersReducedMotion,
+  registerHeroIntroEase,
   registerMotionEasings,
 } from "@/app/lib/motion";
 import { CtaButton } from "@/components/ui/CtaButton";
@@ -29,6 +31,7 @@ export function Hero() {
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     registerMotionEasings();
+    registerHeroIntroEase();
 
     const section = sectionRef.current;
     const video = videoRef.current;
@@ -38,23 +41,18 @@ export function Hero() {
     const isReduced = prefersReducedMotion();
     setReduced(isReduced);
 
-    let introStarted = false;
-    let introTimeline: gsap.core.Timeline | null = null;
-    let readyTimer = 0;
-
-    const startIntro = () => {
-      if (introStarted) return;
-      introStarted = true;
-      window.clearTimeout(readyTimer);
-      document.documentElement.dataset.ridgeIntroReady = "true";
-      window.dispatchEvent(new CustomEvent("ridge:intro-ready"));
-      introTimeline?.play();
-      ScrollTrigger.refresh();
+    let videoReady = video.readyState >= 3 && !video.paused;
+    let introComplete = false;
+    let videoReveal: gsap.core.Tween | undefined;
+    const onVideoPlaying = () => {
+      videoReady = true;
+      if (introComplete) videoReveal?.play();
     };
 
     const scope = gsap.context(() => {
       if (isReduced) {
-        gsap.set([video, "[data-hero-line] > span", "[data-hero-detail]"], {
+        video.pause();
+        gsap.set(["[data-hero-line] > span", "[data-hero-detail]"], {
           autoAlpha: 1,
           scale: 1,
           y: 0,
@@ -64,32 +62,46 @@ export function Hero() {
         return;
       }
 
-      introTimeline = gsap
-        .timeline({ paused: true, defaults: { ease: MOTION.signature.gsap } })
-        .addLabel("contentReveal", 0.18)
-        .fromTo(
-          video,
-          { autoAlpha: 0 },
-          { autoAlpha: 1, duration: 1.8, ease: MOTION.signature.gsap },
-          0,
-        )
+      videoReveal = gsap.to(video, {
+        paused: true,
+        opacity: 1,
+        duration: 1.5,
+        ease: HERO_INTRO.ease,
+      });
+
+      gsap.timeline({
+        delay: HERO_INTRO.delay,
+        defaults: { ease: HERO_INTRO.ease },
+        onComplete: () => {
+          introComplete = true;
+          if (videoReady) videoReveal?.play();
+        },
+      })
         .fromTo(
           "[data-hero-line] > span",
-          { yPercent: 110, autoAlpha: 0 },
-          { yPercent: 0, autoAlpha: 1, duration: 1.85, stagger: 0.16 },
-          "contentReveal",
+          { yPercent: HERO_INTRO.heading.offset, autoAlpha: 0 },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            duration: HERO_INTRO.heading.duration,
+            stagger: HERO_INTRO.heading.stagger,
+          },
+          0,
         )
+        .call(() => {
+          if (videoReady) videoReveal?.play();
+        }, undefined, HERO_INTRO.mediaAt)
         .fromTo(
-          "[data-hero-detail]:not([data-hero-scroll-cue])",
-          { y: 28, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 1.5 },
-          "contentReveal",
+          "[data-hero-card]",
+          { yPercent: HERO_INTRO.subtitle.offset, autoAlpha: 0 },
+          { yPercent: 0, autoAlpha: 1, duration: HERO_INTRO.subtitle.duration },
+          HERO_INTRO.subtitle.at,
         )
         .fromTo(
           "[data-hero-scroll-cue]",
-          { y: 28, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 1.5 },
-          1.1,
+          { y: 16, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.95 },
+          0.68,
         );
 
       gsap.to(content, {
@@ -130,22 +142,14 @@ export function Hero() {
         });
     }, section);
 
-    if (video.readyState >= 2) {
-      startIntro();
-    } else {
-      video.addEventListener("loadeddata", startIntro, { once: true });
-    }
-
-    readyTimer = window.setTimeout(startIntro, 600);
+    if (!isReduced) video.addEventListener("playing", onVideoPlaying, { once: true });
 
     const onResize = () => ScrollTrigger.refresh();
     window.addEventListener("resize", onResize);
 
     return () => {
-      window.clearTimeout(readyTimer);
       window.removeEventListener("resize", onResize);
-      video.removeEventListener("loadeddata", startIntro);
-      delete document.documentElement.dataset.ridgeIntroReady;
+      video.removeEventListener("playing", onVideoPlaying);
       scope.revert();
     };
   }, []);
@@ -157,14 +161,15 @@ export function Hero() {
         className={`relative bg-primary ${reduced ? "h-svh" : "h-[235svh]"}`}
       >
         <div className="sticky top-0 h-svh overflow-hidden">
+          <div aria-hidden="true" className="absolute inset-0 scale-105 bg-[url('/intro-poster.webp')] bg-cover bg-center" />
           <video
             ref={videoRef}
-            src="/intro.mp4"
-            autoPlay
+            src={reduced ? undefined : "/intro.mp4"}
+            autoPlay={!reduced}
             loop
             muted
             playsInline
-            className="absolute inset-0 block h-full w-full object-cover scale-105 opacity-0"
+            className="absolute inset-0 block h-full w-full object-cover scale-105 opacity-0 motion-reduce:hidden"
             aria-hidden="true"
           />
 
@@ -184,23 +189,22 @@ export function Hero() {
                 </span>
               </h1>
 
-              <div className="lg:col-span-1 flex flex-col items-start gap-5 rounded-2xl bg-primary/40 p-5 backdrop-blur-sm lg:mb-7 lg:p-6">
-                <p
+              <div className="overflow-hidden rounded-2xl lg:col-span-1 lg:mb-7">
+                <div
+                  data-hero-card
                   data-hero-detail
-                  className="invisible max-w-md text-sm font-medium leading-relaxed text-background/90 sm:text-base"
+                  className="invisible flex flex-col items-start gap-5 rounded-2xl bg-primary/40 p-5 backdrop-blur-sm lg:p-6"
                 >
-                  Your offshore partner for freight forwarding and logistics
-                  operations. 200+ domain experts aligned to US, UK, Canada,
-                  Australia &amp; UAE hours with 24/7 support and up to 71%
-                  lower cost per FTE.
-                </p>
-                <CtaButton
-                  data-hero-detail
-                  href="#services"
-                  className="pointer-events-auto invisible"
-                >
-                  Explore services
-                </CtaButton>
+                  <p className="max-w-md text-sm font-medium leading-relaxed text-background/90 sm:text-base">
+                    Your offshore partner for freight forwarding and logistics
+                    operations. 200+ domain experts aligned to US, UK, Canada,
+                    Australia &amp; UAE hours with 24/7 support and up to 71%
+                    lower cost per FTE.
+                  </p>
+                  <CtaButton href="#services" className="pointer-events-auto">
+                    Explore services
+                  </CtaButton>
+                </div>
               </div>
             </div>
           </div>

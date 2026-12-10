@@ -41,6 +41,22 @@ export const MOTION = {
 } as const;
 
 let registered = false;
+let heroRegistered = false;
+
+export const HERO_INTRO = {
+  ease: "hop",
+  delay: 0.12,
+  heading: { offset: 115, duration: 1.35, stagger: 0.14 },
+  mediaAt: 0.18,
+  subtitle: { at: 0.45, offset: 105, duration: 1.25, stagger: 0.14 },
+} as const;
+
+export function registerHeroIntroEase() {
+  if (heroRegistered) return;
+  gsap.registerPlugin(CustomEase);
+  CustomEase.create(HERO_INTRO.ease, ".8, 0, .3, 1");
+  heroRegistered = true;
+}
 
 /**
  * Registers the signature CustomEase with GSAP once per client session.

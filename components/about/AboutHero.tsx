@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "framer-motion";
 import gsap from "gsap";
-import { CustomEase } from "gsap/CustomEase";
+import { HERO_INTRO, registerHeroIntroEase } from "@/app/lib/motion";
 
 const HERO_PILLS = [
   { value: "24/7", label: "Operations support" },
@@ -33,8 +33,7 @@ export function AboutHero() {
   const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -70]);
 
   useLayoutEffect(() => {
-    gsap.registerPlugin(CustomEase);
-    CustomEase.create("hop", ".8, 0, .3, 1");
+    registerHeroIntroEase();
 
     const ctx = gsap.context(() => {
       if (reduced) {
@@ -65,18 +64,18 @@ export function AboutHero() {
         autoAlpha: 0,
       });
 
-      const tl = gsap.timeline({ delay: 0.12 });
+      const tl = gsap.timeline({ delay: HERO_INTRO.delay });
 
       // 1. Center monumental lines hop up with signature "hop" ease
       tl.fromTo(
         "[data-hop-line] > span",
-        { yPercent: 115, autoAlpha: 0 },
+        { yPercent: HERO_INTRO.heading.offset, autoAlpha: 0 },
         {
           yPercent: 0,
           autoAlpha: 1,
-          duration: 1.35,
-          stagger: 0.14,
-          ease: "hop",
+          duration: HERO_INTRO.heading.duration,
+          stagger: HERO_INTRO.heading.stagger,
+          ease: HERO_INTRO.ease,
         },
         0,
       );
@@ -89,23 +88,23 @@ export function AboutHero() {
           rotate: (i: number) => (i === 0 ? -15 : 15),
           autoAlpha: 1,
           duration: 1.5,
-          ease: "hop",
+          ease: HERO_INTRO.ease,
         },
-        0.18,
+        HERO_INTRO.mediaAt,
       );
 
       // 3. Staggered MaskRevealUp subtitle lines
       tl.fromTo(
         "[data-mask-up] > span",
-        { yPercent: 105, autoAlpha: 0 },
+        { yPercent: HERO_INTRO.subtitle.offset, autoAlpha: 0 },
         {
           yPercent: 0,
           autoAlpha: 1,
-          duration: 1.25,
-          stagger: 0.14,
-          ease: "hop",
+          duration: HERO_INTRO.subtitle.duration,
+          stagger: HERO_INTRO.subtitle.stagger,
+          ease: HERO_INTRO.ease,
         },
-        0.45,
+        HERO_INTRO.subtitle.at,
       );
 
       // 4. Certification pills settle cleanly
@@ -116,7 +115,7 @@ export function AboutHero() {
           y: 0,
           autoAlpha: 1,
           duration: 0.95,
-          ease: "hop",
+          ease: HERO_INTRO.ease,
         },
         0.68,
       );
