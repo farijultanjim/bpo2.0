@@ -1,0 +1,20 @@
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .service {
+      interpolate-size: allow-keywords;
+    }
+
+    .service::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition-property: block-size, content-visibility;
+      transition-duration: inherit;
+      transition-timing-function: var(--ease-micro);
+      transition-behavior: allow-discrete;
+    }
+
+    .service[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

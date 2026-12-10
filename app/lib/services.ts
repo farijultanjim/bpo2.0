@@ -12,7 +12,7 @@ export const web3CommunityManagement = {
     "Ambassador & Shilling Group Management",
     "Community Support & Customer Engagement",
   ],
-};
+} as const;
 
 export const serviceCategories = [
   {
@@ -62,7 +62,7 @@ export const serviceCategories = [
     summary: "Build your brand, produce creative assets, and support ongoing marketing campaigns.",
     services: ["Brand Strategy & Identity", "Creative Design", "Marketing Operations"],
   },
-];
+] as const;
 
 export const services = [
   {
