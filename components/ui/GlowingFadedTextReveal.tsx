@@ -29,13 +29,15 @@ export default function GlowingFadedTextReveal({
     const media = gsap.matchMedia();
 
     media.add(
-      "(prefers-reduced-motion: no-preference)",
-      () => {
-        if (!ref.current) return;
+      { motion: "(prefers-reduced-motion: no-preference)", touch: "(pointer: coarse)" },
+      ({ conditions }) => {
+        if (!ref.current || !conditions?.motion) return;
         const isServiceCard = variant === "service-card";
+        const wordReveal = isServiceCard && conditions.touch;
         const split = new SplitText(ref.current.children, {
-          type: "words,chars",
+          type: wordReveal ? "words" : "words,chars",
         });
+        const targets = wordReveal ? split.words : split.chars;
 
         gsap
           .timeline({
@@ -47,7 +49,7 @@ export default function GlowingFadedTextReveal({
             },
           })
           .fromTo(
-            split.chars,
+            targets,
             { color: colorInitial, ...(isServiceCard && { opacity: 0.35 }) },
             {
               color: colorAccent,
@@ -57,7 +59,7 @@ export default function GlowingFadedTextReveal({
             },
           )
           .to(
-            split.chars,
+            targets,
             { color: colorFinal, duration: 0.15, stagger: isServiceCard ? { amount: 0.42 } : 0.025 },
             isServiceCard ? 0.4 : 0.15,
           );

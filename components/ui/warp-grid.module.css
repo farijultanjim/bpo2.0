@@ -1,0 +1,16 @@
+/* Keep a single-column card attached to its native scroll layer in both directions. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nativePicture {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+      transform-origin: center bottom;
+    }
+  }
+}
+
+@keyframes arrive {
+  0%, 100% { transform: scale(0.84, 0.82); }
+  32%, 68% { transform: scale(1); }
+}

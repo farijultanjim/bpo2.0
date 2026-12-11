@@ -244,11 +244,7 @@ export function Testimonials() {
       return () => mm.revert();
     }, section);
 
-    const onResize = () => ScrollTrigger.refresh();
-    window.addEventListener("resize", onResize);
-
     return () => {
-      window.removeEventListener("resize", onResize);
       context.revert();
     };
   }, []);

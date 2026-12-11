@@ -122,14 +122,39 @@ export function Hero() {
         });
     }, section);
 
-    if (!isReduced) video.addEventListener("playing", onVideoPlaying, { once: true });
-
-    const onResize = () => ScrollTrigger.refresh();
-    window.addEventListener("resize", onResize);
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    const preferPoster = isReduced || connection?.saveData ||
+      ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
+    let visible = false;
+    const updatePlayback = () => {
+      if (!visible || document.hidden) {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute("src")) {
+        video.src = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches
+          ? "/intro-mobile.mp4" : "/intro.mp4";
+      }
+      void video.play().catch(() => { /* The poster stays visible if autoplay is blocked. */ });
+    };
+    let observer: IntersectionObserver | undefined;
+    if (!preferPoster) {
+      video.addEventListener("playing", onVideoPlaying, { once: true });
+      observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        updatePlayback();
+      });
+      observer.observe(section);
+      document.addEventListener("visibilitychange", updatePlayback);
+    }
 
     return () => {
-      window.removeEventListener("resize", onResize);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", updatePlayback);
       video.removeEventListener("playing", onVideoPlaying);
+      video.pause();
       scope.revert();
     };
   }, []);
@@ -144,8 +169,7 @@ export function Hero() {
           <div aria-hidden="true" className="absolute inset-0 scale-105 bg-[url('/intro-poster.webp')] bg-cover bg-center" />
           <video
             ref={videoRef}
-            src={reduced ? undefined : "/intro.mp4"}
-            autoPlay={!reduced}
+            preload="none"
             loop
             muted
             playsInline

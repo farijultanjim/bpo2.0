@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import styles from "./warp-grid.module.css";
 
 export type WarpItem = {
   src: string;
@@ -170,7 +171,7 @@ function Roll({ text, shown }: { text: string; shown: boolean }) {
         {[...text].map((ch, i) => (
           <span
             key={i}
-            className="inline-block whitespace-pre will-change-transform"
+            className="inline-block whitespace-pre"
           >
             {ch}
           </span>
@@ -252,6 +253,7 @@ export function WarpGrid({
   const canvas = useRef<HTMLCanvasElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const [gl, setGl] = useState(true);
+  const [nearGrid, setNearGrid] = useState(false);
   // Whether the page has settled: titles and lines show when it has, and give way to the scroll while it moves.
   const [settled, setSettled] = useState(true);
   const settings = useRef({ warp });
@@ -260,9 +262,31 @@ export function WarpGrid({
   });
 
   useEffect(() => {
+    const watch = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNearGrid(true);
+        watch.disconnect();
+      }
+    }, { rootMargin: "100% 0px" });
+    watch.observe(list.current!);
+    return () => watch.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!nearGrid || !gl) return;
+    const touch = matchMedia("(pointer: coarse)").matches;
+    // In the single-column layout the native scroller can carry the image and
+    // its reveal together, without synchronizing a viewport-sized GPU layer.
+    const nativeScroll = touch && matchMedia("(max-width: 639px)").matches &&
+      CSS.supports("animation-timeline", "view()");
+    if (nativeScroll || reducedMotion()) {
+      setGl(false);
+      return;
+    }
     const cv = canvas.current!;
     const ctx = cv.getContext("webgl2", {
-      antialias: true,
+      antialias: !touch,
+      failIfMajorPerformanceCaveat: touch,
       alpha: true,
       premultipliedAlpha: true,
     });
@@ -450,9 +474,11 @@ export function WarpGrid({
       });
       vw = window.innerWidth;
       vh = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.round(vw * dpr);
-      cv.height = Math.round(vh * dpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.25 : 2);
+      const width = Math.round(vw * dpr);
+      const height = Math.round(vh * dpr);
+      if (cv.width !== width) cv.width = width;
+      if (cv.height !== height) cv.height = height;
       g.viewport(0, 0, cv.width, cv.height);
       redraw = true;
     };
@@ -464,7 +490,6 @@ export function WarpGrid({
     ro.observe(list.current!);
     addEventListener("resize", measure);
 
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lastY = window.scrollY;
     let drawnY = NaN;
     let speed = 0;
@@ -472,6 +497,7 @@ export function WarpGrid({
     let calm = true;
     let calmSince = 0;
     let lastT = performance.now();
+    let slowFrames = 0;
     // Runs only while the grid is on screen, and only while something moves: the page scrolling, the bend settling
     // or a hover easing. Scroll, the pointer, a picture arriving or a resize wakes it.
     const watched = list.current!;
@@ -480,7 +506,6 @@ export function WarpGrid({
     const wake = () => {
       if (running || !onScreen) return;
       running = true;
-      lastY = window.scrollY;
       // A fresh clock, so the first frame after a rest doesn't jump.
       lastT = performance.now();
       frame = requestAnimationFrame(tick);
@@ -488,6 +513,16 @@ export function WarpGrid({
     const watch = new IntersectionObserver(
       ([e]) => {
         onScreen = e.isIntersecting;
+        if (!onScreen) {
+          lastY = window.scrollY;
+          speed = 0;
+          slowFrames = 0;
+          if (!calm) setSettled((calm = true));
+          g.clear(g.COLOR_BUFFER_BIT);
+          redraw = true;
+        } else {
+          lastY = window.scrollY;
+        }
         wake();
       },
       { rootMargin: "100px" },
@@ -495,22 +530,30 @@ export function WarpGrid({
     watch.observe(watched);
     addEventListener("scroll", wake, { passive: true });
 
-    const tick = () => {
+    const tick = (now: number) => {
       if (!onScreen) {
         running = false;
         return;
       }
       const y = window.scrollY;
-      // Pixels per frame, eased toward; a brisk scroll bends it fully, a flick can't fold it.
-      const raw = reduced ? 0 : clamp(Math.abs(y - lastY) / 34, 0, 1.2);
+      // Match the original 60 Hz bend at any refresh rate.
+      const elapsed = Math.max(1, now - lastT) / 1000;
+      const raw = clamp(Math.abs(y - lastY) / (2040 * elapsed), 0, 1.2);
+      if (touch && y !== lastY) {
+        slowFrames = elapsed > 0.05 ? slowFrames + 1 : 0;
+        if (slowFrames >= 4) {
+          setGl(false);
+          return;
+        }
+      }
       lastY = y;
-      speed += (raw - speed) * 0.12;
+      speed += (raw - speed) * (1 - Math.pow(0.88, elapsed * 60));
       let moving = speed > 0.001;
       // A picture went up this frame: keep going while more near the screen are waiting.
       if (upload(y)) moving = true;
       // The reveal's clock, also used by the hover.
-      const dtr = Math.min(0.05, (performance.now() - lastT) / 1000);
-      lastT = performance.now();
+      const dtr = Math.min(0.05, elapsed);
+      lastT = now;
       // A hovered picture eases in slowly, about 0.8s to settle.
       const ease = 1 - Math.exp(-dtr * 5);
       for (const c of cards) {
@@ -525,12 +568,10 @@ export function WarpGrid({
         const c = cards[i];
         const top = b.y - y;
         const seen = top < vh && top + b.h > 0;
-        const reach = reduced
-          ? 1
-          : clamp(Math.min(vh - top, top + b.h) / (vh * 0.55), 0, 1);
+        const reach = clamp(Math.min(vh - top, top + b.h) / (vh * 0.55), 0, 1);
         if (!seen) {
           c.goal = 0;
-          c.grow = reduced ? 1 : 0;
+          c.grow = 0;
           return;
         }
         // Cards already on screen when the page opens (even part cut off, as after a reload that restores the scroll)
@@ -542,7 +583,7 @@ export function WarpGrid({
         if (Math.abs(c.goal - c.grow) > 0.002) moving = true;
       });
       // The text gives way once the page is clearly moving, and comes back once it has been calm for a moment.
-      if (!reduced) {
+      if (!touch) {
         if (speed > 0.12) {
           calmSince = 0;
           if (calm) setSettled((calm = false));
@@ -552,6 +593,8 @@ export function WarpGrid({
             setSettled((calm = true));
           else moving = true;
         }
+      } else {
+        calm = speed < 0.08;
       }
       if (moving || redraw || y !== drawnY) {
         redraw = false;
@@ -567,7 +610,7 @@ export function WarpGrid({
           g.bindTexture(g.TEXTURE_2D, c.tex);
           g.uniform4f(u.u_rect, b.x, top, b.w, b.h);
           g.uniform2f(u.u_image_size, c.w, c.h);
-          g.uniform1f(u.u_hover, reduced ? 0 : c.hover);
+          g.uniform1f(u.u_hover, c.hover);
           g.uniform1f(u.u_grow, Math.max(0, c.grow));
           g.uniform1f(u.u_radius, Math.min(16, b.w * 0.03));
           g.drawArrays(g.TRIANGLES, 0, count);
@@ -594,14 +637,14 @@ export function WarpGrid({
         el.querySelector("img")?.style.removeProperty("opacity"),
       );
     };
-  }, [items]);
+  }, [items, gl, nearGrid]);
 
   return (
     <div className={`relative ${className}`}>
       <canvas
         ref={canvas}
         aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 z-0 size-full ${gl ? "" : "hidden"}`}
+        className={`pointer-events-none fixed inset-0 z-0 size-full ${gl && nearGrid ? "" : "hidden"}`}
       />
       <ul
         ref={list}
@@ -612,7 +655,7 @@ export function WarpGrid({
             <>
               <div
                 data-picture
-                className="relative w-full"
+                className={`relative w-full ${gl ? "" : styles.nativePicture}`}
                 style={{ aspectRatio: aspect }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- any source; shown as is without WebGL */}
@@ -640,7 +683,7 @@ export function WarpGrid({
                   />
                 </svg>
                 <span className="inline-block transition-transform duration-1100 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[1.15em] group-focus-visible:translate-x-[1.15em]">
-                  <Roll text={it.title} shown={settled} />
+                  {gl && nearGrid ? <Roll text={it.title} shown={settled} /> : it.title}
                 </span>
               </p>
               {it.metric && (
@@ -652,7 +695,7 @@ export function WarpGrid({
               </div>
               {it.meta && (
                 <p className="mt-1.5 text-[14px] leading-5 opacity-70">
-                  <Scramble text={it.meta} shown={settled} />
+                  {gl && nearGrid ? <Scramble text={it.meta} shown={settled} /> : it.meta}
                 </p>
               )}
               {it.summary && (
