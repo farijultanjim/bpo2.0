@@ -9,7 +9,7 @@ import { TransitionRoadMap } from "@/components/about/TransitionRoadMap";
 export const metadata: Metadata = {
   title: "About Us — Logistics & Freight Forwarding BPO",
   description:
-    "Grow your team without adding extra costs. 200+ logistics & freight forwarding domain experts in Bangladesh & Sri Lanka, US offices in NYC & Florida, 24/7 support, ISO 27001 certified.",
+    "Grow your team without adding extra costs. 200+ logistics & freight forwarding domain experts in Bangladesh & Sri Lanka, US offices in NYC & Florida, 24/7 support" + /* ", ISO 27001 certified" + */ ".",
 };
 
 export default function AboutPage() {

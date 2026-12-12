@@ -209,10 +209,10 @@ export function TransitionProcess() {
                 <CheckCircle2 size={15} className="text-accent" />
                 24/7 operations support
               </span>
-              <span className="inline-flex items-center gap-2">
+              {/* <span className="inline-flex items-center gap-2">
                 <CheckCircle2 size={15} className="text-accent" />
                 ISO 27001 certified
-              </span>
+              </span> */}
             </div>
           </div>
 

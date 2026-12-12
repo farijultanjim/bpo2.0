@@ -82,7 +82,7 @@ export function WhyUs() {
               Why Us • Not Just Another BPO
             </p>
             <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-6xl font-semibold uppercase leading-[0.98] tracking-tighter text-foreground">
-              Two ways to scale your freight desk.
+              Two ways to scale your freight desk
             </h2>
           </div>
 

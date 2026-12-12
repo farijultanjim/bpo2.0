@@ -9,7 +9,7 @@ const HUB_BADGES = [
   "New York • Americas HQ",
   "Dubai • EMEA Hub",
   "Dhaka • 24/7 Ops Center",
-  "ISO 27001 Certified",
+  // "ISO 27001 Certified",
 ];
 
 export function WhoWeAre() {

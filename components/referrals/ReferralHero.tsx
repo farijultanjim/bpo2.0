@@ -1,3 +1,4 @@
+import { RollText } from "@/components/ui/Roll";
 import Image from "next/image";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { HeroIntro } from "@/components/ui/HeroIntro";
@@ -26,12 +27,12 @@ export function ReferralHero() {
       <HeroIntro>
         <div data-skip-text-reveal className="mx-auto w-full max-w-site">
           <h1 id="referral-title" className="font-bricolage text-[clamp(2.25rem,11vw,2.75rem)] font-semibold leading-[0.95] tracking-[-0.06em] sm:text-[clamp(2.75rem,10vw,10rem)]">
-            <span data-hop-line className="block overflow-hidden py-0.5">
-              <span className="invisible block">Partner referral</span>
+            <span className="block overflow-hidden py-0.5">
+              <span className="block"><RollText text="Partner referral" /></span>
             </span>
-            <span data-hop-line className="block overflow-hidden py-0.5 pl-[0.62em]">
-              <span className="invisible flex items-center gap-[0.24em] text-accent">
-                program
+            <span className="block overflow-hidden py-0.5 pl-[0.62em]">
+              <span className="flex items-center gap-[0.24em] text-accent">
+                <RollText text="program" />
                 <svg aria-hidden="true" viewBox="0 0 116 48" fill="none" className="h-[0.42em] w-auto shrink-0">
                   <circle cx="5" cy="39" r="3.5" fill="currentColor" />
                   <path d="M12 38C30 37 34 12 53 13C70 14 65 39 51 32C35 22 65 2 86 10C96 14 102 15 110 9M100 8L111 8L108 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

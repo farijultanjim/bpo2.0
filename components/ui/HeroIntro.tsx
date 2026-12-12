@@ -15,12 +15,11 @@ export function HeroIntro({ children }: { children: ReactNode }) {
     gsap.registerPlugin(SplitText);
     const media = gsap.matchMedia();
     media.add({ motion: "(prefers-reduced-motion: no-preference)", reduced: "(prefers-reduced-motion: reduce)" }, ({ conditions }) => {
-      const heading = root.querySelectorAll("[data-hop-line] > span");
       const subtitle = root.querySelector<HTMLElement>("[data-hero-subtitle]");
       const actions = root.querySelectorAll("[data-hero-meta]");
 
       if (!conditions?.motion) {
-        gsap.set([heading, actions], { autoAlpha: 1 });
+        gsap.set(actions, { autoAlpha: 1 });
         return;
       }
 
@@ -32,10 +31,10 @@ export function HeroIntro({ children }: { children: ReactNode }) {
           tag: "span",
           linesClass: "hero-subtitle-line",
           autoSplit: true,
-          onSplit: ({ lines }) => createHeroIntroTimeline({ heading, subtitle: lines, meta: actions }),
+          onSplit: ({ lines }) => createHeroIntroTimeline({ subtitle: lines, meta: actions }),
         });
       } else {
-        createHeroIntroTimeline({ heading, subtitle: root.querySelectorAll("[data-mask-up] > span"), meta: actions });
+        createHeroIntroTimeline({ subtitle: root.querySelectorAll("[data-mask-up] > span"), meta: actions });
       }
     }, root);
 

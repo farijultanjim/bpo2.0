@@ -148,7 +148,7 @@ export function HowWeWork() {
           </p>
 
           <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-6xl font-semibold uppercase leading-[1] tracking-tighter text-background">
-            Four simple steps from your first call to go-live.
+            Four simple steps from your first call to go-live
           </h2>
         </div>
 

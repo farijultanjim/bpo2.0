@@ -78,7 +78,7 @@ function ProjectVisual({ index }: { index: number }) {
     return (
       <div className="relative w-full h-full flex items-center justify-center overflow-hidden select-none">
         <div
-          className="absolute inset-0 opacity-[0.12] bg-[radial-gradient(var(--accent)_1px,transparent_1px)] [background-size:18px_18px]"
+          className="absolute inset-0 opacity-[0.12] bg-[radial-gradient(var(--accent)_1px,transparent_1px)] bg-size-[18px_18px]"
           aria-hidden="true"
         />
 
@@ -86,7 +86,7 @@ function ProjectVisual({ index }: { index: number }) {
           viewBox="0 0 400 320"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-full max-w-[340px] md:max-w-[380px] h-auto drop-shadow-xl"
+          className="w-full max-w-85 md:max-w-95 h-auto drop-shadow-xl"
           aria-hidden="true"
         >
           <circle
@@ -184,7 +184,7 @@ function ProjectVisual({ index }: { index: number }) {
     return (
       <div className="relative w-full h-full flex items-center justify-center overflow-hidden select-none">
         <div
-          className="absolute inset-0 opacity-[0.12] bg-[radial-gradient(var(--project-cloud-accent)_1px,transparent_1px)] [background-size:18px_18px]"
+          className="absolute inset-0 opacity-[0.12] bg-[radial-gradient(var(--project-cloud-accent)_1px,transparent_1px)] bg-size-[18px_18px]"
           aria-hidden="true"
         />
 
@@ -192,7 +192,7 @@ function ProjectVisual({ index }: { index: number }) {
           viewBox="0 0 400 320"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-full max-w-[340px] md:max-w-[380px] h-auto drop-shadow-xl"
+          className="w-full max-w-85 md:max-w-95 h-auto drop-shadow-xl"
           aria-hidden="true"
         >
           <g
@@ -315,12 +315,12 @@ function ProjectVisual({ index }: { index: number }) {
     return (
       <div className="relative w-full h-full flex items-center justify-center overflow-hidden select-none">
         <div
-          className="absolute inset-0 opacity-[0.12] bg-[radial-gradient(var(--project-health-accent)_1px,transparent_1px)] [background-size:18px_18px]"
+          className="absolute inset-0 opacity-[0.12] bg-[radial-gradient(var(--project-health-accent)_1px,transparent_1px)] bg-size-[18px_18px]"
           aria-hidden="true"
         />
 
-        <div className="relative w-full max-w-[340px] md:max-w-[380px] h-[220px] flex items-center justify-center">
-          <div className="relative w-[240px] h-[155px] rounded-xl bg-project-health-bg border border-project-health-accent/30 shadow-2xl p-4 flex flex-col justify-between animate-float-gentle">
+        <div className="relative w-full max-w-85 md:max-w-95 h-55 flex items-center justify-center">
+          <div className="relative w-60 h-38.75 rounded-xl bg-project-health-bg border border-project-health-accent/30 shadow-2xl p-4 flex flex-col justify-between animate-float-gentle">
             <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
               <div className="flex items-center gap-2">
                 <span className="size-2.5 rounded-full bg-project-health-accent" />
@@ -342,10 +342,10 @@ function ProjectVisual({ index }: { index: number }) {
               <span className="text-project-health-accent font-semibold">99.8% CONF</span>
             </div>
 
-            <div className="absolute inset-x-0 top-3 h-[2px] bg-gradient-to-r from-transparent via-project-health-accent to-transparent shadow-[0_0_12px_var(--project-health-accent)] animate-laser-scan pointer-events-none" />
+            <div className="absolute inset-x-0 top-3 h-0.5 bg-linear-to-r from-transparent via-project-health-accent to-transparent shadow-[0_0_12px_var(--project-health-accent)] animate-laser-scan pointer-events-none" />
           </div>
 
-          <div className="absolute w-[220px] h-[145px] rounded-xl bg-project-health-bg/80 border border-white/5 -translate-y-3 -translate-x-3 -z-10" />
+          <div className="absolute w-55 h-36.25 rounded-xl bg-project-health-bg/80 border border-white/5 -translate-y-3 -translate-x-3 -z-10" />
         </div>
 
         <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/55 backdrop-blur-md border border-white/10 px-3 py-1 text-[11px] font-mono text-white/90">
@@ -360,7 +360,7 @@ function ProjectVisual({ index }: { index: number }) {
   return (
     <div className="relative w-full h-full flex items-center justify-center overflow-hidden select-none">
       <div
-        className="absolute inset-0 opacity-[0.12] bg-[radial-gradient(var(--project-security-accent)_1px,transparent_1px)] [background-size:18px_18px]"
+        className="absolute inset-0 opacity-[0.12] bg-[radial-gradient(var(--project-security-accent)_1px,transparent_1px)] bg-size-[18px_18px]"
         aria-hidden="true"
       />
 
@@ -368,7 +368,7 @@ function ProjectVisual({ index }: { index: number }) {
         viewBox="0 0 400 320"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full max-w-[340px] md:max-w-[380px] h-auto drop-shadow-xl"
+        className="w-full max-w-85 md:max-w-95 h-auto drop-shadow-xl"
         aria-hidden="true"
       >
         <g className="animate-radar-spin origin-[200px_160px]">
@@ -517,7 +517,7 @@ export function FeaturedProjects() {
               Featured Projects
             </h2>
           </div>
-          <p className="max-w-[840px] text-[clamp(20px,1.8vw,26px)] leading-[1.3] tracking-[-0.01em] text-foreground font-medium">
+          <p className="max-w-210 text-[clamp(20px,1.8vw,26px)] leading-[1.3] tracking-[-0.01em] text-foreground font-medium">
             Proven operational transformations delivered for high-volume freight, fintech, and enterprise teams.
           </p>
         </div>
@@ -540,10 +540,10 @@ export function FeaturedProjects() {
               >
                 {/* Visual Media Showcase Canvas */}
                 <div
-                  className="relative aspect-[16/12] w-full overflow-hidden rounded-[clamp(16px,2vw,24px)] border border-foreground/15 transition-all duration-500 ease-[var(--ease-signature)] group-hover/project:border-foreground/30 group-hover/project:shadow-2xl"
+                  className="relative aspect-16/12 w-full overflow-hidden rounded-[clamp(16px,2vw,24px)] border border-foreground/15 transition-all duration-500 ease-(--ease-signature) group-hover/project:border-foreground/30 group-hover/project:shadow-2xl"
                   style={{ backgroundColor: project.color }}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover/project:opacity-100 transition-opacity duration-500 z-10 pointer-events-none" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover/project:opacity-100 transition-opacity duration-500 z-10 pointer-events-none" />
 
                   <div
                     data-project-media

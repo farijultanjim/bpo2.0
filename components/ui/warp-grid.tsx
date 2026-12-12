@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Roll } from "./Roll";
 import styles from "./warp-grid.module.css";
 
 export type WarpItem = {
@@ -676,7 +675,7 @@ export function WarpGrid({
                   />
                 </svg>
                 <span className="inline-block transition-transform duration-1100 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[1.15em] group-focus-visible:translate-x-[1.15em]">
-                  {animateCaption ? <Roll text={it.title} shown={showCaption} /> : it.title}
+                  {it.title}
                 </span>
               </p>
               {it.metric && (

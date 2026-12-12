@@ -1,72 +1,31 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, type CSSProperties } from "react";
+import { HERO_INTRO } from "@/app/lib/motion";
 import styles from "./Roll.module.css";
 
-const EASE = "cubic-bezier(0.19, 1, 0.22, 1)";
-const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const headingMotion = {
+  "--roll-enter-duration": `${HERO_INTRO.heading.duration}s`,
+  "--roll-enter-ease": `cubic-bezier(${HERO_INTRO.bezier})`,
+} as CSSProperties;
 
-/** The title, in letters behind a mask: they roll out upward while the page scrolls and roll back up from below,
- *  one after another, once it settles. */
-export function Roll({ text, shown, delay = 0 }: { text: string; shown?: boolean; delay?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const first = useRef(true);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || shown === undefined) return;
-    const spans = [...el.children] as HTMLSpanElement[];
-    // Already set on the first render, and always with reduced motion.
-    if (first.current || reducedMotion()) {
-      first.current = false;
-      spans.forEach((s) =>
-        Object.assign(s.style, {
-          transition: "none",
-          transform: shown || reducedMotion() ? "none" : "translateY(-110%)",
-        }),
-      );
-      return;
-    }
-    if (!shown) {
-      spans.forEach((s, i) =>
-        Object.assign(s.style, {
-          transition: `transform 420ms cubic-bezier(0.55, 0, 0.75, 0) ${i * 10}ms`,
-          transform: "translateY(-110%)",
-        }),
-      );
-      return;
-    }
-    spans.forEach((s) =>
-      Object.assign(s.style, {
-        transition: "none",
-        transform: "translateY(110%)",
-      }),
-    );
-    void el.offsetWidth;
-    const raf = requestAnimationFrame(() =>
-      spans.forEach((s, i) =>
-        Object.assign(s.style, {
-          transition: `transform 520ms ${EASE} ${i * 10}ms`,
-          transform: "none",
-        }),
-      ),
-    );
-    return () => cancelAnimationFrame(raf);
-  }, [shown, text]);
+/** Each word keeps its place in the line while only the letters move. */
+export function RollText({ text, delay = 0 }: { text: string; delay?: number }) {
   return (
-    <span
-      className="relative inline-block overflow-hidden pb-[0.14em] align-top"
-      style={{ marginBottom: "-0.14em" }}
-    >
+    <span data-roll-text style={headingMotion}>
       <span className="sr-only">{text}</span>
-      <span ref={ref} aria-hidden="true">
-        {[...text].map((ch, i) => (
-          <span
-            key={i}
-            className={shown === undefined ? styles.enter : "inline-block whitespace-pre"}
-            style={shown === undefined ? { animationDelay: `${delay + i * 10}ms` } : undefined}
-          >
-            {ch}
-          </span>
+      <span aria-hidden="true">
+        {text.split(" ").map((word, index) => (
+          <Fragment key={index}>
+            {index > 0 && " "}
+            <span className={styles.word}>
+              {[...word].map((letter, i) => (
+                <span key={i} className={styles.enter} style={{ animationDelay: `${delay + Math.min(index * 40, 200) + i * 10}ms` }}>
+                  {letter}
+                </span>
+              ))}
+            </span>
+          </Fragment>
         ))}
       </span>
     </span>

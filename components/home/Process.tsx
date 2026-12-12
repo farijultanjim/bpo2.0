@@ -101,7 +101,7 @@ export function Process() {
 
       <div className="relative mx-auto max-w-site px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-44">
         <div className="grid items-end gap-10 lg:grid-cols-3 lg:gap-20">
-          <h2 className="section-heading lg:col-span-2">
+          <h2 data-skip-text-reveal className="section-heading lg:col-span-2">
             <span className="block overflow-hidden py-1">
               <span data-process-word className="block">
                 No mystery

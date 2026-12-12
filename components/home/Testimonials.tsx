@@ -47,7 +47,8 @@ const testimonials: Testimonial[] = [
   {
     id: "carepulse",
     quote:
-      "The data security protocols and ISO-compliant offshore setup gave our compliance board total confidence. Their documentation standards are immaculate.",
+      /* "The data security protocols and ISO-compliant offshore setup gave our compliance board total confidence. " + */
+      "Their documentation standards are immaculate.",
     name: "Dr. Aris Thorne",
     project: "COO, CarePulse Logistics",
     initials: "AT",
@@ -195,9 +196,7 @@ export function Testimonials() {
                 Client stories
               </p>
             </div>
-            <h2
-              data-testimonial-intro
-              className="font-bricolage text-4xl xl:text-5xl 2xl:text-6xl font-semibold uppercase leading-[0.88] tracking-tighter"
+            <h2 data-testimonial-intro className="font-bricolage text-4xl xl:text-5xl 2xl:text-6xl font-semibold uppercase leading-[0.88] tracking-tighter"
             >
               Confidence,
               <br />

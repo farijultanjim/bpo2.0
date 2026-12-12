@@ -12,7 +12,7 @@ import {
   registerMotionEasings,
 } from "@/app/lib/motion";
 import { CtaButton } from "@/components/ui/CtaButton";
-import { Roll } from "@/components/ui/Roll";
+import { RollText } from "@/components/ui/Roll";
 import rollStyles from "@/components/ui/Roll.module.css";
 import type { CSSProperties } from "react";
 
@@ -21,7 +21,7 @@ const storyMoments = [
     number: "01",
     kicker: "Seamless & Cost-Effective",
     title: "An extension of your core team",
-    copy: "Skip bonuses, healthcare, and hiring lag—saving up to 71% per FTE while our specialists work in your local time zone across the US, UK, Canada, Australia & UAE.",
+    copy: "Skip bonuses, healthcare, and hiring lagâ€”saving up to 71% per FTE while our specialists work in your local time zone across the US, UK, Canada, Australia & UAE.",
     position: "items-center text-center",
   },
 ];
@@ -185,11 +185,11 @@ export function Hero() {
             >
               <h1 className="lg:col-span-2 font-bricolage text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold uppercase leading-none tracking-tighter">
                 <span data-hero-line className="block overflow-hidden py-1">
-                  <Roll text="Outsourcing" delay={HERO_INTRO.delay * 1000} />{" "}
-                  <Roll text="with" delay={HERO_INTRO.delay * 1000 + 120} />
+                  <RollText text="Outsourcing" delay={HERO_INTRO.delay * 1000} />{" "}
+                  <RollText text="with" delay={HERO_INTRO.delay * 1000 + 120} />
                 </span>
                 <span data-hero-line className="block overflow-hidden py-1 text-accent">
-                  <Roll text="savings" delay={(HERO_INTRO.delay + HERO_INTRO.heading.stagger) * 1000} />
+                  <RollText text="savings" delay={(HERO_INTRO.delay + HERO_INTRO.heading.stagger) * 1000} />
                 </span>
               </h1>
 

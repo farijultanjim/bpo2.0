@@ -3,6 +3,15 @@
   white-space: pre;
 }
 
+.word {
+  display: inline-block;
+  overflow: clip;
+  padding-inline-end: 0.15em;
+  margin-inline-end: -0.15em;
+  padding-block-end: 0.14em;
+  margin-block-end: -0.14em;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .enter, .enterPanel {
     animation: rise var(--roll-enter-duration, 520ms) var(--roll-enter-ease, cubic-bezier(0.19, 1, 0.22, 1)) backwards;

@@ -14,7 +14,7 @@ export function ServiceCatalog() {
       <div className="mx-auto max-w-site">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-primary/25 pb-7 lg:mb-12 lg:pb-10">
           <h2 id="directory-heading" className="font-bricolage text-[clamp(2.65rem,6.8vw,7rem)] font-semibold leading-[0.95] tracking-[-0.07em]">
-            Service directory<span aria-hidden="true" className="text-primary/40">.</span>
+            Service directory
           </h2>
           <span className="pb-0.5 text-sm font-semibold text-muted">{serviceCategories.length} categories · {totalServices} services</span>
         </div>

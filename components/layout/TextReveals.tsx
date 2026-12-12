@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { MOTION } from "@/app/lib/motion";
 
 const TEXT = "h1, h2, h3, h4, p, blockquote, [data-service-face] li";
-const EXISTING_MASK = "[data-hero-line], [data-hop-line], [data-mask-up]";
+const EXISTING_MASK = "[data-roll-text], [data-hero-line], [data-hop-line], [data-mask-up]";
 
 export function TextReveals() {
   useEffect(() => {

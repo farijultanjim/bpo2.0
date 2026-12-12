@@ -1,5 +1,6 @@
 "use client";
 
+import { RollText } from "@/components/ui/Roll";
 import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import {
@@ -14,7 +15,7 @@ import { HERO_INTRO, createHeroIntroTimeline } from "@/app/lib/motion";
 const HERO_PILLS = [
   { value: "24/7", label: "Operations support" },
   { value: "200+", label: "Domain experts in BD & SL" },
-  { value: "ISO 27001", label: "Certified" },
+  // { value: "ISO 27001", label: "Certified" },
   { value: "NYC · FL", label: "US offices" },
 ];
 
@@ -43,7 +44,6 @@ export function AboutHero() {
         });
         gsap.set(
           [
-            "[data-hop-line] > span",
             "[data-mask-up] > span",
             "[data-hero-meta]",
           ],
@@ -64,7 +64,6 @@ export function AboutHero() {
       });
 
       createHeroIntroTimeline({
-        heading: "[data-hop-line] > span",
         subtitle: "[data-mask-up] > span",
         meta: "[data-hero-meta]",
       }).to(
@@ -138,14 +137,14 @@ export function AboutHero() {
         {/* Center Monumental Title (stays cleanly centered & 2-line on mobile) */}
         <div className="relative z-[2] mx-auto px-10 text-center sm:px-4 md:max-w-2xl lg:max-w-3xl">
           <h1 className="font-bricolage text-[clamp(1.9rem,8vw,2.75rem)] sm:text-6xl md:text-7xl lg:text-[104px] xl:text-[116px] font-black uppercase leading-[0.9] tracking-tight text-background">
-            <span data-hop-line className="block overflow-hidden py-0.5">
-              <span className="invisible block whitespace-nowrap">
-                THE TEAM
+            <span className="block overflow-hidden py-0.5">
+              <span className="block whitespace-nowrap">
+                <RollText text="THE TEAM" />
               </span>
             </span>
-            <span data-hop-line className="block overflow-hidden py-0.5">
-              <span className="invisible block whitespace-nowrap text-accent">
-                BEHIND YOU.
+            <span className="block overflow-hidden py-0.5">
+              <span className="block whitespace-nowrap text-accent">
+                <RollText text="BEHIND YOU" />
               </span>
             </span>
           </h1>

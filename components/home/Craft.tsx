@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MOTION, prefersReducedMotion, registerMotionEasings } from "@/app/lib/motion";
@@ -11,7 +11,7 @@ export function Craft() {
   const sectionRef = useRef<HTMLElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     registerMotionEasings();
     const section = sectionRef.current;
@@ -20,15 +20,16 @@ export function Craft() {
     if (prefersReducedMotion()) return;
 
     const context = gsap.context(() => {
-      gsap.from("[data-reveal]", {
-        y: 80,
-        opacity: 0,
+      gsap.fromTo("[data-reveal]", { y: 80, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
         duration: 1.2,
         stagger: 0.1,
         ease: MOTION.signature.gsap,
         scrollTrigger: {
           trigger: section,
           start: "top 72%",
+          once: true,
         },
       });
 
@@ -94,7 +95,7 @@ export function Craft() {
     <section id="infrastructure" ref={sectionRef} className="relative overflow-hidden bg-background text-foreground">
 
       <div className="relative mx-auto max-w-site px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:px-12 lg:pb-24 lg:pt-28">
-        <div className="grid gap-8 border-t border-foreground/20 pt-6 lg:grid-cols-12 lg:gap-16">
+        <div data-skip-text-reveal className="grid gap-8 border-t border-foreground/20 pt-6 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Kicker + Quick Operational Badges */}
           <div data-reveal className="lg:col-span-4 space-y-6">
             <div className="flex items-center gap-3">
@@ -130,15 +131,17 @@ export function Craft() {
               <span data-reveal className="block text-stroke">Every shift</span>
             </h2>
 
-            <p
-              data-reveal
-              className="max-w-3xl text-base font-medium leading-relaxed text-foreground/75 sm:text-lg"
-            >
-              Enterprise-grade operations built for high-volume freight forwarders
-              and 3PLs. Our facilities run on redundant dual-fiber networks, strict
-              VDI/VPN security, and TMS-certified specialists—ensuring uninterrupted
-              execution across North America, UK, Australia, and Middle East shifts.
-            </p>
+            <div className="overflow-clip">
+              <p
+                data-reveal
+                className="max-w-3xl text-base font-medium leading-relaxed text-foreground/75 sm:text-lg"
+              >
+                Enterprise-grade operations built for high-volume freight forwarders
+                and 3PLs. Our facilities run on redundant dual-fiber networks, strict
+                VDI/VPN security, and TMS-certified specialists—ensuring uninterrupted
+                execution across North America, UK, Australia, and Middle East shifts.
+              </p>
+            </div>
 
             {/* Infrastructure Trust Pillars */}
             <div data-reveal className="grid gap-3.5 sm:grid-cols-3 pt-1">
@@ -147,7 +150,7 @@ export function Craft() {
                   01 / Security
                 </p>
                 <h3 className="mt-2 font-bricolage text-lg font-bold uppercase tracking-tight text-foreground">
-                  SOC 2 & ISO Aligned
+                  SOC 2{/* & ISO */} Aligned
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-foreground/70">
                   Clean-desk facilities, restricted USB access, and encrypted VDI/VPN tunnels for your data.
@@ -191,9 +194,9 @@ export function Craft() {
 
       <div
         ref={imageRef}
-        className="relative mx-auto h-[52svh] min-h-[24rem] sm:h-[62svh] lg:h-[70svh] lg:min-h-[34rem] max-w-[120rem] overflow-hidden mb-16 sm:mb-20"
+        className="relative mx-auto h-[52svh] min-h-96 sm:h-[62svh] lg:h-[70svh] lg:min-h-136 max-w-[120rem] overflow-hidden mb-16 sm:mb-20"
       >
-        <div data-parallax-image className="absolute -top-[12%] -bottom-[12%] inset-x-0">
+        <div data-parallax-image className="absolute top-[-12%] bottom-[-12%] inset-x-0">
           <Image
             src="/images/bpo/global-operations.webp"
             alt="NexG collaborative operations center"

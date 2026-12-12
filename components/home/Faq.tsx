@@ -25,7 +25,7 @@ const questions = [
   {
     question: "How is data security and compliance handled?",
     answer:
-      "We operate in secure, SOC 2 and ISO 27001-aligned enterprise facilities with clean-desk policies, restricted USB/storage access, and dedicated secure VPN/VDI tunnels.",
+      "We operate in secure, SOC 2" + /* " and ISO 27001" + */ "-aligned enterprise facilities with clean-desk policies, restricted USB/storage access, and dedicated secure VPN/VDI tunnels.",
   },
 ];
 

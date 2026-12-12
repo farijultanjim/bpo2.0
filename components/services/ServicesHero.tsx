@@ -1,3 +1,4 @@
+import { RollText } from "@/components/ui/Roll";
 import { HeroIntro } from "@/components/ui/HeroIntro";
 import { ServicesGallery } from "./ServicesGallery";
 
@@ -14,9 +15,9 @@ export function ServicesHero() {
               id="services-title"
               className="font-bricolage text-[clamp(4.25rem,17vw,12.75rem)] leading-[0.86] font-semibold tracking-[-0.085em] md:text-[clamp(6rem,12vw,12.75rem)]"
             >
-              <span data-hop-line className="block overflow-hidden py-[0.05em]">
-                <span className="invisible block">
-                  Services<span aria-hidden="true" className="text-accent">.</span>
+              <span className="block overflow-hidden py-[0.05em]">
+                <span className="block">
+                  <RollText text="Services" />
                 </span>
               </span>
             </h1>

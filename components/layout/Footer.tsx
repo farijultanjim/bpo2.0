@@ -23,7 +23,7 @@ const NAV_LINKS = [
 const LEGAL_LINKS = [
   { label: "Privacy Policy", href: "/#infrastructure" },
   { label: "Terms of Service", href: "/#infrastructure" },
-  { label: "ISO 27001 & SOC 2", href: "/#infrastructure" },
+  // { label: "ISO 27001 & SOC 2", href: "/#infrastructure" },
 ];
 
 
@@ -239,7 +239,7 @@ export function Footer() {
         {/* ROW 1: 50/50 — Description & Contact (Left) | Giant NEXG + Back-to-Top Arrow (Right) */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
           {/* Left 50%: Description, Direct Contact & Trust Pills */}
-          <div className="space-y-5">
+          <div data-skip-text-reveal className="space-y-5">
             <p
               data-footer-desc
               className="font-mono text-xs font-bold uppercase tracking-widest text-accent"
@@ -275,10 +275,10 @@ export function Footer() {
             </div>
 
             <div data-footer-desc className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-background/90">
+              {/* <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-background/90">
                 <ShieldCheck size={13} className="text-accent" />
                 ISO 27001 Aligned
-              </span>
+              </span> */}
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-background/90">
                 <span className="size-1.5 rounded-full bg-accent" />
                 SOC 2 Ready

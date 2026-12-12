@@ -241,14 +241,14 @@ export function TransitionRoadMap() {
 
   return (
     <section className="bg-background px-5 py-16 text-foreground sm:px-8 sm:py-24 lg:px-12 lg:py-28">
-      <div className="mx-auto max-w-[78rem] space-y-14 sm:space-y-20">
+      <div className="mx-auto max-w-312 space-y-14 sm:space-y-20">
         {/* Clean Header (No sticky counter box) */}
         <div className="max-w-2xl space-y-3">
           <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-muted">
             Our Transition Process
           </p>
           <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold uppercase leading-[0.98] tracking-tighter text-foreground">
-            The road from first call to go-live.
+            The road from first call to go-live
           </h2>
           <p className="text-sm sm:text-base font-medium leading-relaxed text-muted">
             Every milestone is mapped, piloted, and signed off with you—one
@@ -261,7 +261,7 @@ export function TransitionRoadMap() {
         {/* ========================================================= */}
         <div
           ref={mapRef}
-          className="relative hidden md:block w-full rounded-[2rem] border border-line bg-surface/75 px-8 py-8 lg:px-12 lg:py-10"
+          className="relative hidden md:block w-full rounded-4xl border border-line bg-surface/75 px-8 py-8 lg:px-12 lg:py-10"
         >
           <div className="relative w-full" style={{ aspectRatio: "1000 / 600" }}>
             {/* Winding Road SVG */}
@@ -493,10 +493,10 @@ export function TransitionRoadMap() {
                 <CheckCircle2 size={15} className="text-accent" />
                 24/7 operations support
               </span>
-              <span className="inline-flex items-center gap-2">
+              {/* <span className="inline-flex items-center gap-2">
                 <CheckCircle2 size={15} className="text-accent" />
                 ISO 27001 certified
-              </span>
+              </span> */}
             </div>
           </div>
 

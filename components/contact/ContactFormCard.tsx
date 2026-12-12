@@ -1,5 +1,6 @@
 "use client";
 
+import { RollText } from "@/components/ui/Roll";
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -145,8 +146,8 @@ export default function ContactFormCard() {
               {/* Header */}
               <div className="mb-7 sm:mb-8">
                 <h1 className="font-bricolage text-3xl sm:text-4xl lg:text-[34px] xl:text-[38px] font-bold leading-[1.12] tracking-tight text-foreground">
-                  Let&apos;s build your <br />
-                  offshore desk together
+                  <RollText text="Let's build your" /> <br />
+                  <RollText text="offshore desk together" />
                 </h1>
               </div>
 

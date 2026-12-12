@@ -109,7 +109,7 @@ export function Contact() {
               </CtaButton>
               <a
                 href="tel:+18005927489"
-                className="inline-flex items-center gap-3 rounded-full border border-white/20 px-5 py-2.5 text-sm font-bold transition-colors duration-500 ease-[var(--ease-micro)] hover:bg-background hover:text-primary cursor-pointer"
+                className="inline-flex items-center gap-3 rounded-full border border-white/20 px-5 py-2.5 text-sm font-bold transition-colors duration-500 ease-(--ease-micro) hover:bg-background hover:text-primary cursor-pointer"
               >
                 <Phone size={17} strokeWidth={1.8} />
                 +1 (800) 592-7489
@@ -121,12 +121,12 @@ export function Contact() {
             data-contact-detail
             href="#top"
             aria-label="Back to top"
-            className="group grid size-16 place-items-center rounded-full border border-white/20 transition-colors duration-500 ease-[var(--ease-micro)] hover:bg-background hover:text-primary lg:size-20"
+            className="group grid size-16 place-items-center rounded-full border border-white/20 transition-colors duration-500 ease-(--ease-micro) hover:bg-background hover:text-primary lg:size-20"
           >
             <ArrowUp
               size={23}
               strokeWidth={1.6}
-              className="transition-transform duration-500 ease-[var(--ease-micro)] group-hover:-translate-y-1"
+              className="transition-transform duration-500 ease-(--ease-micro) group-hover:-translate-y-1"
             />
           </a>
         </div>

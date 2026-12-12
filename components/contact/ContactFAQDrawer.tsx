@@ -28,7 +28,7 @@ const faqs: FAQItem[] = [
   {
     question: "Do you sign NDAs and follow security standards?",
     answer:
-      "Yes. We sign mutual NDAs before any process shadowing begins and operate under ISO/IEC 27001:2022 certified information security controls.",
+      "Yes. We sign mutual NDAs before any process shadowing begins" + /* " and operate under ISO/IEC 27001:2022 certified information security controls" + */ ".",
   },
   {
     question: "Can we start small and scale FTEs over time?",

@@ -86,7 +86,7 @@ export function ServiceStackPreview() {
                       colorAccent={titleRevealColors[index].accent}
                       colorFinal={service.foreground}
                     >
-                      <h2 className="font-bricolage text-[clamp(1.875rem,5.5vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.05em]">
+                      <h2 data-skip-text-reveal className="font-bricolage text-[clamp(1.875rem,5.5vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.05em]">
                         {category.title}
                       </h2>
                     </GlowingFadedTextReveal>

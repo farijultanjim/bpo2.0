@@ -54,6 +54,7 @@ const testimonials: ContactTestimonial[] = [
     role: "Managing Director",
     avatar: "/images/people/tom-brennan.webp",
   },
+  /*
   {
     id: "crescent-supply",
     company: "Crescent Supply",
@@ -64,6 +65,7 @@ const testimonials: ContactTestimonial[] = [
     role: "COO, Crescent Supply",
     avatar: "/images/people/maya-thompson.webp",
   },
+  */
 ];
 
 export default function ContactTestimonialsCarousel() {
