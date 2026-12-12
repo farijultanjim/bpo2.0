@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUp, Download, ShieldCheck } from "lucide-react";
@@ -291,12 +292,14 @@ export function Footer() {
           {/* Right 50%: Giant NEXG Brand Text (Masked Reveal) + Circular Back-to-Top Button */}
           <div className="flex items-center justify-between gap-6 lg:justify-end">
             <div className="overflow-hidden py-1">
-              <p
+              <Image
                 data-footer-brand
-                className="select-none font-bricolage text-[17vw] sm:text-[13vw] lg:text-[8.5rem] xl:text-[10.5rem] font-extrabold uppercase leading-[0.82] tracking-tighter text-accent"
-              >
-                NEXG
-              </p>
+                src="/logos/logo-light.svg"
+                alt="NexG"
+                width={416}
+                height={120}
+                className="block h-auto w-[clamp(9rem,46vw,26rem)] max-w-full"
+              />
             </div>
 
             <button

@@ -9,6 +9,7 @@ const EXISTING_MASK = "[data-hero-line], [data-hop-line], [data-mask-up]";
 export function TextReveals() {
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const touch = window.matchMedia("(pointer: coarse)");
     const seen = new WeakSet<Element>();
     let stop: (() => void) | undefined;
 
@@ -42,7 +43,8 @@ export function TextReveals() {
         if (
           seen.has(element) ||
           !element.closest("main, footer") ||
-          element.closest("dialog, [role='dialog'], button, a, [data-card], [data-hero-detail], [data-skip-text-reveal]") ||
+          element.closest("dialog, [role='dialog'], button, [data-hero-detail], [data-skip-text-reveal]") ||
+          (element.closest("a, [data-card]") && !(touch.matches && element.matches("[data-project-summary]"))) ||
           element.querySelector(EXISTING_MASK) ||
           element.parentElement?.closest(TEXT)
         ) return;
@@ -75,8 +77,10 @@ export function TextReveals() {
 
     setup();
     preference.addEventListener("change", setup);
+    touch.addEventListener("change", setup);
     return () => {
       preference.removeEventListener("change", setup);
+      touch.removeEventListener("change", setup);
       stop?.();
     };
   }, []);

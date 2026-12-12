@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Roll } from "./Roll";
 import styles from "./warp-grid.module.css";
 
 export type WarpItem = {
@@ -25,7 +26,6 @@ type Props = {
 };
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-const EASE = "cubic-bezier(0.19, 1, 0.22, 1)";
 
 /* Each card is a plane cut into a grid, drawn where its placeholder sits in the page. While the page scrolls, every
    point is pushed out sideways from the centre line of the screen, by its distance from that line and by the square of
@@ -115,72 +115,6 @@ const reducedMotion = () =>
   typeof window !== "undefined" &&
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** The title, in letters behind a mask: they roll out upward while the page scrolls and roll back up from below,
- *  one after another, once it settles. */
-function Roll({ text, shown }: { text: string; shown: boolean }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const first = useRef(true);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const spans = [...el.children] as HTMLSpanElement[];
-    // Already set on the first render, and always with reduced motion.
-    if (first.current || reducedMotion()) {
-      first.current = false;
-      spans.forEach((s) =>
-        Object.assign(s.style, {
-          transition: "none",
-          transform: shown || reducedMotion() ? "none" : "translateY(-110%)",
-        }),
-      );
-      return;
-    }
-    if (!shown) {
-      spans.forEach((s, i) =>
-        Object.assign(s.style, {
-          transition: `transform 420ms cubic-bezier(0.55, 0, 0.75, 0) ${i * 10}ms`,
-          transform: "translateY(-110%)",
-        }),
-      );
-      return;
-    }
-    spans.forEach((s) =>
-      Object.assign(s.style, {
-        transition: "none",
-        transform: "translateY(110%)",
-      }),
-    );
-    void el.offsetWidth;
-    const raf = requestAnimationFrame(() =>
-      spans.forEach((s, i) =>
-        Object.assign(s.style, {
-          transition: `transform 520ms ${EASE} ${i * 10}ms`,
-          transform: "none",
-        }),
-      ),
-    );
-    return () => cancelAnimationFrame(raf);
-  }, [shown, text]);
-  return (
-    <span
-      className="relative inline-block overflow-hidden pb-[0.14em] align-top"
-      style={{ marginBottom: "-0.14em" }}
-    >
-      <span className="sr-only">{text}</span>
-      <span ref={ref} aria-hidden="true">
-        {[...text].map((ch, i) => (
-          <span
-            key={i}
-            className="inline-block whitespace-pre"
-          >
-            {ch}
-          </span>
-        ))}
-      </span>
-    </span>
-  );
-}
-
 /** The line under the title: a short run of scrambled characters while the page scrolls, typed back out in full
  *  once it settles. */
 function Scramble({ text, shown }: { text: string; shown: boolean }) {
@@ -229,8 +163,9 @@ function Scramble({ text, shown }: { text: string; shown: boolean }) {
     return () => cancelAnimationFrame(frame);
   }, [shown, text]);
   return (
-    <span aria-label={text}>
-      <span ref={ref} aria-hidden="true">
+    <span aria-label={text} className="pointer-coarse:grid">
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1 hidden pointer-coarse:block">{text}</span>
+      <span ref={ref} aria-hidden="true" className="col-start-1 row-start-1">
         {text}
       </span>
     </span>
@@ -256,6 +191,8 @@ export function WarpGrid({
   const [nearGrid, setNearGrid] = useState(false);
   // Whether the page has settled: titles and lines show when it has, and give way to the scroll while it moves.
   const [settled, setSettled] = useState(true);
+  const [touchCards, setTouchCards] = useState<ReadonlySet<number> | null>(null);
+  const [touchScrolling, setTouchScrolling] = useState(false);
   const settings = useRef({ warp });
   useEffect(() => {
     settings.current = { warp };
@@ -271,6 +208,50 @@ export function WarpGrid({
     watch.observe(list.current!);
     return () => watch.disconnect();
   }, []);
+
+  // Touch captions also run when the stable mobile image uses native CSS.
+  useEffect(() => {
+    const grid = list.current;
+    if (!nearGrid || !grid) return;
+    const motion = matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)");
+    const visible = new Set<number>();
+    let timer: number | undefined;
+    const observer = new IntersectionObserver(entries => {
+      if (!motion.matches) return;
+      for (const entry of entries) {
+        const index = Number((entry.target as HTMLElement).dataset.projectIndex);
+        if (entry.isIntersecting) visible.add(index);
+        else visible.delete(index);
+      }
+      setTouchCards(new Set(visible));
+    }, { rootMargin: "100px 0px" });
+    const onScroll = () => {
+      if (!visible.size) return;
+      setTouchScrolling(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setTouchScrolling(false), 140);
+    };
+    const sync = () => {
+      observer.disconnect();
+      visible.clear();
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      setTouchCards(motion.matches ? new Set() : null);
+      setTouchScrolling(false);
+      if (motion.matches) {
+        for (const card of grid.children) observer.observe(card);
+        window.addEventListener("scroll", onScroll, { passive: true });
+      }
+    };
+    sync();
+    motion.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", sync);
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
+  }, [nearGrid, items]);
 
   useEffect(() => {
     if (!nearGrid || !gl) return;
@@ -358,7 +339,7 @@ export function WarpGrid({
     // another mount's textures.
     let live = true;
     const loading: HTMLImageElement[] = [];
-    const cards: Card[] = items.map((it, i) => {
+    const cards: Card[] = items.map((it) => {
       const tex = g.createTexture()!;
       g.bindTexture(g.TEXTURE_2D, tex);
       g.texImage2D(
@@ -651,6 +632,8 @@ export function WarpGrid({
         className={`relative z-10 grid ${gridClassName}`}
       >
         {items.map((it, i) => {
+          const animateCaption = nearGrid && (touchCards !== null || gl);
+          const showCaption = touchCards === null ? settled : !(touchScrolling && touchCards.has(i));
           const body = (
             <>
               <div
@@ -683,7 +666,7 @@ export function WarpGrid({
                   />
                 </svg>
                 <span className="inline-block transition-transform duration-1100 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[1.15em] group-focus-visible:translate-x-[1.15em]">
-                  {gl && nearGrid ? <Roll text={it.title} shown={settled} /> : it.title}
+                  {animateCaption ? <Roll text={it.title} shown={showCaption} /> : it.title}
                 </span>
               </p>
               {it.metric && (
@@ -695,16 +678,16 @@ export function WarpGrid({
               </div>
               {it.meta && (
                 <p className="mt-1.5 text-[14px] leading-5 opacity-70">
-                  {gl && nearGrid ? <Scramble text={it.meta} shown={settled} /> : it.meta}
+                  {animateCaption ? <Scramble text={it.meta} shown={showCaption} /> : it.meta}
                 </p>
               )}
               {it.summary && (
-                <p className="mt-2.5 max-w-[55ch] text-sm leading-relaxed text-muted sm:text-base">{it.summary}</p>
+                <p data-project-summary className="mt-2.5 max-w-[55ch] text-sm leading-relaxed text-muted sm:text-base">{it.summary}</p>
               )}
             </>
           );
           return (
-            <li key={it.src + i}>
+            <li key={it.src + i} data-project-index={i}>
               {it.href ? (
                 <a
                   data-card

@@ -12,6 +12,9 @@ import {
   registerMotionEasings,
 } from "@/app/lib/motion";
 import { CtaButton } from "@/components/ui/CtaButton";
+import { Roll } from "@/components/ui/Roll";
+import rollStyles from "@/components/ui/Roll.module.css";
+import type { CSSProperties } from "react";
 
 const storyMoments = [
   {
@@ -53,13 +56,6 @@ export function Hero() {
     const scope = gsap.context(() => {
       if (isReduced) {
         video.pause();
-        gsap.set(["[data-hero-line] > span", "[data-hero-detail]"], {
-          autoAlpha: 1,
-          scale: 1,
-          y: 0,
-          yPercent: 0,
-          visibility: "visible",
-        });
         return;
       }
 
@@ -72,8 +68,6 @@ export function Hero() {
 
       createHeroIntroTimeline(
         {
-          heading: "[data-hero-line] > span",
-          subtitle: "[data-hero-card]",
           meta: "[data-hero-scroll-cue]",
         },
         () => {
@@ -182,22 +176,27 @@ export function Hero() {
           <div className="absolute inset-0 flex flex-col px-5 py-5 text-background sm:px-8 sm:py-7 lg:px-12 lg:py-9">
             <div
               ref={contentRef}
+              style={{
+                "--roll-enter-delay": `${HERO_INTRO.delay}s`,
+                "--roll-enter-duration": `${HERO_INTRO.heading.duration}s`,
+                "--roll-enter-ease": `cubic-bezier(${HERO_INTRO.bezier})`,
+              } as CSSProperties}
               className="mx-auto mt-auto grid w-full max-w-site items-end gap-7 pb-3 lg:grid-cols-3 lg:gap-16 lg:pb-5"
             >
               <h1 className="lg:col-span-2 font-bricolage text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold uppercase leading-none tracking-tighter">
                 <span data-hero-line className="block overflow-hidden py-1">
-                  <span className="invisible block">Outsourcing with</span>
+                  <Roll text="Outsourcing" delay={HERO_INTRO.delay * 1000} />{" "}
+                  <Roll text="with" delay={HERO_INTRO.delay * 1000 + 120} />
                 </span>
-                <span data-hero-line className="block overflow-hidden py-1">
-                  <span className="invisible block text-accent">savings</span>
+                <span data-hero-line className="block overflow-hidden py-1 text-accent">
+                  <Roll text="savings" delay={(HERO_INTRO.delay + HERO_INTRO.heading.stagger) * 1000} />
                 </span>
               </h1>
 
               <div className="overflow-hidden rounded-2xl lg:col-span-1 lg:mb-7">
                 <div
-                  data-hero-card
                   data-hero-detail
-                  className="invisible flex flex-col items-start gap-5 rounded-2xl bg-primary/40 p-5 backdrop-blur-sm lg:p-6"
+                  className={`${rollStyles.enterPanel} flex flex-col items-start gap-5 rounded-2xl bg-primary/40 p-5 backdrop-blur-sm lg:p-6`}
                 >
                   <p className="max-w-md text-sm font-medium leading-relaxed text-background/90 sm:text-base">
                     Your offshore partner for freight forwarding and logistics
@@ -238,7 +237,7 @@ export function Hero() {
           <div
             data-hero-detail
             data-hero-scroll-cue
-            className="invisible absolute right-8 top-1/2 hidden origin-right -translate-y-1/2 rotate-90 items-center gap-3 text-background xl:flex"
+            className="invisible absolute right-8 top-1/2 hidden origin-right -translate-y-1/2 rotate-90 items-center gap-3 text-background xl:flex motion-reduce:visible"
           >
             <span className="h-px w-12 bg-background/50" />
             <span className="text-xs font-bold uppercase tracking-widest">

@@ -64,9 +64,17 @@ const getIsDarkUnderHeader = (): boolean => {
     const rect = section.getBoundingClientRect();
     if (rect.top <= headerY && rect.bottom > headerY) {
       const cls = section.className || "";
+      if (section.id === "services") {
+        const face = document.elementsFromPoint(rect.left + rect.width / 2, headerY)
+          .map(el => el.closest<HTMLElement>("[data-service-face]")).find(Boolean);
+        if (face) {
+          const rgb = getComputedStyle(face).color.match(/\d+/g)?.map(Number);
+          if (rgb) return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 150;
+        }
+      }
       if (
         cls.includes("bg-accent") ||
-        cls.includes("bg-background") ||
+        cls.includes("bg-canvas") ||
         cls.includes("bg-background") ||
         section.id === "process" ||
         section.id === "results" ||
@@ -110,7 +118,7 @@ export function Header() {
     observer.observe(row);
     measure();
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   const handleServicesEnter = () => {
     if (servicesTimeoutRef.current) {
@@ -317,13 +325,14 @@ export function Header() {
               aria-label="NexG — Home"
               className="group flex shrink-0 items-center gap-2.5 transition-opacity duration-300 hover:opacity-85 z-10"
             >
-              <span
-                className={`font-bricolage text-2xl md:text-[26px] font-extrabold tracking-tight leading-none select-none transition-colors duration-300 ${
-                  isDarkTheme ? "text-background drop-shadow-md" : "text-foreground"
-                }`}
-              >
-                NexG
-              </span>
+              <Image
+                src={isDarkTheme ? "/logos/logo-light.svg" : "/logos/logo-dark.svg"}
+                alt=""
+                width={416}
+                height={120}
+                loading="eager"
+                className="h-6 w-auto md:h-7"
+              />
             </Link>
 
             {/* Dynamic Morphing Capsule: compact pill initially, smoothly expanding in width & height on Services hover */}

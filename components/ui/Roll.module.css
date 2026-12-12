@@ -1,0 +1,16 @@
+.enter {
+  display: inline-block;
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter, .enterPanel {
+    animation: rise var(--roll-enter-duration, 520ms) var(--roll-enter-ease, cubic-bezier(0.19, 1, 0.22, 1)) backwards;
+  }
+  .enterPanel { animation-delay: var(--roll-enter-delay, 0ms); }
+}
+
+@keyframes rise {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
