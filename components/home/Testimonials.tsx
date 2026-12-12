@@ -79,6 +79,7 @@ const testimonials: Testimonial[] = [
 export function Testimonials() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
 
   useLayoutEffect(() => {
@@ -107,18 +108,29 @@ export function Testimonials() {
 
       // Desktop (>= 1024px): Pinned fanned-deck -> 3+2 grid unstacking scaled to exact viewport
       mm.add("(min-width: 1024px) and (min-height: 650px)", () => {
-        gsap.fromTo(stageRef.current, { "--deck-spread": 0 }, {
-          "--deck-spread": 1,
-          ease: MOTION.scrub.gsap,
-          scrollTrigger: {
-            trigger: section,
-            pin: section,
-            start: "top top",
-            end: "+=550",
-            scrub: 0.7,
-            anticipatePin: 1,
-          },
+        const panel = panelRef.current!;
+        const stage = stageRef.current!;
+        const travel = 550;
+        const edge = 64;
+        gsap.set(section, { height: `calc(100svh + ${travel}px)` });
+        gsap.set(panel, { position: "sticky", top: 0 });
+        gsap.set(stage, { "--deck-spread": 0 });
+        // Round the change in vertical velocity as the native sticky panel catches and releases.
+        const soften = (distance: number) =>
+          Math.max(0, edge - Math.abs(distance)) ** 2 / (4 * edge);
+        const update = (trigger: ScrollTrigger) => {
+          const distance = trigger.progress * (travel + 2 * edge) - edge;
+          panel.style.translate = `0 ${soften(distance) - soften(distance - travel)}px`;
+          stage.style.setProperty("--deck-spread", String(Math.min(1, (distance + edge) / (travel + edge))));
+        };
+        ScrollTrigger.create({
+          trigger: section,
+          start: `top ${edge}px`,
+          end: `+=${travel + 2 * edge}`,
+          onRefresh: update,
+          onUpdate: update,
         });
+        return () => panel.style.removeProperty("translate");
       });
 
       // Mobile / Tablet (< 1024px): Smooth staggered card entrance
@@ -156,8 +168,9 @@ export function Testimonials() {
     <section
       id="stories"
       ref={sectionRef}
-      className="relative overflow-hidden bg-primary text-background"
+      className="relative overflow-clip bg-primary text-background"
     >
+      <div ref={panelRef}>
       {/* Large Flat Logistics Blueprint SVG: Global Network & Flight Arcs */}
       <svg
         aria-hidden="true"
@@ -366,6 +379,7 @@ export function Testimonials() {
             ← Swipe to explore client stories →
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

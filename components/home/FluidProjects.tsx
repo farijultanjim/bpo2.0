@@ -2,6 +2,7 @@
 
 import { FEATURED_PROJECTS } from "./FeaturedProjects";
 import { WarpGrid } from "@/components/ui/warp-grid";
+import { getImageProps } from "next/image";
 
 const artwork: Record<string, string> = {
   payglobal: "/images/bpo/finance.webp",
@@ -11,7 +12,13 @@ const artwork: Record<string, string> = {
 };
 
 const items = FEATURED_PROJECTS.map((project) => ({
-  src: artwork[project.slug],
+  ...getImageProps({
+    src: artwork[project.slug],
+    alt: "",
+    width: 1200,
+    height: 800,
+    sizes: "(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 44px), calc(50vw - 140px)",
+  }).props,
   alt: "",
   title: project.title,
   meta: `${project.client} · ${project.category}`,

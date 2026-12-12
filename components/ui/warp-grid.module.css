@@ -1,3 +1,5 @@
+.picture[data-warp-ready] > img { opacity: 0; }
+
 /* Keep a single-column card attached to its native scroll layer in both directions. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

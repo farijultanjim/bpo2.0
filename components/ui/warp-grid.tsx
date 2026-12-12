@@ -6,6 +6,8 @@ import styles from "./warp-grid.module.css";
 
 export type WarpItem = {
   src: string;
+  srcSet?: string;
+  sizes?: string;
   alt: string;
   title: string;
   /** A short line under the title: what the work was. */
@@ -104,12 +106,21 @@ type Card = {
   w: number;
   h: number;
   ready: boolean;
-  img: HTMLImageElement | null;
+
   hover: number;
   target: number;
   grow: number;
   goal: number;
 };
+
+function whenIdle(callback: () => void) {
+  if (typeof window.requestIdleCallback === "function") {
+    const id = window.requestIdleCallback(callback);
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = window.setTimeout(callback, 32);
+  return () => window.clearTimeout(id);
+}
 
 const reducedMotion = () =>
   typeof window !== "undefined" &&
@@ -201,6 +212,9 @@ export function WarpGrid({
   useEffect(() => {
     const watch = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
+        const nativeScroll = matchMedia("(pointer: coarse) and (max-width: 639px)").matches &&
+          CSS.supports("animation-timeline", "view()");
+        if (nativeScroll || reducedMotion()) setGl(false);
         setNearGrid(true);
         watch.disconnect();
       }
@@ -253,372 +267,366 @@ export function WarpGrid({
     };
   }, [nearGrid, items]);
 
+  // Warm the desktop program during idle time after load, independently of scroll entry.
+  const [warm, setWarm] = useState(false);
   useEffect(() => {
-    if (!nearGrid || !gl) return;
-    const touch = matchMedia("(pointer: coarse)").matches;
-    // In the single-column layout the native scroller can carry the image and
-    // its reveal together, without synchronizing a viewport-sized GPU layer.
-    const nativeScroll = touch && matchMedia("(max-width: 639px)").matches &&
-      CSS.supports("animation-timeline", "view()");
-    if (nativeScroll || reducedMotion()) {
-      setGl(false);
-      return;
-    }
-    const cv = canvas.current!;
-    const ctx = cv.getContext("webgl2", {
-      antialias: !touch,
-      failIfMajorPerformanceCaveat: touch,
-      alpha: true,
-      premultipliedAlpha: true,
-    });
-    if (!ctx) {
-      setGl(false);
-      return;
-    }
-    const g = ctx;
-    const shaders: WebGLShader[] = [];
-    const shader = (type: number, src: string) => {
-      const s = g.createShader(type)!;
-      g.shaderSource(s, src);
-      g.compileShader(s);
-      if (!g.getShaderParameter(s, g.COMPILE_STATUS))
-        console.warn("WarpGrid shader:", g.getShaderInfoLog(s));
-      shaders.push(s);
-      return s;
-    };
-    const program = g.createProgram()!;
-    g.attachShader(program, shader(g.VERTEX_SHADER, VERTEX));
-    g.attachShader(program, shader(g.FRAGMENT_SHADER, FRAGMENT));
-    g.linkProgram(program);
-    if (!g.getProgramParameter(program, g.LINK_STATUS)) {
-      setGl(false);
-      return;
-    }
-    g.useProgram(program);
-    const COLS = 24;
-    const ROWS = 18;
-    const pts: number[] = [];
-    for (let j = 0; j < ROWS; j++)
-      for (let i = 0; i < COLS; i++) {
-        const [x0, x1, y0, y1] = [
-          i / COLS,
-          (i + 1) / COLS,
-          j / ROWS,
-          (j + 1) / ROWS,
-        ];
-        pts.push(x0, y0, x1, y0, x0, y1, x0, y1, x1, y0, x1, y1);
-      }
-    const buffer = g.createBuffer();
-    g.bindBuffer(g.ARRAY_BUFFER, buffer);
-    g.bufferData(g.ARRAY_BUFFER, new Float32Array(pts), g.STATIC_DRAW);
-    const at = g.getAttribLocation(program, "a_uv");
-    g.enableVertexAttribArray(at);
-    g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0);
-    const count = pts.length / 2;
-    const u = Object.fromEntries(
-      [
-        "u_rect",
-        "u_view",
-        "u_bend",
-        "u_image_size",
-        "u_radius",
-        "u_hover",
-        "u_grow",
-      ].map((n) => [n, g.getUniformLocation(program, n)]),
-    );
-    g.enable(g.BLEND);
-    g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
-
-    const slots = [
-      ...list.current!.querySelectorAll<HTMLElement>("[data-picture]"),
-    ];
-    const links = [
-      ...list.current!.querySelectorAll<HTMLElement>("[data-card]"),
-    ];
-    // Pictures still loading when this unmounts (or React mounts it twice in development) must not land in
-    // another mount's textures.
-    let live = true;
-    const loading: HTMLImageElement[] = [];
-    const cards: Card[] = items.map((it) => {
-      const tex = g.createTexture()!;
-      g.bindTexture(g.TEXTURE_2D, tex);
-      g.texImage2D(
-        g.TEXTURE_2D,
-        0,
-        g.RGBA,
-        1,
-        1,
-        0,
-        g.RGBA,
-        g.UNSIGNED_BYTE,
-        new Uint8Array([0, 0, 0, 0]),
-      );
-      const card: Card = {
-        tex,
-        w: 1,
-        h: 1,
-        ready: false,
-        img: null,
-        hover: 0,
-        target: 0,
-        grow: -1,
-        goal: 0,
-      };
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.decoding = "async";
-      // A loaded picture waits to go to the GPU until its card comes near the screen (see upload), so a long grid
-      // doesn't stall the page uploading pictures nobody can see yet.
-      img.onload = async () => {
-        await img.decode().catch(() => {});
-        if (!live || g.isContextLost()) return;
-        card.img = img;
-        wake();
-      };
-      img.src = it.src;
-      loading.push(img);
-      return card;
-    });
-
-    // A hovered card eases its picture in.
-    const offs = links.map((el, i) => {
-      const enter = () => {
-        cards[i].target = 1;
-        wake();
-      };
-      const leave = () => {
-        cards[i].target = 0;
-        wake();
-      };
-      el.addEventListener("pointerenter", enter);
-      el.addEventListener("pointerleave", leave);
-      el.addEventListener("focusin", enter);
-      el.addEventListener("focusout", leave);
-      return () => {
-        el.removeEventListener("pointerenter", enter);
-        el.removeEventListener("pointerleave", leave);
-        el.removeEventListener("focusin", enter);
-        el.removeEventListener("focusout", leave);
-      };
-    });
-
-    // At most one picture a frame goes to the GPU, nearest the screen first, and only for cards within a screen of
-    // it. Once it's there, the picture in the page steps aside for the plane.
-    const upload = (y: number) => {
-      let pick = -1;
-      let best = Infinity;
-      cards.forEach((c, i) => {
-        if (c.ready || !c.img || !boxes[i]) return;
-        const top = boxes[i].y - y;
-        const d =
-          top + boxes[i].h < 0 ? -(top + boxes[i].h) : Math.max(0, top - vh);
-        if (d < vh && d < best) {
-          best = d;
-          pick = i;
-        }
+    if (reducedMotion() || !matchMedia("(pointer: fine)").matches) return;
+    const loaded = () => setWarm(true);
+    if (document.readyState === "complete") return whenIdle(loaded);
+    window.addEventListener("load", loaded, { once: true });
+    return () => window.removeEventListener("load", loaded);
+  }, []);
+  const prepareGpu = warm || nearGrid;
+  useEffect(() => {
+    if (!prepareGpu || !gl) return;
+    const initialize = () => {
+      const touch = matchMedia("(pointer: coarse)").matches;
+      const cv = canvas.current!;
+      const ctx = cv.getContext("webgl2", {
+        antialias: !touch,
+        failIfMajorPerformanceCaveat: touch,
+        alpha: true,
+        premultipliedAlpha: true,
       });
-      if (pick < 0) return false;
-      const c = cards[pick];
-      const img = c.img!;
-      g.bindTexture(g.TEXTURE_2D, c.tex);
-      g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, img);
-      g.generateMipmap(g.TEXTURE_2D);
-      g.texParameteri(
-        g.TEXTURE_2D,
-        g.TEXTURE_MIN_FILTER,
-        g.LINEAR_MIPMAP_LINEAR,
-      );
-      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
-      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
-      Object.assign(c, {
-        w: img.naturalWidth,
-        h: img.naturalHeight,
-        ready: true,
-        img: null,
-      });
-      slots[pick]?.querySelector("img")?.style.setProperty("opacity", "0");
-      redraw = true;
-      return true;
-    };
-
-    // Each placeholder's box, measured on the page (not the screen) once, and again whenever the layout changes, so
-    // no frame has to read layout.
-    let boxes: { x: number; y: number; w: number; h: number }[] = [];
-    let vw = 0;
-    let vh = 0;
-    let redraw = true;
-    const measure = () => {
-      const sy = window.scrollY;
-      boxes = slots.map((el) => {
-        const b = el.getBoundingClientRect();
-        return { x: b.left, y: b.top + sy, w: b.width, h: b.height };
-      });
-      vw = window.innerWidth;
-      vh = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.25 : 2);
-      const width = Math.round(vw * dpr);
-      const height = Math.round(vh * dpr);
-      if (cv.width !== width) cv.width = width;
-      if (cv.height !== height) cv.height = height;
-      g.viewport(0, 0, cv.width, cv.height);
-      redraw = true;
-    };
-    measure();
-    const ro = new ResizeObserver(() => {
-      measure();
-      wake();
-    });
-    ro.observe(list.current!);
-    addEventListener("resize", measure);
-
-    let lastY = window.scrollY;
-    let drawnY = NaN;
-    let speed = 0;
-    let frame = 0;
-    let calm = true;
-    let calmSince = 0;
-    let lastT = performance.now();
-    let slowFrames = 0;
-    // Runs only while the grid is on screen, and only while something moves: the page scrolling, the bend settling
-    // or a hover easing. Scroll, the pointer, a picture arriving or a resize wakes it.
-    const watched = list.current!;
-    let running = false;
-    let onScreen = true;
-    const wake = () => {
-      if (running || !onScreen) return;
-      running = true;
-      // A fresh clock, so the first frame after a rest doesn't jump.
-      lastT = performance.now();
-      frame = requestAnimationFrame(tick);
-    };
-    const watch = new IntersectionObserver(
-      ([e]) => {
-        onScreen = e.isIntersecting;
-        if (!onScreen) {
-          lastY = window.scrollY;
-          speed = 0;
-          slowFrames = 0;
-          if (!calm) setSettled((calm = true));
-          g.clear(g.COLOR_BUFFER_BIT);
-          redraw = true;
-        } else {
-          lastY = window.scrollY;
-        }
-        wake();
-      },
-      { rootMargin: "100px" },
-    );
-    watch.observe(watched);
-    addEventListener("scroll", wake, { passive: true });
-
-    const tick = (now: number) => {
-      if (!onScreen) {
-        running = false;
+      if (!ctx) {
+        setGl(false);
         return;
       }
-      const y = window.scrollY;
-      // Match the original 60 Hz bend at any refresh rate.
-      const elapsed = Math.max(1, now - lastT) / 1000;
-      const raw = clamp(Math.abs(y - lastY) / (2040 * elapsed), 0, 1.2);
-      if (touch && y !== lastY) {
-        slowFrames = elapsed > 0.05 ? slowFrames + 1 : 0;
-        if (slowFrames >= 4) {
-          setGl(false);
+      const g = ctx;
+      const onContextLost = () => setGl(false);
+      cv.addEventListener("webglcontextlost", onContextLost);
+      const parallel = g.getExtension("KHR_parallel_shader_compile");
+      const shaders: WebGLShader[] = [];
+      const shader = (type: number, src: string) => {
+        const s = g.createShader(type)!;
+        g.shaderSource(s, src);
+        g.compileShader(s);
+        shaders.push(s);
+        return s;
+      };
+      const program = g.createProgram()!;
+      g.attachShader(program, shader(g.VERTEX_SHADER, VERTEX));
+      g.attachShader(program, shader(g.FRAGMENT_SHADER, FRAGMENT));
+      g.linkProgram(program);
+      let disposeRenderer: (() => void) | undefined;
+      let cancelPoll = () => {};
+      const finishLink = () => {
+        if (parallel && !g.isContextLost() && !g.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+          cancelPoll = whenIdle(finishLink);
           return;
         }
-      }
-      lastY = y;
-      speed += (raw - speed) * (1 - Math.pow(0.88, elapsed * 60));
-      let moving = speed > 0.001;
-      // A picture went up this frame: keep going while more near the screen are waiting.
-      if (upload(y)) moving = true;
-      // The reveal's clock, also used by the hover.
-      const dtr = Math.min(0.05, elapsed);
-      lastT = now;
-      // A hovered picture eases in slowly, about 0.8s to settle.
-      const ease = 1 - Math.exp(-dtr * 5);
-      for (const c of cards) {
-        c.hover += (c.target - c.hover) * ease;
-        if (Math.abs(c.target - c.hover) > 0.002) moving = true;
-      }
-      // The reveal. A card off the screen resets small; one on it aims for how far it has come in from the edge it
-      // entered by (either, so it works scrolling up too) and never shrinks back while it stays on screen. It follows
-      // that aim with a lag, so a fast scroll carries cards past before they finish growing and a slow one lets them.
-      const follow = 1 - Math.exp(-dtr * 4.5);
-      boxes.forEach((b, i) => {
-        const c = cards[i];
-        const top = b.y - y;
-        const seen = top < vh && top + b.h > 0;
-        const reach = clamp(Math.min(vh - top, top + b.h) / (vh * 0.55), 0, 1);
-        if (!seen) {
-          c.goal = 0;
-          c.grow = 0;
-          return;
-        }
-        // Cards already on screen when the page opens (even part cut off, as after a reload that restores the scroll)
-        // start full size, without growing in.
-        if (c.grow < 0) c.goal = c.grow = 1;
-        // Once the page has settled, every card on screen finishes growing.
-        c.goal = Math.max(c.goal, calm ? 1 : reach);
-        c.grow += (c.goal - c.grow) * follow;
-        if (Math.abs(c.goal - c.grow) > 0.002) moving = true;
-      });
-      // The text gives way once the page is clearly moving, and comes back once it has been calm for a moment.
-      if (!touch) {
-        if (speed > 0.12) {
-          calmSince = 0;
-          if (calm) setSettled((calm = false));
-        } else if (!calm && speed < 0.08) {
-          calmSince ||= performance.now();
-          if (performance.now() - calmSince > 65 || !moving)
-            setSettled((calm = true));
-          else moving = true;
-        }
-      } else {
-        calm = speed < 0.08;
-      }
-      if (moving || redraw || y !== drawnY) {
-        redraw = false;
-        drawnY = y;
-        g.clearColor(0, 0, 0, 0);
-        g.clear(g.COLOR_BUFFER_BIT);
-        g.uniform2f(u.u_view, vw, vh);
-        g.uniform1f(u.u_bend, speed * settings.current.warp);
-        boxes.forEach((b, i) => {
-          const top = b.y - y;
-          if (top + b.h < -200 || top > vh + 200 || !cards[i].ready) return;
-          const c = cards[i];
-          g.bindTexture(g.TEXTURE_2D, c.tex);
-          g.uniform4f(u.u_rect, b.x, top, b.w, b.h);
-          g.uniform2f(u.u_image_size, c.w, c.h);
-          g.uniform1f(u.u_hover, c.hover);
-          g.uniform1f(u.u_grow, Math.max(0, c.grow));
-          g.uniform1f(u.u_radius, Math.min(16, b.w * 0.03));
-          g.drawArrays(g.TRIANGLES, 0, count);
+        if (!g.getProgramParameter(program, g.LINK_STATUS)) { setGl(false); return; }
+        disposeRenderer = startRenderer();
+      };
+      const startRenderer = () => {
+        g.useProgram(program);
+        const COLS = 24;
+        const ROWS = 18;
+        const pts: number[] = [];
+        for (let j = 0; j < ROWS; j++)
+          for (let i = 0; i < COLS; i++) {
+            const [x0, x1, y0, y1] = [
+              i / COLS,
+              (i + 1) / COLS,
+              j / ROWS,
+              (j + 1) / ROWS,
+            ];
+            pts.push(x0, y0, x1, y0, x0, y1, x0, y1, x1, y0, x1, y1);
+          }
+        const buffer = g.createBuffer();
+        g.bindBuffer(g.ARRAY_BUFFER, buffer);
+        g.bufferData(g.ARRAY_BUFFER, new Float32Array(pts), g.STATIC_DRAW);
+        const at = g.getAttribLocation(program, "a_uv");
+        g.enableVertexAttribArray(at);
+        g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0);
+        const count = pts.length / 2;
+        const u = Object.fromEntries(
+          [
+            "u_rect",
+            "u_view",
+            "u_bend",
+            "u_image_size",
+            "u_radius",
+            "u_hover",
+            "u_grow",
+          ].map((n) => [n, g.getUniformLocation(program, n)]),
+        );
+        g.enable(g.BLEND);
+        g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+
+        const slots = [
+          ...list.current!.querySelectorAll<HTMLElement>("[data-picture]"),
+        ];
+        const links = [
+          ...list.current!.querySelectorAll<HTMLElement>("[data-card]"),
+        ];
+        // Pictures still loading when this unmounts (or React mounts it twice in development) must not land in
+        // another mount's textures.
+        let live = true;
+        const cards: Card[] = slots.map(() => ({
+          tex: g.createTexture()!, w: 1, h: 1, ready: false,
+          hover: 0, target: 0, grow: -1, goal: 0,
+        }));
+
+        // A hovered card eases its picture in.
+        const offs = links.map((el, i) => {
+          const enter = () => {
+            cards[i].target = 1;
+            wake();
+          };
+          const leave = () => {
+            cards[i].target = 0;
+            wake();
+          };
+          el.addEventListener("pointerenter", enter);
+          el.addEventListener("pointerleave", leave);
+          el.addEventListener("focusin", enter);
+          el.addEventListener("focusout", leave);
+          return () => {
+            el.removeEventListener("pointerenter", enter);
+            el.removeEventListener("pointerleave", leave);
+            el.removeEventListener("focusin", enter);
+            el.removeEventListener("focusout", leave);
+          };
         });
-      }
-      if (moving) frame = requestAnimationFrame(tick);
-      else running = false;
+
+        // Each placeholder's box, measured on the page (not the screen) once, and again whenever the layout changes, so
+        // no frame has to read layout.
+        let boxes: { x: number; y: number; w: number; h: number }[] = [];
+        let vw = 0;
+        let vh = 0;
+        let redraw = true;
+        const measure = () => {
+          const sy = window.scrollY;
+          boxes = slots.map((el) => {
+            const b = el.getBoundingClientRect();
+            return { x: b.left, y: b.top + sy, w: b.width, h: b.height };
+          });
+          vw = window.innerWidth;
+          vh = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.25 : 2);
+          const width = Math.round(vw * dpr);
+          const height = Math.round(vh * dpr);
+          if (cv.width !== width) cv.width = width;
+          if (cv.height !== height) cv.height = height;
+          g.viewport(0, 0, cv.width, cv.height);
+          redraw = true;
+        };
+        const ro = new ResizeObserver(() => {
+          measure();
+          wake();
+        });
+        ro.observe(list.current!);
+        addEventListener("resize", measure);
+
+        let lastY = window.scrollY;
+        let drawnY = NaN;
+        let speed = 0;
+        let frame = 0;
+        let calm = true;
+        let calmSince = 0;
+        let lastT = performance.now();
+        let slowFrames = 0;
+        // Runs only while the grid is on screen, and only while something moves: the page scrolling, the bend settling
+        // or a hover easing. Scroll, the pointer, a picture arriving or a resize wakes it.
+        const watched = list.current!;
+        let running = false;
+        let onScreen = false;
+        const wake = () => {
+          if (running || !onScreen) return;
+          running = true;
+          // A fresh clock, so the first frame after a rest doesn't jump.
+          lastT = performance.now();
+          frame = requestAnimationFrame(tick);
+        };
+        const watch = new IntersectionObserver(
+          ([e]) => {
+            onScreen = e.isIntersecting;
+            if (!onScreen) {
+              lastY = window.scrollY;
+              speed = 0;
+              slowFrames = 0;
+              if (!calm) setSettled((calm = true));
+              g.clear(g.COLOR_BUFFER_BIT);
+              redraw = true;
+            } else {
+              measure();
+              lastY = window.scrollY;
+            }
+            wake();
+          },
+          { rootMargin: "100px" },
+        );
+        watch.observe(watched);
+        addEventListener("scroll", wake, { passive: true });
+
+        const tick = (now: number) => {
+          if (!onScreen) {
+            running = false;
+            return;
+          }
+          const y = window.scrollY;
+          // Match the original 60 Hz bend at any refresh rate.
+          const elapsed = Math.max(1, now - lastT) / 1000;
+          const raw = clamp(Math.abs(y - lastY) / (2040 * elapsed), 0, 1.2);
+          if (touch && y !== lastY) {
+            slowFrames = elapsed > 0.05 ? slowFrames + 1 : 0;
+            if (slowFrames >= 4) {
+              setGl(false);
+              return;
+            }
+          }
+          lastY = y;
+          speed += (raw - speed) * (1 - Math.pow(0.88, elapsed * 60));
+          let moving = speed > 0.001;
+          // The reveal's clock, also used by the hover.
+          const dtr = Math.min(0.05, elapsed);
+          lastT = now;
+          // A hovered picture eases in slowly, about 0.8s to settle.
+          const ease = 1 - Math.exp(-dtr * 5);
+          for (const c of cards) {
+            c.hover += (c.target - c.hover) * ease;
+            if (Math.abs(c.target - c.hover) > 0.002) moving = true;
+          }
+          // The reveal. A card off the screen resets small; one on it aims for how far it has come in from the edge it
+          // entered by (either, so it works scrolling up too) and never shrinks back while it stays on screen. It follows
+          // that aim with a lag, so a fast scroll carries cards past before they finish growing and a slow one lets them.
+          const follow = 1 - Math.exp(-dtr * 4.5);
+          boxes.forEach((b, i) => {
+            const c = cards[i];
+            const top = b.y - y;
+            const seen = top < vh && top + b.h > 0;
+            const reach = clamp(Math.min(vh - top, top + b.h) / (vh * 0.55), 0, 1);
+            if (!seen) {
+              c.goal = 0;
+              c.grow = 0;
+              return;
+            }
+            // Cards already on screen when the page opens (even part cut off, as after a reload that restores the scroll)
+            // start full size, without growing in.
+            if (c.grow < 0) c.goal = c.grow = 1;
+            // Once the page has settled, every card on screen finishes growing.
+            c.goal = Math.max(c.goal, calm ? 1 : reach);
+            c.grow += (c.goal - c.grow) * follow;
+            if (Math.abs(c.goal - c.grow) > 0.002) moving = true;
+          });
+          // The text gives way once the page is clearly moving, and comes back once it has been calm for a moment.
+          if (!touch) {
+            if (speed > 0.12) {
+              calmSince = 0;
+              if (calm) setSettled((calm = false));
+            } else if (!calm && speed < 0.08) {
+              calmSince ||= performance.now();
+              if (performance.now() - calmSince > 65 || !moving)
+                setSettled((calm = true));
+              else moving = true;
+            }
+          } else {
+            calm = speed < 0.08;
+          }
+          if (moving || redraw || y !== drawnY) {
+            redraw = false;
+            drawnY = y;
+            g.clearColor(0, 0, 0, 0);
+            g.clear(g.COLOR_BUFFER_BIT);
+            g.uniform2f(u.u_view, vw, vh);
+            g.uniform1f(u.u_bend, speed * settings.current.warp);
+            boxes.forEach((b, i) => {
+              const top = b.y - y;
+              if (top + b.h < -200 || top > vh + 200 || !cards[i].ready) return;
+              const c = cards[i];
+              g.bindTexture(g.TEXTURE_2D, c.tex);
+              g.uniform4f(u.u_rect, b.x, top, b.w, b.h);
+              g.uniform2f(u.u_image_size, c.w, c.h);
+              g.uniform1f(u.u_hover, c.hover);
+              g.uniform1f(u.u_grow, Math.max(0, c.grow));
+              g.uniform1f(u.u_radius, Math.min(16, b.w * 0.03));
+              g.drawArrays(g.TRIANGLES, 0, count);
+              if (!slots[i].hasAttribute("data-warp-ready")) slots[i].dataset.warpReady = "";
+            });
+          }
+          if (moving) frame = requestAnimationFrame(tick);
+          else running = false;
+        };
+        // Decode the actual responsive DOM source. Upload one prepared bitmap per idle callback.
+        const pending = new Map<number, ImageBitmap | HTMLImageElement>();
+        let cancelUpload: (() => void) | undefined;
+        const close = (image: ImageBitmap | HTMLImageElement) => {
+          if ("close" in image) image.close();
+        };
+        const uploadNext = () => {
+          cancelUpload = undefined;
+          const job = pending.entries().next();
+          if (job.done) return;
+          const [i, image] = job.value;
+          pending.delete(i);
+          const card = cards[i];
+          try {
+            g.bindTexture(g.TEXTURE_2D, card.tex);
+            g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR);
+            g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
+            g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+            g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, image);
+            card.w = "naturalWidth" in image ? image.naturalWidth : image.width;
+            card.h = "naturalHeight" in image ? image.naturalHeight : image.height;
+            card.ready = true;
+            redraw = true;
+            wake();
+          } catch { setGl(false); }
+          finally { close(image); }
+          if (pending.size) cancelUpload = whenIdle(uploadNext);
+        };
+        const imageCleanup = slots.map((slot, i) => {
+          const img = slot.querySelector("img")!;
+          let current = "";
+          const decode = async () => {
+            const src = img.currentSrc;
+            if (!src || !img.naturalWidth || current === src) return;
+            current = src;
+            try {
+              await img.decode();
+              if (!live || current !== src) return;
+              const bitmap = typeof createImageBitmap === "function" ? await createImageBitmap(img) : img;
+              if (!live || current !== src) { close(bitmap); return; }
+              const old = pending.get(i);
+              if (old) close(old);
+              pending.set(i, bitmap);
+              if (!cancelUpload) cancelUpload = whenIdle(uploadNext);
+            } catch { if (live && current === src) current = ""; }
+          };
+          img.addEventListener("load", decode);
+          if (img.complete) void decode();
+          return () => img.removeEventListener("load", decode);
+        });
+        return () => {
+          live = false;
+          cancelUpload?.();
+          imageCleanup.forEach(off => off());
+          pending.forEach(close);
+          cancelAnimationFrame(frame);
+          watch.disconnect();
+          ro.disconnect();
+          removeEventListener("scroll", wake);
+          removeEventListener("resize", measure);
+          offs.forEach((off) => off());
+          cards.forEach((c) => g.deleteTexture(c.tex));
+          g.deleteBuffer(buffer);
+          slots.forEach(el => delete el.dataset.warpReady);
+        };
+      };
+      cancelPoll = whenIdle(finishLink);
+      return () => {
+        cv.removeEventListener("webglcontextlost", onContextLost);
+        cancelPoll();
+        disposeRenderer?.();
+        g.deleteProgram(program);
+        shaders.forEach(s => g.deleteShader(s));
+      };
     };
-    wake();
-    return () => {
-      live = false;
-      loading.forEach((img) => (img.onload = null));
-      cancelAnimationFrame(frame);
-      watch.disconnect();
-      ro.disconnect();
-      removeEventListener("scroll", wake);
-      removeEventListener("resize", measure);
-      offs.forEach((off) => off());
-      cards.forEach((c) => g.deleteTexture(c.tex));
-      g.deleteBuffer(buffer);
-      g.deleteProgram(program);
-      shaders.forEach((s) => g.deleteShader(s));
-      slots.forEach((el) =>
-        el.querySelector("img")?.style.removeProperty("opacity"),
-      );
-    };
-  }, [items, gl, nearGrid]);
+    let release: (() => void) | undefined;
+    const cancel = whenIdle(() => { release = initialize(); });
+    return () => { cancel(); release?.(); };
+  }, [items, gl, prepareGpu]);
 
   return (
     <div className={`relative ${className}`}>
@@ -638,12 +646,14 @@ export function WarpGrid({
             <>
               <div
                 data-picture
-                className={`relative w-full ${gl ? "" : styles.nativePicture}`}
+                className={`relative w-full ${styles.picture} ${gl ? "" : styles.nativePicture}`}
                 style={{ aspectRatio: aspect }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- any source; shown as is without WebGL */}
                 <img
                   src={it.src}
+                  srcSet={it.srcSet}
+                  sizes={it.sizes}
                   alt={it.alt}
                   loading="lazy"
                   decoding="async"
