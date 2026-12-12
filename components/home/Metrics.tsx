@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ComponentType } from "react";
+import { useLayoutEffect, useRef, type ComponentType } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -57,7 +57,7 @@ const format = (value: number, decimals: number) => value.toFixed(decimals);
 export function Metrics() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     registerMotionEasings();
     const section = sectionRef.current;
@@ -65,7 +65,7 @@ export function Metrics() {
     if (prefersReducedMotion()) return;
 
     const context = gsap.context(() => {
-      gsap.from("[data-results-title] > span", {
+      gsap.from("[data-results-title] > span > span", {
         yPercent: 110,
         rotate: 2,
         duration: 1.2,
@@ -74,17 +74,21 @@ export function Metrics() {
         scrollTrigger: { trigger: section, start: "top 68%" },
       });
 
-      gsap.from("[data-result-row]", {
+      const entrance = gsap.timeline({
+        scrollTrigger: {
+          trigger: "[data-results-list]",
+          start: "top 82%",
+          once: true,
+          onLeave: trigger => { trigger.animation?.progress(1); },
+        },
+      });
+      entrance.from("[data-result-row]", {
         y: 32,
         opacity: 0,
         duration: 0.85,
         stagger: 0.1,
         ease: MOTION.signature.gsap,
-        scrollTrigger: {
-          trigger: "[data-results-list]",
-          start: "top 82%",
-        },
-      });
+      }, 0);
 
       gsap.fromTo(
         "[data-results-rule]",
@@ -109,19 +113,18 @@ export function Metrics() {
           const { value, decimals } = results[index];
           const counter = { value: 0 };
 
-          gsap.to(counter, {
+          const digits = node.firstChild;
+          if (!(digits instanceof Text)) return;
+          digits.data = format(0, decimals);
+          entrance.to(counter, {
             value,
             duration: 1.9,
             ease: MOTION.signature.gsap,
-            delay: index * 0.12,
             onUpdate() {
-              node.textContent = format(counter.value, decimals);
+              const next = format(counter.value, decimals);
+              if (next !== digits.data) digits.data = next;
             },
-            scrollTrigger: {
-              trigger: "[data-results-list]",
-              start: "top 78%",
-            },
-          });
+          }, index * 0.12);
         });
     }, section);
 
@@ -146,7 +149,7 @@ export function Metrics() {
               </p>
             </div>
 
-            <h2 data-results-title className="section-heading">
+            <h2 data-results-title data-skip-text-reveal className="section-heading">
               <span className="block overflow-hidden pb-1">
                 <span className="block">Numbers that</span>
               </span>
@@ -184,7 +187,7 @@ export function Metrics() {
             </div>
           </div>
 
-          <div data-results-list className="relative lg:col-span-7">
+          <div data-results-list data-skip-text-reveal className="relative lg:col-span-7">
             <div
               data-results-rule
               className="absolute inset-x-0 top-0 h-px origin-left bg-primary"
@@ -203,7 +206,10 @@ export function Metrics() {
                       0{idx + 1}
                     </span>
                     <p className="font-bricolage text-4xl sm:text-5xl lg:text-6xl font-semibold leading-none tracking-tighter tabular-nums text-foreground">
-                      <span data-count>{format(result.value, result.decimals)}</span>
+                      <span className="relative inline-block">
+                        <span className="opacity-0">{format(result.value, result.decimals)}</span>
+                        <span data-count aria-hidden="true" className="absolute inset-0 text-right">{format(result.value, result.decimals)}</span>
+                      </span>
                       <span className="text-primary/80 transition-colors duration-500 ease-[var(--ease-micro)] group-hover:text-primary">
                         {result.suffix}
                       </span>

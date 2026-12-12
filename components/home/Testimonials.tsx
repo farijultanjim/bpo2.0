@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Quote, Star } from "lucide-react";
@@ -76,69 +76,20 @@ const testimonials: Testimonial[] = [
   },
 ];
 
-/** Computes responsive card size and 3+2 grid coordinates so all 5 cards fit any desktop viewport without clipping or overlapping header. */
-function getResponsiveDeckLayout(stageW: number, stageH: number) {
-  const safeH = Math.max(360, stageH - 28);
-  const gapX = Math.max(16, Math.min(28, stageW * 0.022));
-  const gapY = Math.max(12, Math.min(24, safeH * 0.04));
-
-  const cardH = Math.min(295, Math.max(170, (safeH - gapY) / 2));
-  const cardW = Math.min(370, Math.max(260, (stageW - gapX * 2 - 24) / 3));
-
-  const rowTopY = -(cardH / 2 + gapY / 2);
-  const rowBottomY = cardH / 2 + gapY / 2;
-
-  const gridPositions = [
-    { x: -(cardW + gapX), y: rowTopY },
-    { x: 0, y: rowTopY },
-    { x: cardW + gapX, y: rowTopY },
-    { x: -(cardW / 2 + gapX / 2), y: rowBottomY },
-    { x: cardW / 2 + gapX / 2, y: rowBottomY },
-  ];
-
-  return { cardW, cardH, gridPositions };
-}
-
 export function Testimonials() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     registerMotionEasings();
 
     const section = sectionRef.current;
     if (!section) return;
 
-    const setupDesktop = () => {
-      const stage = stageRef.current;
-      const cards = gsap.utils.toArray<HTMLElement>("[data-deck-card-desktop]");
-      if (!stage || !cards.length) return null;
-
-      return getResponsiveDeckLayout(stage.clientWidth, stage.clientHeight);
-    };
-
     const context = gsap.context(() => {
-      if (prefersReducedMotion()) {
-        const layout = setupDesktop();
-        if (layout) {
-          const cards = gsap.utils.toArray<HTMLElement>("[data-deck-card-desktop]");
-          cards.forEach((card, i) => {
-            const pos = layout.gridPositions[i];
-            gsap.set(card, {
-              width: layout.cardW,
-              height: layout.cardH,
-              x: pos.x,
-              y: pos.y,
-              rotate: 0,
-              opacity: 1,
-              visibility: "visible",
-            });
-          });
-        }
-        return;
-      }
+      if (prefersReducedMotion()) return;
 
       gsap.from("[data-testimonial-intro]", {
         y: 40,
@@ -155,66 +106,18 @@ export function Testimonials() {
       const mm = gsap.matchMedia();
 
       // Desktop (>= 1024px): Pinned fanned-deck -> 3+2 grid unstacking scaled to exact viewport
-      mm.add("(min-width: 1024px)", () => {
-        const cards = gsap.utils.toArray<HTMLElement>("[data-deck-card-desktop]");
-        const stage = stageRef.current;
-        if (!cards.length || !stage || !sectionRef.current) return;
-
-        const applyFanPositions = () => {
-          const layout = getResponsiveDeckLayout(stage.clientWidth, stage.clientHeight);
-          cards.forEach((card, i) => {
-            const { xFactor, yFactor, rotate } = testimonials[i].fan;
-            gsap.set(card, {
-              width: layout.cardW,
-              height: layout.cardH,
-              x: xFactor * layout.cardW,
-              y: yFactor * layout.cardH,
-              rotate,
-              opacity: 1,
-              visibility: "visible",
-            });
-          });
-        };
-
-        applyFanPositions();
-
-        const tl = gsap.timeline({
+      mm.add("(min-width: 1024px) and (min-height: 650px)", () => {
+        gsap.fromTo(stageRef.current, { "--deck-spread": 0 }, {
+          "--deck-spread": 1,
+          ease: MOTION.scrub.gsap,
           scrollTrigger: {
-            trigger: sectionRef.current,
-            pin: sectionRef.current,
+            trigger: section,
+            pin: section,
             start: "top top",
             end: "+=550",
             scrub: 0.7,
             anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onRefreshInit: applyFanPositions,
           },
-        });
-
-        cards.forEach((card, i) => {
-          tl.to(
-            card,
-            {
-              x: () => {
-                const { gridPositions } = getResponsiveDeckLayout(
-                  stage.clientWidth,
-                  stage.clientHeight,
-                );
-                return gridPositions[i].x;
-              },
-              y: () => {
-                const { gridPositions } = getResponsiveDeckLayout(
-                  stage.clientWidth,
-                  stage.clientHeight,
-                );
-                return gridPositions[i].y;
-              },
-              rotate: 0,
-              duration: 1,
-              ease: MOTION.scrub.gsap,
-            },
-            0,
-          );
         });
       });
 
@@ -270,8 +173,8 @@ export function Testimonials() {
       </svg>
 
       {/* Desktop View: Exact 100svh Pinned Stage — fits 14" laptops to 30" monitors cleanly */}
-      <div className="hidden lg:flex h-svh flex-col justify-between px-8 xl:px-12 pb-5 pt-16 xl:pt-20">
-        <div className="relative mx-auto flex w-full max-w-site shrink-0 items-end justify-between gap-8 pb-2">
+      <div className="hidden lg:flex h-svh min-h-[650px] flex-col justify-between px-8 xl:px-12 pb-5 pt-16 xl:pt-20">
+        <div data-skip-text-reveal className="relative mx-auto flex w-full max-w-site shrink-0 items-end justify-between gap-8 pb-2">
           <div>
             <div data-testimonial-intro className="mb-2 flex items-center gap-3">
               <span className="size-2 rounded-full bg-accent" />
@@ -306,8 +209,12 @@ export function Testimonials() {
           className="relative mx-auto mt-2 flex min-h-0 w-full max-w-site flex-1 items-center justify-center select-none"
         >
           {testimonials.map((testimonial, index) => {
+            // Positions are relative to the live card dimensions, including after font load or resize.
+            const gridX = index < 3 ? (index - 1) * 106 : (index - 3.5) * 106;
+            const gridY = index < 3 ? -53 : 53;
+            const fanX = testimonial.fan.xFactor * 100;
+            const fanY = testimonial.fan.yFactor * 100;
             const isHovered = activeCardId === testimonial.id;
-            const hasHoveredCard = activeCardId !== null;
 
             return (
               <div
@@ -316,17 +223,14 @@ export function Testimonials() {
                 onMouseEnter={() => setActiveCardId(testimonial.id)}
                 onMouseLeave={() => setActiveCardId(null)}
                 style={{
+                  transform: `translate(calc(${fanX}% + ${gridX - fanX}% * var(--deck-spread, 1)), calc(${fanY}% + ${gridY - fanY}% * var(--deck-spread, 1))) rotate(calc(${testimonial.fan.rotate}deg * (1 - var(--deck-spread, 1))))`,
                   zIndex: isHovered ? 50 : testimonial.fan.zIndex,
                 }}
-                className={`absolute h-[230px] w-[290px] cursor-pointer transition-opacity duration-300 ease-[var(--ease-micro)] ${
-                  hasHoveredCard && !isHovered ? "opacity-60" : "opacity-100"
-                }`}
+                className="absolute h-[min(44%,295px)] w-[min(30%,370px)] cursor-pointer"
               >
                 <article
-                  className={`flex h-full w-full flex-col justify-between rounded-3xl bg-background p-4 xl:p-5 text-primary shadow-2xl ring-1 transition-all duration-300 ease-[var(--ease-micro)] ${
-                    isHovered
-                      ? "scale-[1.03] ring-accent"
-                      : "scale-100 ring-white/10"
+                  className={`flex h-full w-full flex-col justify-between rounded-3xl bg-background p-4 xl:p-5 text-primary shadow-2xl ring-1 ring-white/10 transition-[translate] duration-700 ease-[cubic-bezier(0.22,0.68,0,1)] motion-reduce:transition-none ${
+                    isHovered ? "motion-safe:-translate-y-1" : ""
                   }`}
                 >
                   <div className="flex items-center justify-between shrink-0">
@@ -387,7 +291,7 @@ export function Testimonials() {
       {/* Mobile / Tablet (< 1024px): Clean Horizontal Snap Carousel */}
       <div className="lg:hidden px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto w-full max-w-site">
-          <div className="mb-10">
+          <div data-skip-text-reveal className="mb-10">
             <div data-testimonial-intro className="mb-4 flex items-center gap-3">
               <span className="size-2 rounded-full bg-accent" />
               <p className="text-xs font-bold uppercase tracking-widest">
