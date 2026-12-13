@@ -1,11 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { serviceCategories } from "@/app/lib/services";
+import { HERO_INTRO } from "@/app/lib/motion";
 import { categoryMedia } from "./directory-data";
 import styles from "./ServicesHero.module.css";
+
+const entranceStyle = {
+  "--gallery-start": `${HERO_INTRO.mediaAt}s`,
+  "--gallery-duration": `${HERO_INTRO.heading.duration}s`,
+  "--gallery-ease": `cubic-bezier(${HERO_INTRO.bezier})`,
+} as CSSProperties;
 
 export function ServicesGallery() {
   const [active, setActive] = useState(0);
@@ -17,10 +24,11 @@ export function ServicesGallery() {
 
   return (
     <nav aria-label="Explore service categories">
-      <div className={styles.gallery}>
+      <div className={styles.gallery} style={entranceStyle}>
         {serviceCategories.map(({ id, title }, index) => (
           <a
             className={styles.panel}
+            style={{ "--panel-index": index } as CSSProperties}
             key={id}
             href={`#${id}`}
             aria-label={title}

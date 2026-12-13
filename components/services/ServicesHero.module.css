@@ -132,11 +132,25 @@
   .panel[data-active="false"] .openIcon { opacity: 0; }
 }
 
+@keyframes revealPanel {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .gallery {
+    animation: revealPanel var(--gallery-duration) var(--gallery-ease) var(--gallery-start) backwards;
+  }
   .panel { transition: opacity 0.36s var(--ease-signature); }
 
   @media (min-width: 64rem) {
-    .panel { transition: flex-grow 0.7s var(--ease-signature); }
+    .gallery { animation: none; }
+    .panel {
+      animation: revealPanel var(--gallery-duration) var(--gallery-ease) backwards;
+      animation-delay: calc(var(--gallery-start) + var(--panel-index) * 65ms);
+      transition: flex-grow 0.7s var(--ease-signature);
+    }
+    .panel:focus-visible { animation: none; }
     .photo { transition: filter 0.38s var(--ease-micro); }
     .title, .railLabel, .openIcon { transition: opacity 0.22s var(--ease-micro); }
     .panel[data-active="true"] .title,
