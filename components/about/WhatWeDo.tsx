@@ -111,8 +111,8 @@ const CORE_CAPABILITIES = [
     icon: Truck,
   },
   {
-    title: "Finance, HR & Growth",
-    detail: "AP/AR, freight bill audit & offshore staffing",
+    title: "Finance, HR & Procurement",
+    detail: "Billing, recruitment, and supplier quotes",
     icon: Receipt,
   },
 ];
@@ -228,7 +228,7 @@ export function WhatWeDo() {
             What We Do
           </p>
           <h2 className="font-bricolage text-3xl sm:text-5xl font-semibold uppercase tracking-tight text-foreground">
-            Operation Expertise Delivered 24/7
+            Operational expertise, delivered 24/7
           </h2>
         </div>
 
@@ -244,7 +244,7 @@ export function WhatWeDo() {
                   Core Operations
                 </span>
                 <h3 className="font-bricolage text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
-                  Specialized logistics desks under one roof.
+                  Freight, logistics, and BPO teams under one roof.
                 </h3>
               </div>
 

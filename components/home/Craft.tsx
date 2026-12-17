@@ -136,10 +136,10 @@ export function Craft() {
                 data-reveal
                 className="max-w-3xl text-base font-medium leading-relaxed text-foreground/75 sm:text-lg"
               >
-                Enterprise-grade operations built for high-volume freight forwarders
-                and 3PLs. Our facilities run on redundant dual-fiber networks, strict
-                VDI/VPN security, and TMS-certified specialists—ensuring uninterrupted
-                execution across North America, UK, Australia, and Middle East shifts.
+                A carrier update at 2 a.m. can change the entire morning dispatch plan.
+                Dual fiber connections, backup power, and secure access to your
+                transport management system keep our teams connected to your
+                freight desk around the clock.
               </p>
             </div>
 
@@ -184,7 +184,7 @@ export function Craft() {
 
             {/* Direct Action Button */}
             <div data-reveal className="pt-1">
-              <CtaButton href="#contact">
+              <CtaButton href="/contact">
                 Book a discovery call
               </CtaButton>
             </div>

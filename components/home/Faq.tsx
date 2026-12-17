@@ -8,22 +8,32 @@ import { MOTION, prefersReducedMotion, registerMotionEasings } from "@/app/lib/m
 
 const questions = [
   {
-    question: "How quickly can we transition an offshore team?",
+    question: "How quickly can an offshore team start?",
     answer:
-      "Most initial teams are shadowed, documented into SOPs, and operating live within 2 to 4 weeks, with zero operational downtime for your existing staff.",
+      "Most teams go live in two to four weeks. We observe your workflow, document the steps, and run a pilot before taking over.",
   },
   {
     question: "What are the typical cost savings compared to local hires?",
     answer:
-      "Clients save between 60% and 71% per role. An offshore FTE typically costs around $18k annually versus $65k+ in the US, UK, Canada, Australia, or UAE—skipping local payroll taxes, healthcare, and benefits overhead.",
+      "Savings depend on the role, location, and coverage hours. We compare your current hiring and operating costs with the cost of a dedicated offshore team.",
   },
   {
     question: "Will the offshore team operate in our own software and tools?",
     answer:
-      "Yes. Our domain specialists work directly inside your TMS (e.g. McLeod, CargoWise, Descartes), CRM, email, and communication tools (Slack/Teams) during your exact local business hours across North America, UK, Australia, or the Middle East.",
+      "Yes. Our teams work in your transport management system, CRM, and communication tools. For freight operations, that includes platforms such as McLeod, CargoWise, and Descartes.",
   },
   {
-    question: "How is data security and compliance handled?",
+    question: "What can we outsource beyond freight and logistics?",
+    answer:
+      "We handle customer support, CRM updates, accounting, and recruitment. Our back-office teams also coordinate property preservation work orders and procurement.",
+  },
+  {
+    question: "Can you help with a software or creative project?",
+    answer:
+      "Yes. Our designers and engineers build websites, mobile apps, and games. We also manage Web3 communities and support brand identity, creative design, and marketing campaigns.",
+  },
+  {
+    question: "How do you protect our data?",
     answer:
       "We operate in secure, SOC 2" + /* " and ISO 27001" + */ "-aligned enterprise facilities with clean-desk policies, restricted USB/storage access, and dedicated secure VPN/VDI tunnels.",
   },

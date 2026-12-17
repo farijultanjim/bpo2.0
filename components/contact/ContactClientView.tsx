@@ -1,5 +1,7 @@
 "use client";
 
+import { CONTACT_EMAIL } from "@/app/lib/company-contact";
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { MOTION } from "@/app/lib/motion";
@@ -45,12 +47,12 @@ export default function ContactClientView() {
         className="relative z-10 mb-4 flex w-full shrink-0 items-center gap-6 sm:mb-5 lg:mb-1"
       >
         <div className="text-sm leading-tight text-background/65">
-          <p>Prefer direct mail?</p>
+          <p>Prefer to email us?</p>
           <a
-            href="mailto:contact@nexg.com"
+            href={`mailto:${CONTACT_EMAIL}`}
             className="text-sm font-semibold text-accent hover:underline"
           >
-            contact@nexg.com
+            {CONTACT_EMAIL}
           </a>
         </div>
       </motion.div>

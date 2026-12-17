@@ -25,7 +25,7 @@ export function ServicesHero() {
               data-hero-subtitle
               className="max-w-[34ch] text-base leading-relaxed text-background/85 motion-safe:invisible md:mb-2 lg:text-lg"
             >
-              Build a dedicated team for freight operations, back-office support, digital products, or creative work.
+              From the freight desk to the customer portal, we run the operations, build the software, and design the experience your customers see.
             </p>
           </div>
 

@@ -24,7 +24,7 @@ export const FEATURED_PROJECTS: Project[] = [
     client: "PayGlobal FinTech",
     category: "Compliance Ops",
     year: "2025",
-    metric: "68% Cost Saved • 42 FTEs",
+    metric: "68% Cost Savings • 42 FTEs",
     summary:
       "Built a 24/7 transaction monitoring and compliance desk handling 120k+ monthly alerts with sub-4-minute SLA.",
     color: "var(--project-fintech-bg)",
@@ -36,7 +36,7 @@ export const FEATURED_PROJECTS: Project[] = [
     client: "Strata Logistics",
     category: "Control Tower",
     year: "2025",
-    metric: "4-Week Scale • 35 FTEs",
+    metric: "Scaled in 4 Weeks • 35 FTEs",
     summary:
       "Integrated dedicated dispatch and shipment visibility teams directly inside CargoWise across North America, UK, Australia, and the Middle East.",
     color: "var(--project-cloud-bg)",
@@ -48,7 +48,7 @@ export const FEATURED_PROJECTS: Project[] = [
     client: "CarePulse Health",
     category: "Billing & Audit",
     year: "2025",
-    metric: "99.8% Accuracy • 3x Speed",
+    metric: "99.8% Accuracy • 3× Speed",
     summary:
       "Streamlined high-volume invoice matching, document verification, and exception resolution with zero backlog.",
     color: "var(--project-health-bg)",

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ContactClientView from "@/components/contact/ContactClientView";
 
 export const metadata: Metadata = {
-  title: "Contact — Logistics & Freight Forwarding BPO",
+  title: "Contact NexG | Discuss Your Team or Project",
   description:
-    "Let's build your offshore freight desk together. Share your workflow requirements, get a response within 24 hours, and launch with 200+ domain specialists.",
+    "Have a shift to cover or a product to launch? Tell NexG about your freight, BPO, engineering, or design needs and the hours you need covered.",
 };
 
 export default function ContactPage() {

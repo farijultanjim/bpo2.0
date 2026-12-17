@@ -9,7 +9,7 @@ export const web3CommunityManagement = {
     "Partnership & Business Development Support",
     "AMA Hosting & Coordination",
     "Airdrop, Giveaway & Campaign Management",
-    "Ambassador & Shilling Group Management",
+    "Ambassador & Community Outreach Management",
     "Community Support & Customer Engagement",
   ],
 } as const;
@@ -18,7 +18,7 @@ export const serviceCategories = [
   {
     id: "freight-logistics",
     title: "Freight & Logistics Outsourcing",
-    summary: "Dedicated teams for freight execution, shipment visibility, and key account support.",
+    summary: "Manage freight bookings, track shipments, and keep key accounts informed.",
     services: [
       "Air & Ocean Freight Operations",
       "Import & Export Support",
@@ -30,7 +30,7 @@ export const serviceCategories = [
   {
     id: "business-process-outsourcing",
     title: "Business Process Outsourcing",
-    summary: "Offshore teams for customer-facing and back-office work inside your existing systems.",
+    summary: "Handle customer inquiries, CRM updates, accounting, and recruitment in your systems.",
     services: [
       "Customer Service & Call Center",
       "CRM Operations",
@@ -41,7 +41,7 @@ export const serviceCategories = [
   {
     id: "specialized-back-office",
     title: "Specialized Back-Office Services",
-    summary: "Dedicated support for property preservation and procurement workflows.",
+    summary: "Coordinate property maintenance, vendor quotes, and purchase orders.",
     services: ["Property Preservation Support", "Procurement Support"],
   },
   {

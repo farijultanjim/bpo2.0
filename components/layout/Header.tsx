@@ -1,5 +1,7 @@
 "use client";
 
+import { CONTACT_PHONE, phoneHref } from "@/app/lib/company-contact";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -586,11 +588,8 @@ export function Header() {
               <a
                 ref={ctaRef}
                 id="header-right-talk-btn"
-                href="#contact"
-                onClick={(e) => {
-                  setOpen(false);
-                  smoothScrollTo("#contact", e);
-                }}
+                href="/contact"
+                onClick={() => setOpen(false)}
                 className={`group relative hidden lg:flex h-11 items-center overflow-hidden rounded-full px-6 pr-4 text-sm font-medium uppercase tracking-wider transition-colors duration-500 ease-(--ease-micro) border-none shadow-none cursor-pointer ${
                   isDarkTheme
                     ? "bg-accent text-primary hover:bg-primary hover:text-accent"
@@ -740,12 +739,9 @@ export function Header() {
               {/* Mobile Drawer Bottom: Full-Width Prominent "Let's talk" CTA + Support */}
               <div className="border-t border-line/30 pt-3.5 space-y-2.5">
                 <a
-                  href="#contact"
+                  href="/contact"
                   tabIndex={open ? 0 : -1}
-                  onClick={(e) => {
-                    setOpen(false);
-                    smoothScrollTo("#contact", e);
-                  }}
+                  onClick={() => setOpen(false)}
                   className="group relative flex w-full h-11 items-center justify-between rounded-full bg-accent px-5 text-sm font-bold uppercase tracking-wider text-primary transition-all duration-300 hover:bg-accent-hover shadow-md cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
@@ -779,10 +775,10 @@ export function Header() {
                 <div className="flex items-center justify-between px-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-muted">
                   <span>24/7 Operations</span>
                   <a
-                    href="tel:+18005927489"
+                    href={phoneHref(CONTACT_PHONE)}
                     className="hover:text-primary transition-colors duration-200"
                   >
-                    +1 (800) 592-7489
+                    {CONTACT_PHONE}
                   </a>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 
 const questions = [
+  { question: "Which businesses can I refer?", answer: "You can introduce freight forwarders, carriers, and businesses that need customer support, finance, HR, property preservation, or procurement. We also welcome referrals for software development, branding, and marketing." },
   { question: "How do I refer a business?", answer: "Use the application below or email our team. Tell us what support the business is looking for, and make an introduction once you have their permission." },
   { question: "When do referral rewards start?", answer: "Rewards apply once a qualifying referral becomes a NexG client and eligible positions go live. We’ll confirm the eligibility and payout terms with you before your first introduction." },
   { question: "How long can rewards continue?", answer: "Recurring rewards depend on active qualifying positions and the duration set out in your partner agreement." },

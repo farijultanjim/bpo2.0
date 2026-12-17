@@ -4,7 +4,7 @@ import { ServicesContact } from "@/components/services/ServicesContact";
 import { ServicesHero } from "@/components/services/ServicesHero";
 
 export const metadata: Metadata = {
-  title: "Services | NexG",
+  title: "Freight, BPO, Engineering & Creative Services | NexG",
   description:
     "Explore NexG’s freight and logistics outsourcing, business process outsourcing, specialized back-office support, digital engineering, and creative services.",
 };

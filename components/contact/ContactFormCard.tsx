@@ -121,7 +121,7 @@ export default function ContactFormCard() {
             <p className="text-sm sm:text-base font-medium leading-relaxed text-muted">
               Thank you,{" "}
               <span className="font-semibold text-foreground">{fullName}</span>.
-              We have received your operations brief. Our logistics lead will
+              A specialist from the right team will
               review your requirements and reach out within 24 hours.
             </p>
           </div>
@@ -146,8 +146,8 @@ export default function ContactFormCard() {
               {/* Header */}
               <div className="mb-7 sm:mb-8">
                 <h1 className="font-bricolage text-3xl sm:text-4xl lg:text-[34px] xl:text-[38px] font-bold leading-[1.12] tracking-tight text-foreground">
-                  <RollText text="Let's build your" /> <br />
-                  <RollText text="offshore desk together" />
+                  <RollText text="What would you" /> <br />
+                  <RollText text="hand off first?" />
                 </h1>
               </div>
 
@@ -269,7 +269,7 @@ export default function ContactFormCard() {
                 {/* Consent notice */}
                 <p className="pt-1 text-[12px] font-medium leading-relaxed text-muted">
                   By submitting this form, you agree to receive a response from
-                  our operations team regarding your staffing and BPO inquiry.
+                  our team about your inquiry.
                 </p>
               </form>
             </motion.div>
@@ -291,7 +291,7 @@ export default function ContactFormCard() {
                   <ArrowLeft className="h-3.5 w-3.5" /> Back
                 </button>
                 <h2 className="font-bricolage text-2xl sm:text-3xl font-bold leading-snug tracking-tight text-foreground">
-                  Tell us about your operations
+                  What do you need help with?
                 </h2>
               </div>
 
@@ -303,7 +303,7 @@ export default function ContactFormCard() {
                     htmlFor="projectDesc"
                     className="mb-1.5 block text-xs font-medium text-muted"
                   >
-                    Workflows / systems / coverage hours{" "}
+                    Project or support needs{" "}
                     <span className="text-red-500">*</span>
                   </label>
                   <textarea
@@ -312,7 +312,7 @@ export default function ContactFormCard() {
                     rows={3}
                     value={projectDescription}
                     onChange={(e) => setProjectDescription(e.target.value)}
-                    placeholder="e.g., Air & Ocean import files in CargoWise, EST hours..."
+                    placeholder="For example, overnight dispatch, customer support, a mobile app, or a brand refresh"
                     className="w-full resize-none rounded-2xl border border-line bg-background p-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-primary"
                   />
                 </div>
@@ -320,7 +320,7 @@ export default function ContactFormCard() {
                 {/* Team Size Pills */}
                 <div>
                   <label className="mb-2 block text-xs font-medium text-muted">
-                    Estimated Desk Size
+                    Estimated team size
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {teamSizeOptions.map((size) => {

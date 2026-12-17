@@ -19,9 +19,9 @@ import type { CSSProperties } from "react";
 const storyMoments = [
   {
     number: "01",
-    kicker: "Seamless & Cost-Effective",
-    title: "An extension of your core team",
-    copy: "Skip bonuses, healthcare, and hiring lagâ€”saving up to 71% per FTE while our specialists work in your local time zone across the US, UK, Canada, Australia & UAE.",
+    kicker: "Inside your systems, on your schedule",
+    title: "The team behind the next shift",
+    copy: "When a vessel misses its berth, our team updates the shipment file, alerts your customer, and leaves your morning crew a clear record of what changed.",
     position: "items-center text-center",
   },
 ];
@@ -199,10 +199,10 @@ export function Hero() {
                   className={`${rollStyles.enterPanel} flex flex-col items-start gap-5 rounded-2xl bg-primary/40 p-5 backdrop-blur-sm lg:p-6`}
                 >
                   <p className="max-w-md text-sm font-medium leading-relaxed text-background/90 sm:text-base">
-                    Your offshore partner for freight forwarding and logistics
-                    operations. 200+ domain experts aligned to US, UK, Canada,
-                    Australia &amp; UAE hours with 24/7 support and up to 71%
-                    lower cost per FTE.
+                    Our 200+ specialists support freight forwarding, logistics,
+                    and BPO operations around the clock across the US, UK, Canada,
+                    Australia, and the UAE. Save up to 71% per role, with
+                    engineering and creative teams on hand as you grow.
                   </p>
                   <CtaButton href="#services" className="pointer-events-auto">
                     Explore services

@@ -1,5 +1,7 @@
 "use client";
 
+import { CONTACT_EMAIL, CONTACT_PHONE, phoneHref } from "@/app/lib/company-contact";
+
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -103,16 +105,16 @@ export function Contact() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <CtaButton
-                href="mailto:contact@nexg.com"
+                href={`mailto:${CONTACT_EMAIL}`}
               >
                 Get in touch
               </CtaButton>
               <a
-                href="tel:+18005927489"
+                href={phoneHref(CONTACT_PHONE)}
                 className="inline-flex items-center gap-3 rounded-full border border-white/20 px-5 py-2.5 text-sm font-bold transition-colors duration-500 ease-(--ease-micro) hover:bg-background hover:text-primary cursor-pointer"
               >
                 <Phone size={17} strokeWidth={1.8} />
-                +1 (800) 592-7489
+                {CONTACT_PHONE}
               </a>
             </div>
           </div>

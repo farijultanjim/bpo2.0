@@ -32,7 +32,7 @@ const results: Result[] = [
   {
     value: 45,
     decimals: 0,
-    suffix: "k",
+    suffix: "K",
     label: "Average annual savings per hire",
     icon: Clock3,
   },
@@ -47,7 +47,7 @@ const results: Result[] = [
     value: 24,
     decimals: 0,
     suffix: "/7",
-    label: "Continuous 24/7 coverage across US, UK, CA, AU & UAE",
+    label: "Coverage across the US, UK, Canada, Australia, and UAE",
     icon: BadgeCheck,
   },
 ];
@@ -159,8 +159,8 @@ export function Metrics() {
             </h2>
 
             <p className="mt-6 max-w-md text-sm font-medium leading-relaxed text-foreground/70 sm:text-base">
-              Trust is earned through measurable cost reduction, strict SLA
-              adherence, and audited operational security.
+              What would it cost to cover the hours your local team is off duty?
+              Start with the annual cost of a single full-time role.
             </p>
 
             {/* Compact ROI Benchmark Strip */}
@@ -171,16 +171,16 @@ export function Metrics() {
                     Annual FTE Benchmark
                   </p>
                   <p className="mt-1 text-sm font-bold text-foreground">
-                    <span className="line-through text-foreground/45 mr-2">$65k+ Local</span>
-                    <span className="text-primary">~$18k Offshore</span>
+                    <span className="line-through text-foreground/45 mr-2">$65K+ local</span>
+                    <span className="text-primary">~$18K offshore</span>
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-primary">
-                  Save 71%
+                  Save up to 71%
                 </span>
               </div>
               <div className="mt-4 pt-3.5 border-t border-foreground/10">
-                <CtaButton href="#contact" variant="dark" className="w-full justify-between">
+                <CtaButton href="/contact" variant="dark" className="w-full justify-between">
                   Calculate your savings
                 </CtaButton>
               </div>

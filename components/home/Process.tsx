@@ -20,20 +20,20 @@ const steps: Array<{
 }> = [
   {
     number: "01",
-    title: "Engage & NDA",
-    copy: "Execute our standard confidentiality agreement, assess scope, and define team requirements.",
+    title: "Agree on scope",
+    copy: "We agree on your goals, team requirements, and confidentiality terms.",
     icon: FileCheck,
   },
   {
     number: "02",
-    title: "Learn & SOP",
-    copy: "We shadow your current team, build comprehensive operating playbooks, and confirm your tooling access.",
+    title: "Map the workflow",
+    copy: "We work alongside your team, document each step, and set up access to your tools.",
     icon: ClipboardCheck,
   },
   {
     number: "03",
-    title: "Pilot & Go Live",
-    copy: "Launch a controlled pilot with zero disruption, validate SLAs, and transition into continuous 24/7 delivery.",
+    title: "Pilot and launch",
+    copy: "We run a pilot, review the results with you, and launch once the team meets your targets.",
     icon: Rocket,
   },
 ];
@@ -116,11 +116,11 @@ export function Process() {
 
           <div className="lg:col-span-1 flex flex-col items-start gap-7 lg:pb-7">
             <p className="max-w-md text-base font-semibold leading-relaxed sm:text-lg">
-              Transitioning operations should feel seamless from day one. Our
-              methodology keeps control in your hands and progress measurable.
+              Before we take the first call or book the first load, your team
+              sees ours handle a pilot and signs off on the handover.
             </p>
             <CtaButton
-              href="#contact"
+              href="/contact"
               variant="dark"
             >
               Start onboarding

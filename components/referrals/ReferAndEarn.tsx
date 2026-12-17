@@ -1,7 +1,7 @@
 import { MOTION } from "@/app/lib/motion";
 
 const stages = [
-  { title: "You make the connection", description: "Use the partner form or email us to introduce a business that needs remote workforce support." },
+  { title: "You make the connection", description: "Tell us where your contact needs more capacity, whether that’s a dispatch desk, a customer support queue, or a product team." },
   { title: "NexG takes it forward", description: "Our team handles outreach, discovery, onboarding, and ongoing delivery." },
   { title: "You earn on active positions", description: "When the business becomes a NexG client, each qualifying active position can earn you a referral reward." },
   { title: "Rewards can continue", description: "Recurring rewards can continue while the client maintains qualifying active positions, according to your partner agreement." },

@@ -11,7 +11,7 @@ const COMPARISON_ROWS = [
     dimension: "Cost Reduction",
     inHouse: {
       value: "Full local overhead",
-      note: "Salaries, bonuses, healthcare benefits & 401K per hire.",
+      note: "Salary, bonuses, health benefits, and 401(k) contributions.",
     },
     offshore: {
       value: "Up to 71% savings",
@@ -38,8 +38,8 @@ const COMPARISON_ROWS = [
       note: "Limited to office hours with overnight handover gaps.",
     },
     offshore: {
-      value: "24/7 integration",
-      note: "Works US, UK, CA, AU & UAE hours inside your systems.",
+      value: "24/7 coverage",
+      note: "Your team works in your systems, on your schedule.",
     },
   },
   {
@@ -51,7 +51,7 @@ const COMPARISON_ROWS = [
     },
     offshore: {
       value: "All under one roof",
-      note: "Freight, control tower, CX, dispatch, finance & HR.",
+      note: "Freight, BPO, engineering, and creative services.",
     },
   },
   {
@@ -82,14 +82,14 @@ export function WhyUs() {
               Why Us • Not Just Another BPO
             </p>
             <h2 className="font-bricolage text-3xl sm:text-5xl lg:text-6xl font-semibold uppercase leading-[0.98] tracking-tighter text-foreground">
-              Two ways to scale your freight desk
+              What does the next shift cost?
             </h2>
           </div>
 
           <p className="max-w-md text-sm sm:text-base font-medium leading-relaxed text-muted">
-            BPO operations expertise, combined with real freight forwarding and
-            logistics domain expertise—compared side by side with hiring
-            in-house.
+            A second shift costs more than the salaries on your payroll.
+            Compare recruitment, training, and overnight coverage for an
+            in-house team and a dedicated NexG desk.
           </p>
         </div>
 

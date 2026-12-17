@@ -38,7 +38,7 @@ export function FluidProjects() {
             </h1>
           </div>
           <p className="max-w-[840px] text-[clamp(20px,1.8vw,26px)] font-medium leading-[1.3] tracking-[-0.01em]">
-            Proven operational transformations delivered for high-volume freight, fintech, and enterprise teams.
+            See how our teams handle freight exceptions, audit invoices, and monitor transactions for clients.
           </p>
         </header>
 

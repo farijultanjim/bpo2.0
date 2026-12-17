@@ -1,5 +1,7 @@
 "use client";
 
+import { CONTACT_EMAIL } from "@/app/lib/company-contact";
+
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Plus, Minus, HelpCircle } from "lucide-react";
@@ -11,14 +13,14 @@ interface FAQItem {
 
 const faqs: FAQItem[] = [
   {
-    question: "How quickly can we launch a dedicated desk?",
+    question: "How soon can we get started?",
     answer:
-      "We respond to all inquiries within 24 hours. Following our discovery call, NDA signing, shadow sessions, and SOP sign-off, most dedicated desks go live within 14 days.",
+      "We respond within 24 hours. For freight and BPO teams, we review your workflows and agree on a launch date. For engineering and creative projects, we agree on milestones first.",
   },
   {
     question: "What should I prepare before contacting you?",
     answer:
-      "Sharing your core workflows (e.g., air/ocean forwarding, dispatch, billing), target coverage hours (US, UK, CA, AU, or UAE), and estimated FTE volume helps us scope accurately.",
+      "Describe the work, the systems you use, and your timeline. For ongoing support, include the hours you need covered. For project work, tell us what you want to build or launch.",
   },
   {
     question: "Do your teams work inside our own systems?",
@@ -162,10 +164,10 @@ export default function ContactFAQDrawer({
             <div className="flex items-center justify-between border-t border-line bg-background p-6 text-xs text-muted">
               <span>Have more questions?</span>
               <a
-                href="mailto:contact@nexg.com"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="font-semibold text-primary hover:underline"
               >
-                contact@nexg.com
+                {CONTACT_EMAIL}
               </a>
             </div>
           </motion.div>

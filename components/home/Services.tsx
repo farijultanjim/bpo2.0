@@ -432,7 +432,7 @@ function ServiceStackCard({
             Direct integration into your CRM, TMS & freight software.
           </p>
           <CtaButton
-            href="#contact"
+            href="/contact"
             className="ml-auto"
           >
             Inquire about {service.title}
@@ -973,7 +973,7 @@ export function Services() {
 
             {/* Common Primary Dynamic CTA Button outside cards (Matches Hero Section Design) */}
             <CtaButton
-              href="#contact"
+              href="/contact"
               fullWidth
             >
               Inquire about {services[mobileIndex].title}

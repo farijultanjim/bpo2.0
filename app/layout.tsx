@@ -18,9 +18,9 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "NexG — Outsourcing with Savings",
+  title: "Freight & Logistics Outsourcing and BPO | NexG",
   description:
-    "Your offshore partner for freight forwarding and logistics operations. 200+ domain experts working US hours with 24/7 support and up to 71% lower cost per FTE.",
+    "Extend your freight desk with 24/7 dispatch, shipment tracking, and customer support. NexG also builds digital products and manages back-office operations.",
 };
 
 export default function RootLayout({

@@ -43,7 +43,7 @@ export function ReferralHero() {
 
           <div className="mt-8 flex flex-col gap-8 border-t border-background/35 pt-6 sm:mt-9 sm:gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <p data-hero-subtitle className="max-w-lg text-base leading-relaxed text-background/90 motion-safe:invisible sm:text-lg">
-              Know a company that could use a dedicated remote team? Introduce them to NexG and earn rewards on qualifying referrals.
+              Know a freight forwarder adding a night shift or a business expanding its support desk? One introduction to NexG can earn you recurring rewards on qualifying positions.
             </p>
             <div data-hero-meta className="invisible flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-6">
               <CtaButton

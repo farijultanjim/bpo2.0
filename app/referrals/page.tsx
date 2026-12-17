@@ -8,7 +8,7 @@ import { ReferralApplication } from "@/components/referrals/ReferralApplication"
 
 export const metadata: Metadata = {
   title: "Partner Referrals | NexG",
-  description: "Refer businesses to NexG for freight and business outsourcing and explore our referral partner program.",
+  description: "Introduce a business that needs freight or BPO support to NexG. Learn how the referral program works and when qualifying positions earn recurring rewards.",
 };
 
 export default function ReferralsPage() {

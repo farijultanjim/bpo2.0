@@ -7,9 +7,9 @@ import { HowWeWork } from "@/components/about/HowWeWork";
 import { TransitionRoadMap } from "@/components/about/TransitionRoadMap";
 
 export const metadata: Metadata = {
-  title: "About Us — Logistics & Freight Forwarding BPO",
+  title: "About NexG | Freight, Logistics & BPO",
   description:
-    "Grow your team without adding extra costs. 200+ logistics & freight forwarding domain experts in Bangladesh & Sri Lanka, US offices in NYC & Florida, 24/7 support" + /* ", ISO 27001 certified" + */ ".",
+    "Meet the people behind NexG’s 24/7 freight and BPO teams. See how we take over a shift, train specialists, and compare offshore costs with local hiring.",
 };
 
 export default function AboutPage() {

@@ -3,7 +3,7 @@
 import GlowingFadedTextReveal from "@/components/ui/GlowingFadedTextReveal";
 
 const STATEMENT =
-  "We are a dedicated Logistics and Freight Forwarding BPO—not a generic call center. Backed by hubs in New York, Dubai, and Dhaka, our 200+ domain specialists operate inside your own systems 24/7.";
+  "At NexG, our roots are in freight forwarding and business process outsourcing. We know what it takes to run a shipment desk, from the first booking to the final invoice. That experience shapes how our engineers build customer portals and how our creative teams bring brands to market.";
 
 const HUB_BADGES = [
   "New York • Americas HQ",

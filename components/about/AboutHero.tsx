@@ -156,17 +156,17 @@ export function AboutHero() {
         <div className="max-w-2xl space-y-0.5 text-xs sm:text-sm md:text-base font-medium tracking-wide text-background/75">
           <div data-mask-up className="overflow-hidden">
             <span className="invisible block">
-              Grow your team without adding extra costs.
+              Grow your team without the overhead of hiring locally.
             </span>
           </div>
           <div data-mask-up className="overflow-hidden">
             <span className="invisible block">
-              BPO operations expertise, combined with real freight forwarding
+              We pair hands-on freight forwarding experience
             </span>
           </div>
           <div data-mask-up className="overflow-hidden">
             <span className="invisible block">
-              and logistics domain expertise across 24/7 global shifts.
+              with dedicated BPO teams covering every shift, 24/7.
             </span>
           </div>
         </div>

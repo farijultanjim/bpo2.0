@@ -5,10 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUp, Download, ShieldCheck } from "lucide-react";
+import { ArrowUp, FileText } from "lucide-react";
 import { MOTION, prefersReducedMotion, registerMotionEasings } from "@/app/lib/motion";
 import { serviceCategories } from "@/app/lib/services";
-import { CONTACT_EMAIL, GLOBAL_OFFICES } from "@/app/lib/company-contact";
+import { CONTACT_EMAIL, CONTACT_PHONE, GLOBAL_OFFICES, phoneHref } from "@/app/lib/company-contact";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -20,9 +20,9 @@ const NAV_LINKS = [
 ];
 
 
-const LEGAL_LINKS = [
-  { label: "Privacy Policy", href: "/#infrastructure" },
-  { label: "Terms of Service", href: "/#infrastructure" },
+const RESOURCE_LINKS = [
+  { label: "Infrastructure", href: "/#infrastructure" },
+  { label: "Service directory", href: "/services#service-directory" },
   // { label: "ISO 27001 & SOC 2", href: "/#infrastructure" },
 ];
 
@@ -30,7 +30,7 @@ const LEGAL_LINKS = [
 const SOCIAL_LINKS = [
   {
     name: "Facebook",
-    href: "https://facebook.com",
+    href: "",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true">
         <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
@@ -39,7 +39,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true">
         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -48,7 +48,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "YouTube",
-    href: "https://youtube.com",
+    href: "",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true">
         <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z" />
@@ -57,7 +57,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "X",
-    href: "https://x.com",
+    href: "",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-3.5" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -66,7 +66,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "Instagram",
-    href: "https://instagram.com",
+    href: "",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true">
         <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -250,9 +250,10 @@ export function Footer() {
               data-footer-desc
               className="max-w-lg text-base font-medium leading-relaxed text-background/80"
             >
-              A dedicated logistics &amp; BPO operations partner bringing domain
-              expertise, global time-zone execution (US, UK, CA, AU &amp; UAE),
-              and up to 71% cost savings together.
+              NexG pairs freight and logistics expertise with 24/7 business
+              process outsourcing. Alongside our operations teams, engineers
+              build web and mobile products, and designers shape the brands
+              behind them.
             </p>
 
             <div
@@ -267,10 +268,10 @@ export function Footer() {
               </a>
               <span className="text-white/20">•</span>
               <a
-                href="tel:+18005927489"
+                href={phoneHref(CONTACT_PHONE)}
                 className="font-mono text-background/80 transition-colors duration-400 ease-[var(--ease-micro)] hover:text-accent"
               >
-                +1 (800) 592-7489
+                {CONTACT_PHONE}
               </a>
             </div>
 
@@ -360,10 +361,10 @@ export function Footer() {
 
             <div data-footer-nav-col>
               <h3 className="mb-4 font-mono text-xs font-bold uppercase tracking-widest text-accent">
-                Legal &amp; Trust
+                Resources
               </h3>
               <ul className="space-y-2.5 text-sm">
-                {LEGAL_LINKS.map((link) => (
+                {RESOURCE_LINKS.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
@@ -406,7 +407,7 @@ export function Footer() {
                     {office.address}
                   </p>
                   <a
-                    href={`tel:${office.phone.replace(/[^+\d]/g, "")}`}
+                    href={phoneHref(office.phone)}
                     className="inline-block text-sm font-medium text-background/90 transition-colors duration-400 ease-[var(--ease-micro)] hover:text-accent"
                   >
                     {office.phone}
@@ -417,24 +418,24 @@ export function Footer() {
           </div>
         </div>
 
-        {/* ROW 3: Bottom Strip — Company Deck | Copyright | Social Icons */}
+        {/* ROW 3: Bottom Strip — Company deck | Copyright | Social Icons */}
         <div
           data-footer-bottom
           className="flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 md:flex-row"
         >
           <a
-            href="#contact"
+            href="/contact"
             className="group inline-flex items-center gap-3.5 transition-opacity duration-400 ease-[var(--ease-micro)] hover:opacity-90"
           >
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-primary shadow-md transition-transform duration-500 ease-[var(--ease-micro)] group-hover:scale-105">
-              <Download size={17} strokeWidth={2.2} />
+              <FileText size={17} strokeWidth={2.2} />
             </span>
             <div>
               <p className="font-bricolage text-sm font-bold leading-tight text-background">
-                Company Deck
+                Company deck
               </p>
               <p className="mt-0.5 font-mono text-[11px] text-background/60">
-                PDF, 3 MB
+                Request a copy
               </p>
             </div>
           </a>
@@ -444,7 +445,7 @@ export function Footer() {
           </p>
 
           <div className="flex items-center gap-2.5">
-            {SOCIAL_LINKS.map((social) => (
+            {SOCIAL_LINKS.filter((social) => social.href).map((social) => (
               <a
                 key={social.name}
                 href={social.href}
