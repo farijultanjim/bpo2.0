@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -128,7 +129,7 @@ export function Hero() {
         return;
       }
       if (!video.hasAttribute("src")) {
-        video.src = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches
+        video.src = window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches
           ? "/intro-mobile.mp4" : "/intro.mp4";
       }
       void video.play().catch(() => { /* The poster stays visible if autoplay is blocked. */ });
@@ -160,7 +161,7 @@ export function Hero() {
         className={`relative bg-primary ${reduced ? "h-svh" : "h-[235svh]"}`}
       >
         <div className="sticky top-0 h-svh overflow-hidden">
-          <div aria-hidden="true" className="absolute inset-0 scale-105 bg-[url('/intro-poster.webp')] bg-cover bg-center" />
+          <Image src="/intro-poster.webp" alt="" fill unoptimized preload className="scale-105 object-cover" />
           <video
             ref={videoRef}
             preload="none"

@@ -501,7 +501,7 @@ export function TransitionRoadMap() {
           </div>
 
           <div className="relative z-10 shrink-0">
-            <CtaButton href="/#services">Talk to our team</CtaButton>
+            <CtaButton href="/contact">Talk to our team</CtaButton>
           </div>
         </motion.div>
       </div>

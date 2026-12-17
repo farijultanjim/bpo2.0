@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUp, FileText } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { MOTION, prefersReducedMotion, registerMotionEasings } from "@/app/lib/motion";
 import { serviceCategories } from "@/app/lib/services";
 import { CONTACT_EMAIL, CONTACT_PHONE, GLOBAL_OFFICES, phoneHref } from "@/app/lib/company-contact";
@@ -406,45 +406,30 @@ export function Footer() {
                   <p className="text-xs leading-relaxed text-background/65">
                     {office.address}
                   </p>
-                  <a
-                    href={phoneHref(office.phone)}
-                    className="inline-block text-sm font-medium text-background/90 transition-colors duration-400 ease-[var(--ease-micro)] hover:text-accent"
-                  >
-                    {office.phone}
-                  </a>
+                  {office.phone && (
+                    <a
+                      href={phoneHref(office.phone)}
+                      className="inline-block text-sm font-medium text-background/90 transition-colors duration-400 ease-[var(--ease-micro)] hover:text-accent"
+                    >
+                      {office.phone}
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* ROW 3: Bottom Strip — Company deck | Copyright | Social Icons */}
+        {/* Restore the company deck here once the PDF is available. */}
         <div
           data-footer-bottom
-          className="flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 md:flex-row"
+          className="flex flex-col items-center justify-center gap-6 border-t border-white/10 pt-8 md:flex-row"
         >
-          <a
-            href="/contact"
-            className="group inline-flex items-center gap-3.5 transition-opacity duration-400 ease-[var(--ease-micro)] hover:opacity-90"
-          >
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-primary shadow-md transition-transform duration-500 ease-[var(--ease-micro)] group-hover:scale-105">
-              <FileText size={17} strokeWidth={2.2} />
-            </span>
-            <div>
-              <p className="font-bricolage text-sm font-bold leading-tight text-background">
-                Company deck
-              </p>
-              <p className="mt-0.5 font-mono text-[11px] text-background/60">
-                Request a copy
-              </p>
-            </div>
-          </a>
-
           <p className="text-center text-xs font-medium text-background/70">
             &copy; 2026, NexG Operations | All Rights Reserved.
           </p>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 empty:hidden">
             {SOCIAL_LINKS.filter((social) => social.href).map((social) => (
               <a
                 key={social.name}

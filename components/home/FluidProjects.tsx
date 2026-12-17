@@ -33,9 +33,9 @@ export function FluidProjects() {
         <header className="grid gap-6 pb-12 sm:pb-16 md:grid-cols-[280px_1fr] md:gap-0 lg:pb-20">
           <div className="flex items-center gap-3 self-start">
             <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
-            <h1 id="fluid-projects-heading" className="text-xs font-bold uppercase tracking-widest">
+            <h2 id="fluid-projects-heading" className="text-xs font-bold uppercase tracking-widest">
               Featured Projects
-            </h1>
+            </h2>
           </div>
           <p className="max-w-[840px] text-[clamp(20px,1.8vw,26px)] font-medium leading-[1.3] tracking-[-0.01em]">
             See how our teams handle freight exceptions, audit invoices, and monitor transactions for clients.

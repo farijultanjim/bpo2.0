@@ -3,8 +3,9 @@ import { FaqAccordion } from "@/components/ui/FaqAccordion";
 const questions = [
   { question: "Which businesses can I refer?", answer: "You can introduce freight forwarders, carriers, and businesses that need customer support, finance, HR, property preservation, or procurement. We also welcome referrals for software development, branding, and marketing." },
   { question: "How do I refer a business?", answer: "Use the application below or email our team. Tell us what support the business is looking for, and make an introduction once you have their permission." },
-  { question: "When do referral rewards start?", answer: "Rewards apply once a qualifying referral becomes a NexG client and eligible positions go live. We’ll confirm the eligibility and payout terms with you before your first introduction." },
-  { question: "How long can rewards continue?", answer: "Recurring rewards depend on active qualifying positions and the duration set out in your partner agreement." },
+  { question: "Which introductions qualify for commission?", answer: "Check with us before making an introduction. We’ll confirm whether the business is already in touch with NexG and which roles or projects qualify under your partner agreement." },
+  { question: "How is my commission calculated?", answer: "Before you refer a business, we agree in writing on the rate, what it applies to, and the payout schedule. For staffing referrals, qualifying positions must go live. An introduction alone does not earn a commission." },
+  { question: "How long do payments continue?", answer: "Recurring commissions apply while qualifying positions remain active, up to the term in your agreement. For one-off projects, we confirm the payment milestone separately." },
   { question: "What support will I get?", answer: "We can help scope the prospect’s needs, explain the available services, and handle discovery, onboarding, and delivery after the introduction." },
 ];
 

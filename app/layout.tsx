@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/lib/seo";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { TextReveals } from "@/components/layout/TextReveals";
-import { CustomCursor } from "@/components/ui/CustomCursor";
+
 import "./globals.css";
 
 const manrope = Manrope({
@@ -17,11 +17,7 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Freight & Logistics Outsourcing and BPO | NexG",
-  description:
-    "Extend your freight desk with 24/7 dispatch, shipment tracking, and customer support. NexG also builds digital products and manages back-office operations.",
-};
+export const metadata = pageMetadata("/");
 
 export default function RootLayout({
   children,
@@ -39,7 +35,6 @@ export default function RootLayout({
         <noscript>
           <style>{`.invisible{visibility:visible}canvas{opacity:1}`}</style>
         </noscript>
-        {/* <CustomCursor /> */}
         <SmoothScroll>
           <TextReveals />
           <Header />

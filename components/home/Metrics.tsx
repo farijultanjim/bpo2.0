@@ -181,7 +181,7 @@ export function Metrics() {
               </div>
               <div className="mt-4 pt-3.5 border-t border-foreground/10">
                 <CtaButton href="/contact" variant="dark" className="w-full justify-between">
-                  Calculate your savings
+                  Request a cost comparison
                 </CtaButton>
               </div>
             </div>

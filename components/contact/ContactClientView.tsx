@@ -47,7 +47,6 @@ export default function ContactClientView() {
         className="relative z-10 mb-4 flex w-full shrink-0 items-center gap-6 sm:mb-5 lg:mb-1"
       >
         <div className="text-sm leading-tight text-background/65">
-          <p>Prefer to email us?</p>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="text-sm font-semibold text-accent hover:underline"

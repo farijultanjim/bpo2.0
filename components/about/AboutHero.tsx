@@ -102,9 +102,9 @@ export function AboutHero() {
                 src="/images/about/hero-corridor.jpg"
                 alt="Global freight forwarding command center"
                 fill
-                priority
+                preload
                 className="object-cover"
-                sizes="(max-width: 768px) 100px, 300px"
+                sizes="(min-width: 1024px) 285px, (min-width: 640px) 175px, 84px"
               />
               <div className="absolute inset-0 bg-primary/20" />
             </div>
@@ -125,9 +125,9 @@ export function AboutHero() {
                 src="/images/about/pod-team.jpg"
                 alt="Dedicated offshore logistics operations team"
                 fill
-                priority
+                preload
                 className="object-cover"
-                sizes="(max-width: 768px) 100px, 300px"
+                sizes="(min-width: 1024px) 285px, (min-width: 640px) 175px, 84px"
               />
               <div className="absolute inset-0 bg-primary/20" />
             </div>

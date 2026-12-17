@@ -185,7 +185,7 @@ export function Craft() {
             {/* Direct Action Button */}
             <div data-reveal className="pt-1">
               <CtaButton href="/contact">
-                Book a discovery call
+                Request a discovery call
               </CtaButton>
             </div>
           </div>
@@ -201,7 +201,6 @@ export function Craft() {
             src="/images/bpo/global-operations.webp"
             alt="NexG collaborative operations center"
             fill
-            priority
             sizes="100vw"
             className="object-cover"
           />

@@ -28,7 +28,7 @@ export default function GlowingFadedTextReveal({
     gsap.registerPlugin(ScrollTrigger, SplitText);
     const media = gsap.matchMedia();
 
-    media.add(
+    const setup = () => media.add(
       { motion: "(prefers-reduced-motion: no-preference)", touch: "(pointer: coarse)" },
       ({ conditions }) => {
         if (!ref.current || !conditions?.motion) return;
@@ -69,7 +69,21 @@ export default function GlowingFadedTextReveal({
       ref,
     );
 
-    return () => media.revert();
+    // Split offscreen titles only as the visitor approaches each card.
+    if (variant !== "service-card" || !ref.current) {
+      setup();
+      return () => media.revert();
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setup();
+    }, { rootMargin: "100% 0px" });
+    observer.observe(ref.current);
+    return () => {
+      observer.disconnect();
+      media.revert();
+    };
   }, [colorInitial, colorAccent, colorFinal, variant, start, end]);
 
   return <div ref={ref}>{children}</div>;

@@ -109,7 +109,7 @@ export function ServiceStackPreview() {
                     ))}
                   </ul>
                   <CtaButton
-                    href="/services"
+                    href={`/services#${category.id}`}
                     className="w-fit max-md:order-4 max-md:self-center md:max-xl:order-last md:max-xl:col-span-2 md:max-xl:justify-self-center xl:col-start-2 xl:row-start-1"
                     onFocus={(event) => {
                       const link = event.currentTarget;
@@ -122,7 +122,7 @@ export function ServiceStackPreview() {
                       }
                     }}
                   >
-                    Explore our service lineup
+                    View category details
                   </CtaButton>
                 </div>
 
@@ -139,7 +139,7 @@ export function ServiceStackPreview() {
                       return (
                         <div key={tile} className="relative grid min-w-0 place-items-center overflow-hidden rounded-md bg-white/15 md:rounded-[clamp(1rem,1.65vw,2rem)]">
                           {image ? (
-                            <Image src={image} alt="" fill sizes="(min-width: 768px) 28vw, 40vw" className="object-cover" />
+                            <Image src={image} alt="" fill sizes={index === 0 ? "18vw" : index === 1 || tile === 3 ? "33vw" : "20vw"} className="object-cover" />
                           ) : (
                             <TileIcon className="size-5 sm:size-8" strokeWidth={1.5} />
                           )}
@@ -159,7 +159,7 @@ export function ServiceStackPreview() {
                       return (
                         <div key={tile} className={`relative flex flex-col justify-between overflow-hidden rounded-md bg-white/10 md:rounded-[clamp(1rem,1.65vw,2rem)] ${featured ? "h-[clamp(4rem,19vw,9rem)] xl:h-[26svh]" : index === 3 ? "h-[clamp(3rem,15vw,7.5rem)] xl:h-[21svh]" : "h-[clamp(5rem,22vw,9rem)] xl:h-[26svh]"}`}>
                           {image ? (
-                            <Image src={image} alt="" fill sizes="(min-width: 768px) 26vw, 40vw" className="object-cover" />
+                            <Image src={image} alt="" fill sizes={index === 3 ? (featured ? "29vw" : "19vw") : "(min-width: 768px) 26vw, 46vw"} className="object-cover" />
                           ) : (
                             <div className="grid h-full place-items-center">
                               <TileIcon aria-hidden="true" className="size-4 sm:size-7" strokeWidth={1.5} />
