@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, CONTACT_PHONE, BD_PHONE } from "./lib/company-contact";
+import { CONTACT_EMAIL, GLOBAL_OFFICES } from "./lib/company-contact";
 import { siteUrl } from "./lib/seo";
 import { serviceCategories } from "./lib/services";
 import { Hero } from "@/components/home/Hero";
@@ -16,7 +16,7 @@ const organization = {
   name: "NexG",
   url: siteUrl,
   email: CONTACT_EMAIL,
-  telephone: [CONTACT_PHONE, BD_PHONE],
+  telephone: GLOBAL_OFFICES.flatMap(({ phone }) => phone ? [phone] : []),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "NexG services",

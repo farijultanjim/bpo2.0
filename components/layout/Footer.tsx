@@ -319,9 +319,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* ROW 2: Equal 50/50 — Nav Links (Left) | Elevated Locations Card (Right) */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-12">
-          {/* Left 50%: Navigation, Services, Legal Columns */}
+        {/* Navigation and office locations */}
+        <div className="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] xl:gap-12">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:py-2">
             <div data-footer-nav-col>
               <h3 className="mb-4 font-mono text-xs font-bold uppercase tracking-widest text-accent">
@@ -378,12 +377,12 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Right 50%: Elevated Locations Card with exact Musemind SVGs in accent color */}
+          {/* Office locations */}
           <div
             data-footer-locations-card
-            className="flex items-center rounded-xl border border-white/10 bg-primary-hover/95 p-6 shadow-2xl backdrop-blur-md sm:p-8"
+            className="flex min-w-0 items-center rounded-xl border border-white/10 bg-primary-hover/95 p-5 shadow-2xl backdrop-blur-md md:p-6"
           >
-            <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-3">
+            <div className="grid w-full min-w-0 grid-cols-[repeat(4,minmax(8rem,1fr))] gap-4 overflow-x-auto 2xl:gap-6">
               {GLOBAL_OFFICES.map((office) => (
                 <div key={office.city} data-footer-office className="space-y-2.5">
                   <div

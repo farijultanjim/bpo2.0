@@ -30,7 +30,7 @@ Checked items are source changes. Unchecked items require verification, approval
 
 ## Phase 3 — Company details
 
-- [x] Contact intro shows only contact@nexggs.com. Footer uses the main line +974 5055 5563 for Dubai, +880 1681 640047 for Dhaka, and no New York number.
+- [x] Contact intro shows only contact@nexggs.com. Footer lists Dubai +971 52 427 5555, Doha +974 5055 5564 (main line), Dhaka +880 1681 640047, and no New York number.
 - [ ] Verify legal name and the three street addresses in app/lib/company-contact.ts.
 - [ ] Reconcile Florida and Sri Lanka references in About with the office list. Distinguish delivery hubs from offices and markets served.
 - [x] Team confirmed 200+ specialists, 24/7 coverage, 24-hour responses and two-to-four-week onboarding.
